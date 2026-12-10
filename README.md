@@ -1,30 +1,37 @@
 # Venomeum Wallet ✌ - $VMH
 
-Clean-room, testnet-first multichain Chromium extension wallet by Venomeum.
-v0.1.0: EVM (Arc Testnet, Robinhood Chain Testnet, Sepolia, Base Sepolia,
-Ethereum, Base) + Solana (devnet/mainnet-beta), one seed.
+Clean-room shell + Any Wallet Kit core, testnet-first multichain Chromium
+extension wallet by Venomeum.
+v0.2.0: EVM (Arc Testnet, Robinhood Chain Testnet, Sepolia, Hoodi Testnet,
+Base Sepolia, Ethereum, Base) + Solana (devnet/mainnet-beta) signing, plus
+BTC / TON / TRON / NEAR / Zcash-testnet addresses, one seed.
 
-- EIP-1193 + EIP-6963 provider, coexist default (`isMetaMask: false`,
-  `isVenomeumWallet: true`), per-origin/per-account connect grants
+- EIP-1193 + EIP-6963 provider (`io.venomeum.wallet`), coexist default
+  (`isMetaMask: false`, `isVenomeumWallet: true`), per-origin/per-account
+  connect grants
 - Per-request approval windows, origin derived from the browser sender
 - `eth_sendTransaction` with `eth_call` simulation preview + unlimited
   allowance warning; typed-data Permit warning; `eth_sign` downgraded to
-  EIP-191 over shown bytes (never blind raw-hash signing)
-- Vault: AES-256-GCM, PBKDF2-HMAC-SHA256 600k, RAM-only session key,
-  15-min auto-lock, password min 12, import-only BIP-39, no seed export
+  EIP-191 over shown bytes (never blind raw-hash signing); BLIND SIGN banner
+- Vault (ours): AES-256-GCM, PBKDF2-HMAC-SHA256 600k, RAM-only session key,
+  15-min auto-lock, password min 12, import-only BIP-39 with checksum
+  validation, no seed export. Kept over AWK scrypt vault: same envelope
+  strength class, zero migration for v0.1 vaults, WebCrypto-native.
+- Chain layer: Any Wallet Kit packages (Apache-2.0,
+  https://github.com/ultratestbro/anywalletkit), exact-pinned, bundled with
+  esbuild into `extension/awk-bundle.js` (~1.3 MB minified). Signer !=
+  account; AWK managers hold the seed, accounts sign, `dispose()` zeroizes
+  on lock. See NOTICE for versions + integrity hashes, RELEASE-v0.2.0.md.
 - Venomeum native panel: $VMH balance + .vmh name (Arc Testnet),
   https://venomeum.github.io/ · https://venomeum.github.io/mint.html
-- Zero external code in v0.1.0: original crypto (Keccak-256, secp256k1,
-  BIP-32, SLIP-0010, Ed25519, RLP, EIP-1559/191/712) verified by tests
+- No Zync code is used (no license); generic wallet patterns only.
 
-Architecture follows the Any Wallet Kit model (signer separated from
-account, per-chain modules) — see AWK-AUDIT.md. AWK packages
-(Apache-2.0, https://github.com/ultratestbro/anywalletkit) are the planned
-core for v0.2 (extension-kit/keyring/wallet-evm/wallet-solana), pending
-integration review. No Zync code is used (no license); generic wallet
-patterns only.
+Build: `npm install && npm run build` · Test: `npm test`
+(95 assertions: original crypto vectors, shell policy, AWK derivation /
+signing equivalence vs v0.1, bundle egress policy.)
 
 Roadmap: Sui/Aptos/Cosmos/Substrate modules, AWK protocol modules
-(swaps/lending/staking), mobile via AWK React Native core.
+(swaps/lending/staking), BTC/TON/TRON/NEAR/Zcash sending, mobile APK via
+AWK React Native core.
 
 License: Apache-2.0 (see LICENSE, NOTICE).

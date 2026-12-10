@@ -1,7 +1,23 @@
 Venomeum Wallet
 Copyright 2026 Venomeum contributors
 
-Architecture informed by Any Wallet Kit (Apache-2.0):
+This product includes Any Wallet Kit (Apache-2.0):
 https://github.com/ultratestbro/anywalletkit
 Any Wallet Kit Copyright 2026 Any Wallet Kit contributors.
-No Any Wallet Kit code is included in v0.1.0; see AWK-AUDIT.md.
+
+Bundled AWK packages (exact versions, npm integrity; registry signatures
+and provenance attestations verified with `npm audit signatures`):
+@anywalletkit/core@0.12.0  sha512-Imsxyv4tVk2AfKj2H+Ol2BzpZHxDFfnyj+bz6djGKInp8nSM/GEWv8Mog9xgd2dsPq/SRlOPjaY8o7XpasSQbA==
+@anywalletkit/keyring@0.4.1  sha512-Wx9nfFZ3Y8l+WO49AAqz+I+UxdYuL4zOfLDFTM0/cy8yFmW4m3kyJNmTPXhLunOtNG2t3DYZKp3Z6pXaLzUh2A==
+@anywalletkit/wallet-btc@0.4.6  sha512-Ro4U9KJHPeVY7gB+rwYlpRQQGdVGGAnguzWEHjr76pKQHVP2x8jQY68QfGo1Y/QZ519CLyI7XloMKd9/H5vpXw==
+@anywalletkit/wallet-evm@0.9.2  sha512-/fsA/2IcrvhdRrofw2tbQkl+0IZ7ukMHZ+xl3NRtfrbrRmSi2OSg53S/Eb56G8uYQxm9BTzcQ4mKZyhKqSlDiQ==
+@anywalletkit/wallet-near@0.4.6  sha512-7xm99kr0NfrqbQNbeR1/J4k0IHCfLKKNGzvpfQiNoDcK/5GWk3KovIncaSuNB1P57sNvyfaZDzrib6DyVfm8OQ==
+@anywalletkit/wallet-solana@0.6.6  sha512-j6mLNH0eeNfWHZqbSM11gXer354ZZZ5YWqvGttxqbDiwBCVQPioh+c8JWuazM7Bs5QccjpcaW8J1f5fLDtog0g==
+@anywalletkit/wallet-ton@0.8.5  sha512-ZdNms85JAoPjUoqDRaFjGnlkQE2XBDv6Cc57RlV8Bfpkt5WUP9IpnpMoCHcHXygox9RZJSGQDPJUUvr/XqZjUg==
+@anywalletkit/wallet-tron@0.6.7  sha512-5NkPHES8cw5D4SUbw/jXjkGZyO2jfCiVDJv9ISK2H+NOAMT/U0FKvDnlt9+2lYIQ7bOAlR6UptpG0tY5OAuOJQ==
+@anywalletkit/wallet-zcash@0.5.7  sha512-WS/tsFPRlbnx54i79+mbhFycJ0IieqUCM1pO0QykjAOeeL2ARz/53EDtaTxJQxR3F1YqfXMvY2MOrlBPHF7+lA==
+
+Transitive dependencies (viem, @noble/*, @scure/*, @solana/kit, @ton/*)
+are included in extension/awk-bundle.js under their own licenses;
+license comments are preserved inline in the bundle.
+No Zync code is included (no license); generic wallet patterns only.
