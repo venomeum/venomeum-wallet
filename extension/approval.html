@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Venomeum Wallet — Approval</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="approval">
+<header>
+  <img class="halftone" src="icons/halftone.jpg" alt="Venomeum halftone mark">
+  <div class="banner">✌ - $VMH</div>
+  <div class="sub">Venomeum Wallet approval</div>
+</header>
+<main>
+  <h2 id="title">Loading request…</h2>
+  <div class="kv"><span class="k">Site</span><span class="v" id="origin">—</span></div>
+  <div class="kv"><span class="k">Chain</span><span class="v" id="chain">—</span></div>
+
+  <div id="blind" class="blind hidden">⚠ BLIND SIGN ⚠</div>
+  <div id="warnings"></div>
+
+  <div class="card" id="details-card">
+    <h3>Details</h3>
+    <div id="lines"></div>
+  </div>
+
+  <div class="row">
+    <button class="danger" id="reject-btn" type="button" disabled>Reject</button>
+    <button id="approve-btn" type="button" disabled>Approve</button>
+  </div>
+  <p class="error" id="error" role="alert"></p>
+</main>
+<script src="approval.js"></script>
+</body>
+</html>
