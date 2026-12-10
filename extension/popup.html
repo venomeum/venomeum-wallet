@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Venomeum Wallet</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <img class="halftone" src="icons/halftone.jpg" alt="Venomeum halftone mark">
+  <div class="banner">✌ - $VMH</div>
+  <div class="sub">Venomeum Wallet v0.2.0</div>
+</header>
+<main>
+  <section id="view-loading"><p class="muted">Loading…</p></section>
+
+  <section id="view-import" class="hidden">
+    <h2>Import wallet</h2>
+    <div class="warn">Your recovery phrase is encrypted with your password and never leaves this device.
+      Anyone with the phrase controls the funds — never share it, and only import a burner / testnet wallet here.</div>
+    <label for="import-mnemonic">Recovery phrase (12 or 24 words)</label>
+    <textarea id="import-mnemonic" autocomplete="off" spellcheck="false" placeholder="word1 word2 word3 …"></textarea>
+    <label for="import-password">Password (at least 12 characters)</label>
+    <input id="import-password" type="password" autocomplete="new-password">
+    <label for="import-confirm">Confirm password</label>
+    <input id="import-confirm" type="password" autocomplete="new-password">
+    <button id="import-btn" type="button">Import wallet</button>
+  </section>
+
+  <section id="view-unlock" class="hidden">
+    <h2>Welcome back</h2>
+    <label for="unlock-password">Password</label>
+    <input id="unlock-password" type="password" autocomplete="current-password">
+    <button id="unlock-btn" type="button">Unlock</button>
+    <button id="forget-btn-locked" class="danger" type="button">Forget wallet</button>
+  </section>
+
+  <section id="view-main" class="hidden">
+    <label for="chain-select">Network</label>
+    <select id="chain-select"></select>
+
+    <div class="card">
+      <h3>Accounts</h3>
+      <div class="addr"><span class="tag">EVM</span><code id="evm-address"></code>
+        <button class="small secondary" id="copy-evm" type="button">Copy</button></div>
+      <div class="addr"><span class="tag">Solana</span><code id="sol-address"></code>
+        <button class="small secondary" id="copy-sol" type="button">Copy</button></div>
+      <div id="extra-addresses"></div>
+      <div class="muted">BTC/TON/TRON/NEAR/Zcash: address-only in v0.2 (AWK core)</div>
+    </div>
+
+    <div class="card">
+      <h3>Balance</h3>
+      <div class="big" id="native-balance">—</div>
+      <div class="muted" id="balance-note"></div>
+      <button class="secondary" id="refresh-btn" type="button">Refresh balances</button>
+    </div>
+
+    <div class="card">
+      <h3>$VMH</h3>
+      <div class="kv"><span class="k">VMH balance</span><span class="v" id="vmh-balance">—</span></div>
+      <div class="kv"><span class="k">.vmh name</span><span class="v" id="vmh-name">—</span></div>
+      <div class="links">
+        <a href="https://venomeum.github.io/" target="_blank" rel="noreferrer">https://venomeum.github.io/</a>
+        <a href="https://venomeum.github.io/mint.html" target="_blank" rel="noreferrer">https://venomeum.github.io/mint.html</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Connected sites</h3>
+      <div id="permissions"></div>
+      <p class="muted" id="permissions-empty">No sites connected.</p>
+    </div>
+
+    <div class="row">
+      <button class="secondary" id="lock-btn" type="button">Lock</button>
+      <button class="danger" id="forget-btn" type="button">Forget wallet</button>
+    </div>
+  </section>
+
+  <p class="error" id="error" role="alert"></p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

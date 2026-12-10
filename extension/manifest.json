@@ -1,0 +1,63 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Venomeum Wallet"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": [
+        "inject.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "description": "Venomeum Wallet \u2014 EVM and Solana wallet for the Venomeum ecosystem. \u270c - $VMH",
+  "host_permissions": [
+    "https://arc-testnet.drpc.org/*",
+    "https://rpc.testnet.chain.robinhood.com/*",
+    "https://ethereum-sepolia-rpc.publicnode.com/*",
+    "https://sepolia.base.org/*",
+    "https://eth.llamarpc.com/*",
+    "https://mainnet.base.org/*",
+    "https://api.devnet.solana.com/*",
+    "https://api.mainnet-beta.solana.com/*",
+    "https://explorer.testnet.arc.io/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "Venomeum Wallet",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "version": "0.2.0"
+}
