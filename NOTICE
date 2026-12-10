@@ -1,0 +1,7 @@
+Venomeum Wallet
+Copyright 2026 Venomeum contributors
+
+Architecture informed by Any Wallet Kit (Apache-2.0):
+https://github.com/ultratestbro/anywalletkit
+Any Wallet Kit Copyright 2026 Any Wallet Kit contributors.
+No Any Wallet Kit code is included in v0.1.0; see AWK-AUDIT.md.
