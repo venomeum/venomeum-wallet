@@ -11,6 +11,7 @@ const CHAINS = {
   5042002: { id: 5042002, name: 'Arc Testnet', symbol: 'USDC', testnet: true, rpc: 'https://arc-testnet.drpc.org', explorer: 'https://explorer.testnet.arc.io' },
   46630: { id: 46630, name: 'Robinhood Chain Testnet', symbol: 'ETH', testnet: true, rpc: 'https://rpc.testnet.chain.robinhood.com', explorer: 'https://explorer.testnet.chain.robinhood.com' },
   11155111: { id: 11155111, name: 'Ethereum Sepolia', symbol: 'ETH', testnet: true, rpc: 'https://ethereum-sepolia-rpc.publicnode.com', explorer: 'https://sepolia.etherscan.io' },
+  560048: { id: 560048, name: 'Hoodi Testnet', symbol: 'ETH', testnet: true, rpc: 'https://ethereum-hoodi-rpc.publicnode.com', explorer: 'https://hoodi.etherscan.io' },
   84532: { id: 84532, name: 'Base Sepolia', symbol: 'ETH', testnet: true, rpc: 'https://sepolia.base.org', explorer: 'https://sepolia.basescan.org' },
   1: { id: 1, name: 'Ethereum', symbol: 'ETH', testnet: false, rpc: 'https://eth.llamarpc.com', explorer: 'https://etherscan.io' },
   8453: { id: 8453, name: 'Base', symbol: 'ETH', testnet: false, rpc: 'https://mainnet.base.org', explorer: 'https://basescan.org' },
