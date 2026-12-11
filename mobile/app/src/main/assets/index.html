@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Venomeum Wallet</title>
+<style>
+*{box-sizing:border-box}html{background:#000}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px 16px 96px;max-width:560px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{width:72px;height:72px;object-fit:cover;border-radius:18px;border:1px solid #333;box-shadow:0 0 24px rgba(255,255,255,.08)}
+.gear{background:none;border:0;color:#ddd;font-size:26px;padding:8px}
+h1{font-size:30px;letter-spacing:1px;margin:14px 0 2px;font-weight:800}
+.sub{color:#bbb;font-size:14px}
+.headflex{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(20,60,35,.55);border:1px solid #1f5c38;color:#7dff9a;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#3ddc74}
+.pill.mainnet{background:rgba(70,55,0,.5);border-color:#8a6d00;color:#ffcc00}
+.pill.mainnet .dot{background:#ffcc00}
+.card{background:#111;border:1px solid #262626;border-radius:20px;padding:18px;margin:16px 0}
+.card h2{font-size:19px;margin:0 0 6px}
+.profile{background:linear-gradient(160deg,#181818,#101010)}
+.avatar{width:46px;height:46px;border-radius:50%;background:#262626;display:flex;align-items:center;justify-content:center;font-size:22px;color:#ccc;flex:none}
+.prow{display:flex;gap:12px;align-items:center}
+.pname{font-size:19px;font-weight:700}.phandle{color:#999;font-size:14px}
+.bigbal{font-size:38px;font-weight:800;margin:16px 0 0;letter-spacing:.5px}
+.usd{color:#999;margin:2px 0 14px}
+.addrline{display:flex;align-items:center;gap:8px;color:#ccc;font-size:14px;padding:3px 0;font-family:ui-monospace,monospace}
+.addrline .lab{color:#888;font-family:system-ui,sans-serif}
+.copybtn{background:none;border:0;color:#aaa;font-size:15px;padding:2px 4px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.action{background:#1d1d1d;border:1px solid #2c2c2c;color:#fff;border-radius:14px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px;font-weight:600}
+.action .ic{font-size:19px;line-height:1}
+.modeToggle{display:grid;grid-template-columns:1fr 1fr;background:#1a1a1a;border:1px solid #2c2c2c;border-radius:999px;padding:4px;margin:16px 0 4px}
+.modeToggle button{background:none;border:0;color:#999;border-radius:999px;padding:10px;font-weight:800;letter-spacing:1px}
+.modeToggle button.on{background:#fff;color:#000}
+.modeToggle button.on.mainnetOn{background:#ffcc00}
+.tabs{display:flex;gap:26px;border-bottom:1px solid #262626;margin:8px 0 6px}
+.tabs button{background:none;border:0;color:#999;font-size:16px;font-weight:600;padding:8px 2px}
+.tabs button.on{color:#fff;border-bottom:2px solid #fff}
+.tokrow{display:flex;align-items:center;gap:13px;padding:13px 2px}
+.tokicon{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#222;border:1px solid #333;font-size:12px;font-weight:800;overflow:hidden}
+.tokicon img{width:100%;height:100%;object-fit:cover}
+.tokname{flex:1;font-size:16px}.toksub{color:#888;font-size:12.5px}
+.tokbal{text-align:right;font-size:16px;font-weight:600}.tokbal .usd{margin:0;font-size:13px}
+.offline{background:#262626;color:#aaa;border-radius:999px;padding:3px 11px;font-size:13px}
+label{display:block;color:#aaa;font-size:13.5px;margin:14px 0 7px}
+input,textarea,select{width:100%;background:#161616;color:#fff;border:1px solid #2e2e2e;border-radius:13px;padding:14px;font-size:16px;font-family:inherit}
+input::placeholder{color:#666}
+.btn{width:100%;background:#fff;color:#000;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:700;margin-top:14px}
+.btn.ghost{background:#161616;color:#fff;border:1px solid #333}
+.btn.danger{background:#161616;color:#ff6b6b;border:1px solid #5c2020}
+.btnrow{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+.btnrow .btn{margin-top:14px}
+.collapseHead{display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;width:100%;padding:0;text-align:left}
+.collapseHead h2{margin:0}.chev{color:#aaa;font-size:18px}
+.inputwrap{position:relative}
+.inputwrap .inbtn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#262626;border:0;color:#ddd;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.inputwrap input{padding-right:92px}
+.mono{font-family:ui-monospace,monospace;word-break:break-all;font-size:13px}
+.muted{color:#999;font-size:13.5px}.err{color:#ff6b6b}.ok{color:#7dff9a}
+.warn{border:1px solid #8a6d00;background:rgba(70,55,0,.35);color:#ffcc00;border-radius:13px;padding:11px 13px;margin-top:12px;font-size:14px}
+.sigbox{display:flex;align-items:center;gap:8px;background:#161616;border:1px solid #2e2e2e;border-radius:13px;padding:13px;margin-top:12px;color:#bbb}
+.sigbox .mono{flex:1}
+.lockbtn{width:100%;background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:14px;padding:16px;font-size:16.5px;font-weight:700;margin-top:4px}
+.autolock{text-align:center;color:#888;font-size:13.5px;margin:12px 0 4px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:rgba(5,5,5,.97);border-top:1px solid #222;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.bottomnav button{background:none;border:0;color:#888;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:600;padding:5px 0}
+.bottomnav button .ic{font-size:21px;line-height:1}
+.bottomnav button.on{color:#fff}
+.actrow{padding:13px 2px;border-bottom:1px solid #222}
+.actrow:last-child{border-bottom:0}
+.qrwrap{background:#fff;border-radius:16px;padding:14px;width:228px;margin:14px auto}
+.qrwrap img,.qrwrap canvas{width:200px;height:200px;display:block}
+.center{text-align:center}
+iframe.dapp{width:100%;height:58vh;border:1px solid #2c2c2c;border-radius:14px;background:#fff;margin-top:12px}
+a{color:#fff}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #222}
+.setrow:last-child{border-bottom:0}
+.small{font-size:13px}
+</style></head><body>
+<div class="toprow">
+<img class="logo" src="halftone.jpg" alt="Venomeum">
+<button class="gear hidden" id="gearBtn" aria-label="Settings">⚙</button>
+</div>
+<div class="headflex">
+<div><h1>VENOMEUM</h1><div class="sub">✌ - $VMH · Wallet v0.2.1 · Testnet-first</div></div>
+<span class="pill hidden" id="connPill"><span class="dot"></span><span id="connText">Connected / Wallet imported</span></span>
+</div>
+<div id="msg"></div>
+
+<section id="importView" class="card hidden">
+<h2>Import wallet</h2>
+<label>Recovery phrase (12 or 24 words)</label>
+<textarea id="mnemonic" rows="4" autocomplete="off" autocapitalize="none"></textarea>
+<label>Password (min 12 characters)</label>
+<input id="pw1" type="password" autocomplete="new-password">
+<label>Confirm password</label>
+<input id="pw2" type="password" autocomplete="new-password">
+<button id="importBtn" class="btn">Import</button>
+<p class="muted">Seed is encrypted on-device (PBKDF2 600k + AES-256-GCM, wrapped by Android Keystore). Never sent anywhere. No seed export.</p>
+</section>
+
+<section id="unlockView" class="card hidden">
+<h2>Unlock</h2>
+<label>Password</label><input id="pw" type="password" autocomplete="current-password">
+<button id="unlockBtn" class="btn">Unlock</button>
+<button id="forgetBtn" class="btn danger">Forget wallet on this device</button>
+</section>
+
+<section id="homeView" class="hidden">
+<div class="modeToggle" role="group" aria-label="Network mode">
+<button id="modeTestnet">TESTNET</button><button id="modeMainnet">MAINNET</button>
+</div>
+<div id="modeWarn" class="warn hidden">⚠️ REAL VALUE — mainnet mode. Transactions spend real funds.</div>
+
+<div id="page-wallet">
+<div class="card profile">
+<div class="prow"><div class="avatar">👤</div>
+<div><div class="pname" id="vmhName">(no name)</div><div class="phandle" id="vmhHandle">@vmh_user · .vmh name</div></div></div>
+<div class="bigbal" id="vmhBal">— VMH</div>
+<div class="usd">$0.00 · $VMH (Arc Testnet)</div>
+<div class="addrline"><span class="lab">EVM:</span><span id="evmShort">—</span><button class="copybtn" id="copyEvm" aria-label="Copy EVM address">⧉</button></div>
+<div class="addrline"><span class="lab">SOL:</span><span id="solShort">—</span><button class="copybtn" id="copySol" aria-label="Copy Solana address">⧉</button></div>
+<div id="extraAddr" class="mono muted" style="margin-top:8px"></div>
+<div class="actions">
+<button class="action" id="actSend"><span class="ic">➤</span>Send</button>
+<button class="action" id="actReceive"><span class="ic">⬇</span>Receive</button>
+<button class="action" id="actSign"><span class="ic">✎</span>Sign</button>
+<button class="action" id="actActivity"><span class="ic">◷</span>Activity</button>
+</div>
+<div id="receivePanel" class="hidden center">
+<div class="qrwrap" id="qrBox"></div>
+<div class="mono" id="receiveAddr"></div>
+<button class="btn ghost" id="copyReceive">Copy EVM address</button>
+<p class="muted">Solana: <span class="mono" id="receiveSol"></span></p>
+</div>
+</div>
+
+<div class="card">
+<h2>Assets &amp; Balances</h2>
+<div class="tabs">
+<button id="tabTokens" class="on">Tokens</button>
+<button id="tabChains">Testnets</button>
+</div>
+<div id="assetsTokens">
+<input id="tokenSearch" placeholder="Search tokens" autocapitalize="none" style="margin-top:10px">
+<div id="tokenList"></div>
+<button id="tokenRefresh" class="btn ghost">↻ Load token balances</button>
+</div>
+<div id="assetsChains" class="hidden">
+<div id="balances"></div>
+</div>
+<button id="refreshBtn" class="btn ghost">↻ Refresh balances</button>
+<label>Search network (name or chainId) — 638 chains</label>
+<input id="chainSearch" placeholder="e.g. Hoodi or 560048" autocapitalize="none">
+<label>Chain</label><select id="chainSel" size="6"></select>
+<div id="chainNote" class="muted" style="margin-top:8px"></div>
+</div>
+
+<div class="card" id="sendCard">
+<button class="collapseHead" id="sendHead"><h2>Send (EVM)</h2><span class="chev" id="sendChev">⌃</span></button>
+<div id="sendBody">
+<div id="mainnetWarn" class="warn hidden">⚠️ REAL VALUE — mainnet selected. Double-check everything.</div>
+<label>Chain</label>
+<select id="sendChainSel"></select>
+<label>To address</label>
+<div class="inputwrap"><input id="sendTo" class="mono" placeholder="0x… or .vmh name" autocapitalize="none">
+<button class="inbtn" id="pasteBtn">⧉ Paste</button></div>
+<label>Amount (native)</label>
+<div class="inputwrap"><input id="sendAmt" inputmode="decimal" placeholder="0.0">
+<button class="inbtn" id="maxBtn">MAX</button></div>
+<div class="muted small" id="sendChainNote" style="margin-top:8px"></div>
+<div class="btnrow">
+<button id="simBtn" class="btn ghost">Simulate</button>
+<button id="sendBtn" class="btn">Review &amp; Send</button>
+</div>
+<div id="simOut" class="mono" style="margin-top:10px"></div>
+<div id="sendOut" class="mono" style="margin-top:10px"></div>
+</div></div>
+
+<div class="card" id="signCard">
+<button class="collapseHead" id="signHead"><h2>Sign Message</h2><span class="chev" id="signChev">⌃</span></button>
+<div id="signBody">
+<label>Message</label><input id="signMsg" value="venomeum wallet test">
+<button id="signBtn" class="btn ghost">Sign Message</button>
+<div id="signOutWrap" class="hidden">
+<div class="sigbox"><span class="mono" id="signOut"></span>
+<button class="copybtn" id="copySig">⧉ Copy</button></div>
+</div>
+</div></div>
+
+<button id="lockBtn" class="lockbtn">🔒 Lock Wallet</button>
+<p class="autolock" id="autolockNote">Auto-lock: 15 min idle &amp; backgrounded</p>
+</div>
+
+<div id="page-activity" class="hidden">
+<div class="card"><h2>Activity</h2>
+<p class="muted">Local history on this device (sends &amp; signatures from this app).</p>
+<div id="activityList"></div>
+<button id="clearActivity" class="btn ghost">Clear history</button>
+</div></div>
+
+<div id="page-browser" class="hidden">
+<div class="card"><h2>Browser</h2>
+<p class="muted">Open a dapp URL. Note: pages opened here do <b>not</b> get an injected Venomeum provider yet — use the browser extension for dapp connections. Never enter your recovery phrase on any website.</p>
+<label>Dapp URL (https)</label>
+<input id="dappUrl" placeholder="https://venomeum.github.io/" autocapitalize="none">
+<button id="dappOpen" class="btn">Open in app</button>
+<button id="dappExternal" class="btn ghost">Open in external browser</button>
+<iframe class="dapp hidden" id="dappFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" title="Dapp browser"></iframe>
+</div></div>
+
+<div id="page-settings" class="hidden">
+<div class="card"><h2>Settings</h2>
+<div class="setrow"><span>Network mode</span><span class="muted" id="setMode">TESTNET</span></div>
+<div class="setrow"><span>Auto-lock</span>
+<select id="autolockSel" style="width:auto;padding:8px">
+<option value="5">5 min</option><option value="15" selected>15 min</option>
+<option value="30">30 min</option><option value="0">Never (not recommended)</option>
+</select></div>
+<div class="setrow"><span>Version</span><span class="muted">v0.2.1 · io.venomeum.wallet</span></div>
+<div class="setrow"><span>GitHub</span><a href="https://github.com/venomeum/venomeum-wallet">github.com/venomeum/venomeum-wallet</a></div>
+<div class="setrow"><span>Website</span><a href="https://venomeum.github.io/">venomeum.github.io</a></div>
+</div>
+
+<div class="card"><h2>Custom networks</h2>
+<button id="customToggle" class="btn ghost">+ Add custom network</button>
+<div id="customForm" class="hidden">
+<label>Name</label><input id="customName" autocapitalize="none">
+<label>Chain ID</label><input id="customId" inputmode="numeric">
+<label>RPC URL (https)</label><input id="customRpc" autocapitalize="none" placeholder="https://…">
+<label>Symbol</label><input id="customSymbol" autocapitalize="none" placeholder="ETH">
+<label>Explorer URL (https, optional)</label><input id="customExplorer" autocapitalize="none">
+<label><input id="customTestnet" type="checkbox" checked style="width:auto"> Testnet</label>
+<button id="customSave" class="btn">Save network</button>
+</div>
+<div id="customList" style="margin-top:10px"></div>
+</div>
+
+<div class="card"><h2>Custom tokens</h2>
+<label>Add custom token (contract address, active chain)</label>
+<input id="customTokenAddr" placeholder="0x…" autocapitalize="none">
+<button id="customTokenAdd" class="btn ghost">Add token (auto-read symbol/decimals)</button>
+<div id="customTokenList" style="margin-top:10px"></div>
+</div>
+
+<div class="card"><h2>Security</h2>
+<p class="muted">Vault: PBKDF2-HMAC-SHA256 600k + AES-256-GCM, wrapped by Android Keystore. No seed export, ever.</p>
+<label>Current password</label><input id="chgOld" type="password" autocomplete="current-password">
+<label>New password (min 12)</label><input id="chgNew" type="password" autocomplete="new-password">
+<label>Confirm new password</label><input id="chgNew2" type="password" autocomplete="new-password">
+<button id="chgPwBtn" class="btn ghost">Change password</button>
+<button id="forgetBtn2" class="btn danger">Forget wallet on this device</button>
+</div>
+<button id="lockBtn2" class="lockbtn">🔒 Lock Wallet</button>
+<p class="autolock">Auto-lock on background &amp; idle timeout</p>
+</div>
+</section>
+
+<nav class="bottomnav hidden" id="bottomNav">
+<button data-page="wallet" class="on"><span class="ic">▣</span>Wallet</button>
+<button data-page="activity"><span class="ic">∿</span>Activity</button>
+<button data-page="browser"><span class="ic">◎</span>Browser</button>
+<button data-page="settings"><span class="ic">⚙</span>Settings</button>
+</nav>
+
+<script src="crypto.js"></script>
+<script src="chains.js"></script>
+<script src="tokens.js"></script>
+<script src="qrcode.js"></script>
+<script src="awk-bundle.js"></script>
+<script>
+'use strict';
+const C = window.VenomeumCrypto;
+const REGISTRY={};
+for(const [id,name,symbol,testnet,rpcs,explorer] of (window.VenomeumChains||[])){
+ if(id==null)continue;
+ REGISTRY[id]={id,name,symbol:symbol||'ETH',testnet:!!testnet,rpc:rpcs[0]||null,rpcs,explorer:explorer||'',custom:false};
+}
+let customChains={}; try{customChains=JSON.parse(localStorage.getItem('vw_custom_chains')||'{}');}catch(e){}
+let customTokens={}; try{customTokens=JSON.parse(localStorage.getItem('vw_custom_tokens')||'{}');}catch(e){}
+let CHAINS={...REGISTRY,...customChains};
+let mode=localStorage.getItem('vw_mode')==='mainnet'?'mainnet':'testnet';
+let activeChainId=Number(localStorage.getItem('vw_chain'))||5042002;
+if(!CHAINS[activeChainId]||(mode==='testnet')!==CHAINS[activeChainId].testnet)activeChainId=mode==='testnet'?5042002:1;
+let assetsTab='tokens';
+function allChains(){
+ const list=[];
+ for(const [id,name,symbol,testnet,rpcs,explorer] of (window.VenomeumChains||[])){
+  if(id!=null&&customChains[id])continue;
+  list.push({id,name,symbol,testnet:!!testnet,rpcs,explorer,custom:false});
+ }
+ for(const c of Object.values(customChains))list.push({...c,rpcs:c.rpcs||[c.rpc]});
+ return list;
+}
+function validateCustomChain(c){
+ const id=Number(c.chainId!=null?c.chainId:c.id);
+ if(!Number.isInteger(id)||id<=0)throw new Error('chainId must be a positive integer');
+ const name=String(c.name||'').trim().slice(0,80); if(!name)throw new Error('Network name required');
+ const rpc=String(c.rpc||'').trim(); let u; try{u=new URL(rpc);}catch(e){throw new Error('RPC URL invalid');}
+ if(u.protocol!=='https:')throw new Error('RPC URL must be https');
+ const explorer=String(c.explorer||'').trim().replace(/\/$/,'');
+ if(explorer){let e;try{e=new URL(explorer);}catch(x){throw new Error('Explorer URL invalid');}
+  if(e.protocol!=='https:')throw new Error('Explorer URL must be https');}
+ return {id,name,symbol:String(c.symbol||'ETH').trim().slice(0,12)||'ETH',testnet:!!c.testnet,rpc,rpcs:[rpc],explorer,custom:true};
+}
+async function checkChainRpc(chain){
+ try{
+  const r=await fetch(chain.rpc,{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_chainId',params:[]})});
+  const j=await r.json(); if(!j.result)return {ok:false,actual:null,warning:'RPC error: '+((j.error&&j.error.message)||r.status)};
+  const actual=parseInt(j.result,16);
+  return actual===chain.id?{ok:true,actual}:{ok:false,actual,warning:'RPC reports chainId '+actual+', not '+chain.id};
+ }catch(e){return {ok:false,actual:null,warning:'RPC unreachable: '+e.message};}
+}
+const VMH_ARC='0xeF8a48269661Fd8d5FE1453A74d27Fe375178cef';
+const NAMES_ARC='0x5a146cC69101e61f1C6700B5C9E781Eb507600A4';
+function autoLockMs(){const m=Number(localStorage.getItem('vw_autolock_min')||'15');
+ return m>0?m*60*1000:0;}
+let unlocked=null, lastActive=Date.now(), lockTimer=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function msg(t,cls){$('msg').innerHTML=t?'<div class="card '+(cls||'')+'">'+esc(t)+'</div>':'';}
+function short(a){return a?a.slice(0,6)+'…'+a.slice(-4):'—';}
+function show(id){
+ ['importView','unlockView','homeView'].forEach(v=>$(v).classList.toggle('hidden',v!==id));
+ const home=id==='homeView';
+ $('bottomNav').classList.toggle('hidden',!home);
+ $('gearBtn').classList.toggle('hidden',!home);
+ $('connPill').classList.toggle('hidden',!home);
+}
+function native(){return window.VenomeumNative||null;}
+function loadVaultRaw(){const n=native(); if(n&&n.loadVault)return n.loadVault()||''; return localStorage.getItem('vw_vault')||'';}
+function saveVaultRaw(s){const n=native(); if(n&&n.saveVault)return n.saveVault(s); localStorage.setItem('vw_vault',s); return true;}
+async function derive(seed){
+ const evm=await C.bip32Derive(seed,"m/44'/60'/0'/0/0");
+ const solSeed=await C.slip10Ed25519(seed,"m/44'/501'/0'/0'");
+ const solPub=await C.ed25519PublicKey(solSeed);
+ let addresses=null;
+ try{ if(window.VenomeumAWK){ const awk=await window.VenomeumAWK.createWallet(seed.slice(),{});
+   addresses=awk.addresses; } }catch(e){}
+ return {seed,evmPriv:evm.privateKey,evmAddress:C.evmAddress(evm.privateKey),
+   solanaSeed:solSeed,solanaAddress:C.base58Encode(solPub),addresses};
+}
+function touch(){lastActive=Date.now();clearTimeout(lockTimer);
+ const ms=autoLockMs(); if(!ms)return;
+ lockTimer=setTimeout(()=>{if(Date.now()-lastActive>=ms)lock();},ms);}
+['click','input','touchstart'].forEach(e=>document.addEventListener(e,touch,true));
+function lock(){if(unlocked){unlocked.seed.fill(0);unlocked.evmPriv.fill(0);unlocked.solanaSeed.fill(0);}
+ unlocked=null;show(loadVaultRaw()?'unlockView':'importView');msg('Locked.');}
+window.__vwOnBackground=function(){if(unlocked)lock();};
+
+// ---------- local activity history ----------
+function loadActivity(){try{return JSON.parse(localStorage.getItem('vw_activity')||'[]');}catch(e){return[];}}
+function logActivity(entry){
+ const list=loadActivity();
+ list.unshift({t:Date.now(),...entry});
+ localStorage.setItem('vw_activity',JSON.stringify(list.slice(0,100)));
+ renderActivity();
+}
+function renderActivity(){
+ const box=$('activityList'); if(!box)return;
+ const list=loadActivity();
+ if(!list.length){box.innerHTML='<p class="muted">No activity yet. Sends and signatures from this app will appear here.</p>';return;}
+ box.innerHTML=list.map(a=>{
+  const when=new Date(a.t).toLocaleString();
+  const title=a.type==='send'?'Sent '+esc(a.amount||'')+' '+esc(a.symbol||'')+' · '+esc(a.chain||'')
+    :a.type==='sign'?'Signed message':'Activity';
+  const detail=a.type==='send'?'To '+esc(short(a.to||''))+(a.hash?' · '+esc(short(a.hash)):'')
+    :esc((a.message||'').slice(0,80));
+  const link=a.explorer&&a.hash?'<div><a href="'+esc(a.explorer)+'/tx/'+esc(a.hash)+'">View on explorer</a></div>':'';
+  return '<div class="actrow"><div><b>'+title+'</b></div><div class="muted">'+detail+'</div>'+
+   '<div class="muted small">'+esc(when)+'</div>'+link+'</div>';
+ }).join('');
+}
+$('clearActivity').onclick=()=>{localStorage.removeItem('vw_activity');renderActivity();};
+
+// ---------- navigation ----------
+function gotoPage(page){
+ for(const p of ['wallet','activity','browser','settings'])
+  $('page-'+p).classList.toggle('hidden',p!==page);
+ document.querySelectorAll('#bottomNav button').forEach(b=>
+  b.classList.toggle('on',b.dataset.page===page));
+ window.scrollTo(0,0);
+ if(page==='activity')renderActivity();
+}
+document.querySelectorAll('#bottomNav button').forEach(b=>b.onclick=()=>gotoPage(b.dataset.page));
+$('gearBtn').onclick=()=>gotoPage('settings');
+$('actActivity').onclick=()=>gotoPage('activity');
+$('actSend').onclick=()=>{$('sendBody').classList.remove('hidden');$('sendChev').textContent='⌃';
+ $('sendCard').scrollIntoView({behavior:'smooth'});};
+$('actSign').onclick=()=>{$('signBody').classList.remove('hidden');$('signChev').textContent='⌃';
+ $('signCard').scrollIntoView({behavior:'smooth'});};
+$('actReceive').onclick=()=>{
+ const p=$('receivePanel'); p.classList.toggle('hidden');
+ if(p.classList.contains('hidden')||!unlocked)return;
+ $('receiveAddr').textContent=unlocked.evmAddress;
+ $('receiveSol').textContent=unlocked.solanaAddress;
+ try{
+  const qr=qrcode(0,'M'); qr.addData(unlocked.evmAddress); qr.make();
+  $('qrBox').innerHTML=qr.createImgTag(5,8);
+ }catch(e){$('qrBox').innerHTML='<span style="color:#000">QR unavailable</span>';}
+};
+function collapse(headId,bodyId,chevId){
+ $(headId).onclick=()=>{const b=$(bodyId);b.classList.toggle('hidden');
+  $(chevId).textContent=b.classList.contains('hidden')?'⌄':'⌃';};
+}
+collapse('sendHead','sendBody','sendChev');
+collapse('signHead','signBody','signChev');
+async function copyText(text,label){
+ try{await navigator.clipboard.writeText(text);msg((label||'Copied')+': '+short(text),'ok');}
+ catch(e){msg('Copy failed — long-press to copy manually.','err');}
+}
+$('copyEvm').onclick=()=>unlocked&&copyText(unlocked.evmAddress,'EVM address copied');
+$('copySol').onclick=()=>unlocked&&copyText(unlocked.solanaAddress,'Solana address copied');
+$('copyReceive').onclick=()=>unlocked&&copyText(unlocked.evmAddress,'EVM address copied');
+$('pasteBtn').onclick=async()=>{
+ try{$('sendTo').value=(await navigator.clipboard.readText()).trim();}
+ catch(e){msg('Paste failed — long-press the field to paste.','err');}
+};
+
+// ---------- RPC / balances ----------
+async function rpc(chainId,method,params){
+ const chain=CHAINS[chainId]; if(!chain)throw new Error('Unknown chain');
+ const urls=chain.rpcs&&chain.rpcs.length?chain.rpcs:(chain.rpc?[chain.rpc]:[]);
+ if(!urls.length)throw new Error(chain.name+' has no public RPC (view-only)');
+ let last;
+ for(const url of urls){
+  try{
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+   const j=await r.json(); if(j.error)throw new Error(j.error.message||'RPC error');
+   return j.result;
+  }catch(e){last=e;}
+ }
+ throw last||new Error('RPC unavailable');
+}
+function fmt(wei,decimals){
+ const d=decimals==null?18:decimals;
+ const v=Number(BigInt(wei))/10**d;
+ return v.toLocaleString('en-US',{maximumFractionDigits:6});
+}
+function iconHtml(logo,symbol){
+ if(logo==='halftone')return '<span class="tokicon"><img src="halftone.jpg" alt=""></span>';
+ if(logo)return '<span class="tokicon"><img src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+esc((symbol||'?').slice(0,2).toUpperCase())+'\'"></span>';
+ return '<span class="tokicon">'+esc((symbol||'?').slice(0,2).toUpperCase())+'</span>';
+}
+async function refresh(){
+ if(!unlocked)return;
+ $('evmShort').textContent=short(unlocked.evmAddress);
+ $('solShort').textContent=unlocked.solanaAddress.slice(0,10)+'…'+unlocked.solanaAddress.slice(-4);
+ const labels={btc:'BTC',btcTestnet:'BTC testnet',ton:'TON',tron:'TRON',near:'NEAR',zcashTestnet:'Zcash testnet'};
+ $('extraAddr').innerText=unlocked.addresses?Object.entries(labels)
+   .filter(([k])=>unlocked.addresses[k]).map(([k,l])=>l+': '+short(unlocked.addresses[k])).join(' · ')
+   :'';
+ const ids=[...new Set([activeChainId,...(mode==='testnet'?[5042002,46630,11155111,560048,84532]:[1,8453])])];
+ const rows=[];
+ for(const id of ids){
+  const c=CHAINS[id]; if(!c)continue;
+  try{const b=await rpc(id,'eth_getBalance',[unlocked.evmAddress,'latest']);
+   rows.push('<div class="tokrow">'+iconHtml('',c.symbol)+'<div class="tokname">'+esc(c.name)+
+    (c.custom?' <span class="toksub">Custom</span>':'')+'</div><div class="tokbal">'+fmt(b)+' '+esc(c.symbol)+'</div></div>');}
+  catch(e){rows.push('<div class="tokrow">'+iconHtml('',c.symbol)+'<div class="tokname">'+esc(c.name)+
+   '</div><span class="offline">Offline</span></div>');}
+ }
+ try{
+  const r=await fetch('https://api.devnet.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[unlocked.solanaAddress]})});
+  const j=await r.json();
+  rows.push('<div class="tokrow">'+iconHtml('','SOL')+'<div class="tokname">Solana devnet</div><div class="tokbal">'+
+   (j.result.value/1e9)+' SOL</div></div>');
+ }catch(e){rows.push('<div class="tokrow">'+iconHtml('','SOL')+
+  '<div class="tokname">Solana devnet</div><span class="offline">Offline</span></div>');}
+ $('balances').innerHTML=rows.join('');
+ try{
+  const sel='0x'+C.bytesToHex(C.keccak256(C.utf8('balanceOf(address)'))).slice(0,8);
+  const data=sel+unlocked.evmAddress.slice(2).toLowerCase().padStart(64,'0');
+  const r=await rpc(5042002,'eth_call',[{to:VMH_ARC,data},'latest']);
+  $('vmhBal').textContent=fmt(r)+' VMH';
+ }catch(e){$('vmhBal').textContent='— VMH';}
+ try{
+  const sel='0x'+C.bytesToHex(C.keccak256(C.utf8('primaryNameOf(address)'))).slice(0,8);
+  const data=sel+unlocked.evmAddress.slice(2).toLowerCase().padStart(64,'0');
+  const r=await rpc(5042002,'eth_call',[{to:NAMES_ARC,data},'latest']);
+  const hex=r.slice(2); const len=parseInt(hex.slice(64,128),16);
+  const name=len>0?new TextDecoder().decode(C.hexToBytes(hex.slice(128,128+len*2))):'';
+  $('vmhName').textContent=name||'(no name)';
+  $('vmhHandle').textContent=name?'@'+name.replace(/\.vmh$/,'')+' · .vmh name':'@vmh_user · .vmh name';
+ }catch(e){$('vmhName').textContent='(no name)';}
+ renderTokens();
+}
+$('refreshBtn').onclick=refresh;
+
+// ---------- assets tabs ----------
+function setAssetsTab(tab){
+ assetsTab=tab;
+ $('tabTokens').classList.toggle('on',tab==='tokens');
+ $('tabChains').classList.toggle('on',tab==='chains');
+ $('tabChains').textContent=mode==='testnet'?'Testnets':'Mainnets';
+ $('assetsTokens').classList.toggle('hidden',tab!=='tokens');
+ $('assetsChains').classList.toggle('hidden',tab!=='chains');
+}
+$('tabTokens').onclick=()=>setAssetsTab('tokens');
+$('tabChains').onclick=()=>setAssetsTab('chains');
+
+// ---------- tokens ----------
+let tokenBalancesCache={};
+function chainTokens(){
+ const base=mode==='testnet'
+  ?((window.VenomeumTestnetTokens||{})[activeChainId]||[])
+   .map(([address,symbol,name,decimals,logo])=>({address,symbol,name,decimals,logo}))
+  :((window.VenomeumTokens||{})[activeChainId]||[])
+   .map(([address,symbol,name,decimals,logo])=>({address,symbol,name,decimals,logo}));
+ const custom=(customTokens[activeChainId]||[]).map(t=>({...t,logo:'',custom:true}));
+ const seen=new Set(custom.map(t=>t.address.toLowerCase()));
+ return [...custom,...base.filter(t=>!seen.has(t.address.toLowerCase()))];
+}
+function renderTokens(){
+ const q=($('tokenSearch').value||'').trim().toLowerCase();
+ const list=chainTokens().filter(t=>!q||t.symbol.toLowerCase().includes(q)||
+  t.name.toLowerCase().includes(q)||t.address.toLowerCase()===q);
+ const box=$('tokenList');
+ if(!list.length){
+  box.innerHTML='<p class="muted">No curated tokens for '+esc(CHAINS[activeChainId].name)+
+   ' — add a custom token in Settings.</p>';
+ }else{
+  box.innerHTML=list.slice(0,50).map(t=>{
+   const bal=tokenBalancesCache[t.address.toLowerCase()];
+   return '<div class="tokrow">'+iconHtml(t.logo,t.symbol)+
+    '<div class="tokname">'+esc(t.symbol)+'<div class="toksub">'+esc(t.name)+
+    (t.custom?' · Custom':'')+'</div></div>'+
+    '<div class="tokbal">'+(bal!=null?esc(bal)+' '+esc(t.symbol):'—')+'</div></div>';
+  }).join('');
+ }
+ const cl=$('customTokenList');
+ const mine=customTokens[activeChainId]||[];
+ cl.innerHTML=mine.length?mine.map(t=>
+  '<div class="setrow"><span>'+esc(t.symbol)+' · '+esc(short(t.address))+'</span>'+
+  '<button class="btn danger" style="width:auto;padding:8px 14px;margin:0" data-deltoken="'+esc(t.address)+'">Delete</button></div>'
+ ).join(''):'<p class="muted">No custom tokens on this chain.</p>';
+ cl.querySelectorAll('[data-deltoken]').forEach(b=>b.onclick=()=>{
+  customTokens[activeChainId]=(customTokens[activeChainId]||[])
+   .filter(t=>t.address.toLowerCase()!==b.dataset.deltoken.toLowerCase());
+  localStorage.setItem('vw_custom_tokens',JSON.stringify(customTokens));
+  renderTokens();
+ });
+}
+$('tokenSearch').oninput=renderTokens;
+async function erc20Call(address,sig){
+ const sel='0x'+C.bytesToHex(C.keccak256(C.utf8(sig))).slice(0,8);
+ return rpc(activeChainId,'eth_call',[{to:address,data:sel},'latest']);
+}
+function decodeString(hex){
+ const h=hex.slice(2);
+ if(h.length<128)return '';
+ const len=parseInt(h.slice(64,128),16);
+ if(!len||len>200)return '';
+ try{return new TextDecoder().decode(C.hexToBytes(h.slice(128,128+len*2)));}catch(e){return '';}
+}
+$('tokenRefresh').onclick=async()=>{
+ if(!unlocked)return;
+ const toks=chainTokens().slice(0,30);
+ tokenBalancesCache={};
+ for(const t of toks){
+  try{
+   const sel='0x'+C.bytesToHex(C.keccak256(C.utf8('balanceOf(address)'))).slice(0,8);
+   const data=sel+unlocked.evmAddress.slice(2).toLowerCase().padStart(64,'0');
+   const r=await rpc(activeChainId,'eth_call',[{to:t.address,data},'latest']);
+   tokenBalancesCache[t.address.toLowerCase()]=fmt(r,t.decimals);
+  }catch(e){tokenBalancesCache[t.address.toLowerCase()]='unavailable';}
+ }
+ renderTokens();
+};
+$('customTokenAdd').onclick=async()=>{
+ try{
+  const address=$('customTokenAddr').value.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(address))throw new Error('Invalid token contract address');
+  const [symHex,nameHex,decHex]=await Promise.all([
+   erc20Call(address,'symbol()'),erc20Call(address,'name()'),erc20Call(address,'decimals()')]);
+  const symbol=decodeString(symHex)||'TOKEN';
+  const name=decodeString(nameHex)||symbol;
+  const decimals=parseInt(decHex,16);
+  if(!Number.isInteger(decimals)||decimals<0||decimals>36)throw new Error('Could not read token decimals');
+  const list=customTokens[activeChainId]||[];
+  if(list.some(t=>t.address.toLowerCase()===address.toLowerCase()))throw new Error('Token already added');
+  list.unshift({address,symbol,name,decimals});
+  customTokens[activeChainId]=list;
+  localStorage.setItem('vw_custom_tokens',JSON.stringify(customTokens));
+  $('customTokenAddr').value='';
+  msg('Custom token added: '+symbol,'ok'); renderTokens();
+ }catch(e){msg(e.message,'err');}
+};
+
+// ---------- import / unlock / lock ----------
+$('importBtn').onclick=async()=>{
+ try{
+  const words=$('mnemonic').value.trim().toLowerCase().split(/\s+/);
+  if(![12,24].includes(words.length)||words.some(w=>!/^[a-z]+$/.test(w)))throw new Error('Enter a 12 or 24 word recovery phrase');
+  if($('pw1').value.length<12)throw new Error('Password must be at least 12 characters');
+  if($('pw1').value!==$('pw2').value)throw new Error('Passwords do not match');
+  msg('Deriving…');
+  const seed=await C.mnemonicToSeed(words.join(' '));
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const key=await C.pbkdf2Sha256($('pw1').value,salt,600000,32);
+  const enc=await C.aesGcmEncrypt(key,seed);
+  const vault=JSON.stringify({v:1,salt:C.bytesToHex(salt),iv:C.bytesToHex(enc.iv),ct:C.bytesToHex(enc.ciphertext),iter:600000});
+  if(!saveVaultRaw(vault))throw new Error('Could not save vault');
+  $('mnemonic').value='';$('pw1').value='';$('pw2').value='';
+  unlocked=await derive(seed);touch();show('homeView');gotoPage('wallet');
+  $('connText').textContent='Connected / Wallet imported';msg('');refresh();
+ }catch(e){msg(e.message,'err');}
+};
+$('unlockBtn').onclick=async()=>{
+ try{
+  const v=JSON.parse(loadVaultRaw());
+  const key=await C.pbkdf2Sha256($('pw').value,C.hexToBytes(v.salt),v.iter,32);
+  let seed; try{seed=await C.aesGcmDecrypt(key,C.hexToBytes(v.iv),C.hexToBytes(v.ct));}
+  catch(e){throw new Error('Wrong password');}
+  $('pw').value='';unlocked=await derive(seed);touch();show('homeView');gotoPage('wallet');
+  $('connText').textContent='Connected / Wallet unlocked';msg('');refresh();
+ }catch(e){msg(e.message,'err');}
+};
+function forgetWallet(){
+ if(!confirm('Forget wallet on this device? Recovery phrase required to restore.'))return;
+ const n=native(); if(n&&n.deleteVault)n.deleteVault(); localStorage.removeItem('vw_vault');
+ if(unlocked){unlocked.seed.fill(0);unlocked.evmPriv.fill(0);unlocked.solanaSeed.fill(0);unlocked=null;}
+ show('importView');msg('Wallet forgotten on this device.');
+}
+$('forgetBtn').onclick=forgetWallet;
+$('forgetBtn2').onclick=forgetWallet;
+$('lockBtn').onclick=lock;
+$('lockBtn2').onclick=lock;
+$('chgPwBtn').onclick=async()=>{
+ try{
+  if(!unlocked)throw new Error('Unlock first');
+  if($('chgNew').value.length<12)throw new Error('New password must be at least 12 characters');
+  if($('chgNew').value!==$('chgNew2').value)throw new Error('New passwords do not match');
+  const v=JSON.parse(loadVaultRaw());
+  const oldKey=await C.pbkdf2Sha256($('chgOld').value,C.hexToBytes(v.salt),v.iter,32);
+  try{await C.aesGcmDecrypt(oldKey,C.hexToBytes(v.iv),C.hexToBytes(v.ct));}
+  catch(e){throw new Error('Current password is wrong');}
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const key=await C.pbkdf2Sha256($('chgNew').value,salt,600000,32);
+  const enc=await C.aesGcmEncrypt(key,unlocked.seed);
+  const vault=JSON.stringify({v:1,salt:C.bytesToHex(salt),iv:C.bytesToHex(enc.iv),ct:C.bytesToHex(enc.ciphertext),iter:600000});
+  if(!saveVaultRaw(vault))throw new Error('Could not save vault');
+  $('chgOld').value='';$('chgNew').value='';$('chgNew2').value='';
+  msg('Password changed.','ok');
+ }catch(e){msg(e.message,'err');}
+};
+$('autolockSel').value=localStorage.getItem('vw_autolock_min')||'15';
+function renderAutolockNote(){
+ const m=localStorage.getItem('vw_autolock_min')||'15';
+ $('autolockNote').textContent=m==='0'?'Auto-lock: on background only'
+  :'Auto-lock: '+m+' min idle & backgrounded';
+}
+$('autolockSel').onchange=()=>{
+ localStorage.setItem('vw_autolock_min',$('autolockSel').value);
+ renderAutolockNote();touch();
+};
+renderAutolockNote();
+
+// ---------- chains / mode / custom networks ----------
+const sel=$('chainSel');
+function chainOption(c){
+ const o=document.createElement('option');
+ o.value=c.id==null?'':c.id; o.disabled=c.id==null;
+ o.textContent=c.name+(c.id!=null?' · '+c.id:' · no chainId in source')+
+  (c.custom?' · Custom':'')+(c.rpcs&&c.rpcs.length?'':' · no RPC (view-only)');
+ if(c.id===activeChainId)o.selected=true;
+ return o;
+}
+function renderChains(){
+ $('modeTestnet').className=mode==='testnet'?'on':'';
+ $('modeMainnet').className=mode==='mainnet'?'on mainnetOn':'';
+ $('modeWarn').classList.toggle('hidden',mode!=='mainnet');
+ $('mainnetWarn').classList.toggle('hidden',mode!=='mainnet');
+ $('connPill').classList.toggle('mainnet',mode==='mainnet');
+ $('setMode').textContent=mode.toUpperCase();
+ setAssetsTab(assetsTab);
+ const q=($('chainSearch').value||'').trim().toLowerCase();
+ const matches=allChains().filter(c=>c.testnet===(mode==='testnet')&&
+  (!q||c.name.toLowerCase().includes(q)||String(c.id)===q));
+ sel.innerHTML='';
+ for(const c of matches.slice(0,200))sel.appendChild(chainOption(c));
+ const sendSel=$('sendChainSel'); sendSel.innerHTML='';
+ const sendMatches=allChains().filter(c=>c.testnet===(mode==='testnet')&&c.id!=null);
+ const pinned=[5042002,46630,11155111,560048,84532,1,8453];
+ sendMatches.sort((a,b)=>{
+  const pa=pinned.indexOf(a.id),pb=pinned.indexOf(b.id);
+  if(pa>=0||pb>=0)return (pa<0?99:pa)-(pb<0?99:pb);
+  return a.name.localeCompare(b.name);
+ });
+ for(const c of sendMatches.slice(0,300)){
+  const o=document.createElement('option');
+  o.value=c.id;
+  o.textContent=c.name+' ('+(c.testnet?'testnet':'MAINNET')+')'+(c.custom?' · Custom':'');
+  if(c.id===activeChainId)o.selected=true;
+  sendSel.appendChild(o);
+ }
+ const active=CHAINS[activeChainId];
+ $('sendChainNote').textContent=active?active.name+' native gas token · '+active.symbol:'';
+ const st=window.VenomeumChainStats||{};
+ $('chainNote').textContent=matches.length+' '+mode+' networks'+
+  (matches.length>200?' (showing 200, search to narrow)':'')+
+  ' · registry '+(st.total||'?')+' chains, '+(st.withRpc||'?')+' with RPC';
+ const cl=$('customList'); cl.innerHTML='';
+ const customs=Object.values(customChains);
+ if(!customs.length)cl.innerHTML='<p class="muted">No custom networks yet.</p>';
+ for(const c of customs){
+  const row=document.createElement('div'); row.className='setrow';
+  const label=document.createElement('span');
+  label.textContent=c.name+' · '+c.id+' · Custom · '+(c.testnet?'testnet':'MAINNET');
+  const btns=document.createElement('span');
+  const edit=document.createElement('button'); edit.className='btn ghost';
+  edit.style.cssText='width:auto;padding:8px 14px;margin:0 6px 0 0'; edit.textContent='Edit';
+  edit.onclick=()=>{$('customName').value=c.name;$('customId').value=c.id;$('customRpc').value=c.rpc;
+   $('customSymbol').value=c.symbol;$('customExplorer').value=c.explorer||'';
+   $('customTestnet').checked=!!c.testnet;$('customForm').classList.remove('hidden');};
+  const del=document.createElement('button'); del.className='btn danger';
+  del.style.cssText='width:auto;padding:8px 14px;margin:0'; del.textContent='Delete';
+  del.onclick=()=>{delete customChains[c.id];CHAINS={...REGISTRY,...customChains};
+   localStorage.setItem('vw_custom_chains',JSON.stringify(customChains));
+   if(!CHAINS[activeChainId])activeChainId=mode==='testnet'?5042002:1;
+   renderChains();refresh();};
+  btns.append(edit,del); row.append(label,btns); cl.appendChild(row);
+ }
+}
+function setActiveChain(id){
+ activeChainId=Number(id); localStorage.setItem('vw_chain',activeChainId);
+ tokenBalancesCache={}; renderChains(); renderTokens(); refresh();
+}
+sel.onchange=()=>setActiveChain(sel.value);
+$('sendChainSel').onchange=e=>setActiveChain(e.target.value);
+$('chainSearch').oninput=renderChains;
+function setMode(next){
+ mode=next; localStorage.setItem('vw_mode',mode);
+ if((mode==='testnet')!==CHAINS[activeChainId].testnet)activeChainId=mode==='testnet'?5042002:1;
+ localStorage.setItem('vw_chain',activeChainId);
+ tokenBalancesCache={}; renderChains(); renderTokens(); refresh();
+}
+$('modeTestnet').onclick=()=>setMode('testnet');
+$('modeMainnet').onclick=()=>{if(confirm('⚠️ REAL VALUE — switch to MAINNET mode? Transactions spend real funds.'))setMode('mainnet');};
+$('customToggle').onclick=()=>$('customForm').classList.toggle('hidden');
+$('customSave').onclick=async()=>{
+ try{
+  const chain=validateCustomChain({name:$('customName').value,chainId:Number($('customId').value),
+   rpc:$('customRpc').value,symbol:$('customSymbol').value,explorer:$('customExplorer').value,
+   testnet:$('customTestnet').checked});
+  const check=await checkChainRpc(chain);
+  if(!check.ok&&!confirm(check.warning+'\nSave anyway?'))return;
+  customChains[chain.id]=chain; CHAINS={...REGISTRY,...customChains};
+  localStorage.setItem('vw_custom_chains',JSON.stringify(customChains));
+  msg('Custom network saved: '+chain.name+' ('+chain.id+')','ok'); renderChains();
+ }catch(e){msg(e.message,'err');}
+};
+renderChains();
+
+// ---------- send / sign ----------
+function parseAmount(s){const p=String(s).trim().split('.');
+ if(!/^\d+$/.test(p[0])||(p[1]&&!/^\d+$/.test(p[1])))throw new Error('Invalid amount');
+ const frac=(p[1]||'').padEnd(18,'0').slice(0,18);
+ return BigInt(p[0])*10n**18n+BigInt(frac||'0');}
+async function resolveRecipient(raw){
+ const to=raw.trim();
+ if(/^0x[0-9a-fA-F]{40}$/.test(to))return to;
+ const label=to.toLowerCase().replace(/\.vmh$/,'');
+ if(/^[a-z0-9-]{1,63}$/.test(label)){
+  const sel='0x'+C.bytesToHex(C.keccak256(C.utf8('resolve(string)'))).slice(0,8);
+  const bytes=C.utf8(label);
+  const data=sel+(32).toString(16).padStart(64,'0')+
+   bytes.length.toString(16).padStart(64,'0')+
+   C.bytesToHex(bytes).padEnd(Math.ceil(bytes.length/32)*64,'0');
+  const r=await rpc(5042002,'eth_call',[{to:NAMES_ARC,data},'latest']);
+  const addr='0x'+r.slice(-40);
+  if(/^0x0{40}$/.test(addr))throw new Error('.vmh name not found: '+to);
+  return addr;
+ }
+ throw new Error('Invalid recipient address');
+}
+async function simulate(){
+ const chainId=activeChainId,to=await resolveRecipient($('sendTo').value);
+ const value=parseAmount($('sendAmt').value||'0');
+ try{await rpc(chainId,'eth_call',[{from:unlocked.evmAddress,to,value:'0x'+value.toString(16),data:'0x'},'latest']);
+  return 'Simulation: would succeed';}
+ catch(e){return 'Simulation: reverted / failed — '+e.message;}
+}
+$('simBtn').onclick=async()=>{try{$('simOut').textContent=await simulate();}
+ catch(e){$('simOut').textContent=e.message;}};
+$('maxBtn').onclick=async()=>{
+ try{
+  const b=await rpc(activeChainId,'eth_getBalance',[unlocked.evmAddress,'latest']);
+  const wei=BigInt(b);
+  $('sendAmt').value=(Number(wei)/1e18).toString();
+  msg('MAX set to full balance — leave room for gas or the send will fail.','err');
+ }catch(e){msg(e.message,'err');}
+};
+$('sendBtn').onclick=async()=>{
+ try{
+  const chainId=activeChainId,chain=CHAINS[chainId];
+  const to=await resolveRecipient($('sendTo').value);
+  const value=parseAmount($('sendAmt').value||'0');
+  const sim=await simulate();
+  const warn=chain.testnet?'':'\n⚠️ REAL VALUE MAINNET';
+  if(!confirm('Send '+$('sendAmt').value+' '+chain.symbol+' on '+chain.name+'\nTo: '+to+'\n'+sim+warn))return;
+  const [nonceHex,gasPriceHex]=await Promise.all([
+   rpc(chainId,'eth_getTransactionCount',[unlocked.evmAddress,'pending']),
+   rpc(chainId,'eth_gasPrice',[]).catch(()=>'0x0')]);
+  let gasLimit=21000n;
+  try{gasLimit=BigInt(await rpc(chainId,'eth_estimateGas',
+   [{from:unlocked.evmAddress,to,value:'0x'+value.toString(16),data:'0x'}]));}catch(e){}
+  gasLimit=gasLimit*120n/100n;
+  const signed=await C.signEip1559(unlocked.evmPriv,{chainId,nonce:BigInt(nonceHex),
+   maxPriorityFeePerGas:BigInt(gasPriceHex),maxFeePerGas:BigInt(gasPriceHex),
+   gasLimit,to,value,data:'0x',accessList:[]});
+  const hash=await rpc(chainId,'eth_sendRawTransaction',[signed.raw]);
+  $('sendOut').innerHTML='Sent: '+(chain.explorer
+   ?'<a href="'+esc(chain.explorer)+'/tx/'+esc(hash)+'">'+esc(hash)+'</a>':esc(hash));
+  logActivity({type:'send',amount:$('sendAmt').value,symbol:chain.symbol,
+   chain:chain.name,to,hash,explorer:chain.explorer||''});
+  refresh();
+ }catch(e){$('sendOut').textContent=e.message;}
+};
+let lastSig='';
+$('signBtn').onclick=async()=>{
+ try{const sig=await C.personalSign(unlocked.evmPriv,C.utf8($('signMsg').value));
+  lastSig=sig;
+  $('signOut').textContent='Signature: '+sig.slice(0,10)+'…'+sig.slice(-6);
+  $('signOutWrap').classList.remove('hidden');
+  logActivity({type:'sign',message:$('signMsg').value});
+ }catch(e){msg(e.message,'err');}
+};
+$('copySig').onclick=()=>lastSig&&copyText(lastSig,'Signature copied');
+
+// ---------- browser tab ----------
+function dappTarget(){
+ let u=$('dappUrl').value.trim()||'https://venomeum.github.io/';
+ if(!/^https:\/\//i.test(u))u='https://'+u;
+ return u;
+}
+$('dappOpen').onclick=()=>{
+ const u=dappTarget();
+ const f=$('dappFrame'); f.src=u; f.classList.remove('hidden');
+ msg('Opened '+u+' — no injected provider in-app yet; never enter your recovery phrase there.','err');
+};
+$('dappExternal').onclick=()=>{window.open(dappTarget(),'_blank');};
+
+renderActivity();
+show(loadVaultRaw()?'unlockView':'importView');
+</script></body></html>
