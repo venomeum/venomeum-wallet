@@ -7,14 +7,22 @@
 </head>
 <body>
 <header>
-  <img class="halftone" src="icons/halftone.jpg" alt="Venomeum halftone mark">
-  <div class="banner">✌ - $VMH</div>
-  <div class="sub">Venomeum Wallet v0.2.0</div>
+  <div class="toprow">
+    <img class="halftone" src="icons/halftone.jpg" alt="Venomeum halftone mark">
+    <button id="gear-btn" class="gear hidden" type="button" aria-label="Settings">⚙</button>
+  </div>
+  <div class="headflex">
+    <div>
+      <div class="banner">VENOMEUM</div>
+      <div class="sub">✌ - $VMH · Wallet v0.2.3 · Testnet-first</div>
+    </div>
+    <span class="pill hidden" id="conn-pill"><span class="dot"></span><span id="conn-text">Connected / Wallet imported</span></span>
+  </div>
 </header>
 <main>
   <section id="view-loading"><p class="muted">Loading…</p></section>
 
-  <section id="view-import" class="hidden">
+  <section id="view-import" class="card hidden">
     <h2>Import wallet</h2>
     <div class="warn">Your recovery phrase is encrypted with your password and never leaves this device.
       Anyone with the phrase controls the funds — never share it, and only import a burner / testnet wallet here.</div>
@@ -27,7 +35,7 @@
     <button id="import-btn" type="button">Import wallet</button>
   </section>
 
-  <section id="view-unlock" class="hidden">
+  <section id="view-unlock" class="card hidden">
     <h2>Welcome back</h2>
     <label for="unlock-password">Password</label>
     <input id="unlock-password" type="password" autocomplete="current-password">
@@ -36,50 +44,188 @@
   </section>
 
   <section id="view-main" class="hidden">
-    <label for="chain-select">Network</label>
-    <select id="chain-select"></select>
+    <div class="modeToggle" role="group" aria-label="Network mode">
+      <button id="mode-testnet" type="button">TESTNET</button>
+      <button id="mode-mainnet" type="button">MAINNET</button>
+    </div>
+    <div id="mainnet-warn" class="warn hidden">⚠️ REAL VALUE — mainnet mode. Transactions spend real funds.</div>
 
-    <div class="card">
-      <h3>Accounts</h3>
-      <div class="addr"><span class="tag">EVM</span><code id="evm-address"></code>
-        <button class="small secondary" id="copy-evm" type="button">Copy</button></div>
-      <div class="addr"><span class="tag">Solana</span><code id="sol-address"></code>
-        <button class="small secondary" id="copy-sol" type="button">Copy</button></div>
-      <div id="extra-addresses"></div>
-      <div class="muted">BTC/TON/TRON/NEAR/Zcash: address-only in v0.2 (AWK core)</div>
+    <div id="page-wallet">
+    <div class="card profile">
+      <div class="prow"><div class="avatar">👤</div>
+        <div><div class="pname" id="vmh-name">(no name)</div>
+        <div class="phandle" id="vmh-handle">@vmh_user · .vmh name</div></div></div>
+      <div class="bigbal"><span id="vmh-balance">—</span> VMH</div>
+      <div class="usd">$0.00 · $VMH (Arc Testnet)</div>
+      <div class="addrline"><span class="lab">EVM:</span><span id="evm-short">—</span>
+        <button class="copybtn" id="copy-evm" type="button" aria-label="Copy EVM address">⧉</button></div>
+      <div class="addrline"><span class="lab">SOL:</span><span id="sol-short">—</span>
+        <button class="copybtn" id="copy-sol" type="button" aria-label="Copy Solana address">⧉</button></div>
+      <div class="actions">
+        <button class="action" id="act-send" type="button"><span class="ic">➤</span>Send</button>
+        <button class="action" id="act-receive" type="button"><span class="ic">⬇</span>Receive</button>
+        <button class="action" id="act-sign" type="button"><span class="ic">✎</span>Sign</button>
+        <button class="action" id="act-activity" type="button"><span class="ic">◷</span>Activity</button>
+      </div>
+      <div id="receive-panel" class="hidden center">
+        <div class="qrwrap" id="qr-box"></div>
+        <div class="mono" id="receive-addr"></div>
+        <button class="secondary" id="copy-receive" type="button">Copy EVM address</button>
+      </div>
+      <details class="moreaddr"><summary>All addresses (AWK multichain)</summary>
+        <div class="addr"><span class="tag">EVM</span><code id="evm-address"></code></div>
+        <div class="addr"><span class="tag">Solana</span><code id="sol-address"></code></div>
+        <div id="extra-addresses"></div>
+        <div class="muted">BTC/TON/TRON/NEAR/Zcash: address-only (AWK core)</div>
+      </details>
     </div>
 
     <div class="card">
-      <h3>Balance</h3>
-      <div class="big" id="native-balance">—</div>
-      <div class="muted" id="balance-note"></div>
-      <button class="secondary" id="refresh-btn" type="button">Refresh balances</button>
+      <h2>Assets &amp; Balances</h2>
+      <div class="tabs">
+        <button id="tab-tokens" class="on" type="button">Tokens</button>
+        <button id="tab-chains" type="button">Testnets</button>
+      </div>
+      <div id="assets-tokens">
+        <input id="token-search" type="search" placeholder="Search tokens" autocomplete="off">
+        <div id="token-list"></div>
+        <button class="secondary" id="token-refresh" type="button">↻ Load token balances</button>
+      </div>
+      <div id="assets-chains" class="hidden">
+        <div class="tokrow"><span class="tokicon" id="native-icon">ETH</span>
+          <div class="tokname" id="balance-chain">—</div>
+          <div class="tokbal" id="native-balance">—</div></div>
+        <div class="muted" id="balance-note"></div>
+        <div class="tokrow"><span class="tokicon">SOL</span>
+          <div class="tokname">Solana devnet</div>
+          <div class="tokbal" id="sol-balance">—</div></div>
+      </div>
+      <button class="secondary" id="refresh-btn" type="button">↻ Refresh balances</button>
+      <label for="chain-search">Network — search 638 chains (name or chainId)</label>
+      <input id="chain-search" type="search" placeholder="e.g. Hoodi or 560048" autocomplete="off">
+      <select id="chain-select" size="6"></select>
+      <div class="muted" id="chain-note"></div>
     </div>
 
-    <div class="card">
-      <h3>$VMH</h3>
-      <div class="kv"><span class="k">VMH balance</span><span class="v" id="vmh-balance">—</span></div>
-      <div class="kv"><span class="k">.vmh name</span><span class="v" id="vmh-name">—</span></div>
-      <div class="links">
-        <a href="https://venomeum.github.io/" target="_blank" rel="noreferrer">https://venomeum.github.io/</a>
-        <a href="https://venomeum.github.io/mint.html" target="_blank" rel="noreferrer">https://venomeum.github.io/mint.html</a>
+    <div class="card" id="send-card">
+      <button class="collapseHead" id="send-head" type="button"><h2>Send (EVM)</h2><span class="chev" id="send-chev">⌃</span></button>
+      <div id="send-body">
+        <label for="send-chain">Chain</label>
+        <select id="send-chain"></select>
+        <label for="send-to">To address</label>
+        <div class="inputwrap"><input id="send-to" placeholder="0x… or .vmh name" autocomplete="off">
+          <button class="inbtn" id="paste-btn" type="button">⧉ Paste</button></div>
+        <label for="send-amount">Amount (native)</label>
+        <div class="inputwrap"><input id="send-amount" inputmode="decimal" placeholder="0.0" autocomplete="off">
+          <button class="inbtn" id="max-btn" type="button">MAX</button></div>
+        <div class="btnrow">
+          <button class="secondary" id="sim-btn" type="button">Simulate</button>
+          <button id="send-btn" type="button">Review &amp; Send</button>
+        </div>
+        <div class="mono" id="sim-out" style="margin-top:10px"></div>
+        <div class="mono" id="send-out" style="margin-top:10px"></div>
       </div>
     </div>
 
-    <div class="card">
-      <h3>Connected sites</h3>
-      <div id="permissions"></div>
-      <p class="muted" id="permissions-empty">No sites connected.</p>
+    <div class="card" id="sign-card">
+      <button class="collapseHead" id="sign-head" type="button"><h2>Sign Message</h2><span class="chev" id="sign-chev">⌃</span></button>
+      <div id="sign-body">
+        <label for="sign-msg">Message</label>
+        <input id="sign-msg" value="venomeum wallet test" autocomplete="off">
+        <button class="secondary" id="sign-btn" type="button">Sign Message</button>
+        <div id="sign-out-wrap" class="hidden">
+          <div class="sigbox"><span class="mono" id="sign-out"></span>
+            <button class="copybtn" id="copy-sig" type="button">⧉ Copy</button></div>
+        </div>
+      </div>
     </div>
 
-    <div class="row">
-      <button class="secondary" id="lock-btn" type="button">Lock</button>
-      <button class="danger" id="forget-btn" type="button">Forget wallet</button>
+    <button class="lockbtn" id="lock-btn" type="button">🔒 Lock Wallet</button>
+    <p class="autolock" id="autolock-note">Auto-lock: 15 min idle</p>
+    </div>
+
+    <div id="page-activity" class="hidden">
+      <div class="card"><h2>Activity</h2>
+        <p class="muted">Local history (sends &amp; signatures from this wallet).</p>
+        <div id="activity-list"></div>
+        <button class="secondary" id="clear-activity" type="button">Clear history</button>
+      </div>
+    </div>
+
+    <div id="page-browser" class="hidden">
+      <div class="card"><h2>Browser</h2>
+        <p class="muted">Dapps connect through the injected Venomeum provider in your browser tabs.
+          Open a dapp in a new tab and connect there. Never enter your recovery phrase on any website.</p>
+        <label for="dapp-url">Dapp URL (https)</label>
+        <input id="dapp-url" placeholder="https://venomeum.github.io/" autocomplete="off">
+        <button id="dapp-open" type="button">Open dapp in new tab</button>
+        <div class="links">
+          <a href="https://venomeum.github.io/" target="_blank" rel="noreferrer">https://venomeum.github.io/</a>
+          <a href="https://venomeum.github.io/mint.html" target="_blank" rel="noreferrer">https://venomeum.github.io/mint.html</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Connected sites</h2>
+        <div id="permissions"></div>
+        <p class="muted" id="permissions-empty">No sites connected.</p>
+      </div>
+    </div>
+
+    <div id="page-settings" class="hidden">
+      <div class="card"><h2>Settings</h2>
+        <div class="setrow"><span>Network mode</span><span class="muted" id="set-mode">TESTNET</span></div>
+        <div class="setrow"><span>Auto-lock</span>
+          <select id="autolock-sel" style="width:auto">
+            <option value="5">5 min</option><option value="15" selected>15 min</option>
+            <option value="30">30 min</option><option value="0">Never</option>
+          </select></div>
+        <div class="setrow"><span>Version</span><span class="muted">v0.2.3</span></div>
+        <div class="setrow"><span>GitHub</span>
+          <a href="https://github.com/venomeum/venomeum-wallet" target="_blank" rel="noreferrer">venomeum/venomeum-wallet</a></div>
+        <div class="setrow"><span>Website</span>
+          <a href="https://venomeum.github.io/" target="_blank" rel="noreferrer">venomeum.github.io</a></div>
+      </div>
+      <div class="card"><h2>Custom networks</h2>
+        <button id="custom-toggle" class="secondary" type="button">+ Add custom network</button>
+        <div id="custom-form" class="hidden">
+          <label>Name</label><input id="custom-name" autocomplete="off">
+          <label>Chain ID</label><input id="custom-id" inputmode="numeric" autocomplete="off">
+          <label>RPC URL (https)</label><input id="custom-rpc" autocomplete="off" placeholder="https://…">
+          <label>Symbol</label><input id="custom-symbol" autocomplete="off" placeholder="ETH">
+          <label>Explorer URL (https, optional)</label><input id="custom-explorer" autocomplete="off">
+          <label><input id="custom-testnet" type="checkbox" checked style="width:auto"> Testnet</label>
+          <button id="custom-save" type="button">Save network</button>
+        </div>
+        <div id="custom-list"></div>
+      </div>
+      <div class="card"><h2>Custom tokens</h2>
+        <label for="custom-token-address">Add custom token (contract address, active chain)</label>
+        <input id="custom-token-address" placeholder="0x…" autocomplete="off">
+        <button class="secondary" id="custom-token-add" type="button">Add token (auto-read symbol/decimals)</button>
+      </div>
+      <div class="card"><h2>Security</h2>
+        <p class="muted">Vault: PBKDF2 600k + AES-256-GCM. No seed export, ever.</p>
+        <label>Current password</label><input id="chg-old" type="password" autocomplete="current-password">
+        <label>New password (min 12)</label><input id="chg-new" type="password" autocomplete="new-password">
+        <label>Confirm new password</label><input id="chg-new2" type="password" autocomplete="new-password">
+        <button class="secondary" id="chg-pw-btn" type="button">Change password</button>
+        <button class="danger" id="forget-btn" type="button">Forget wallet</button>
+      </div>
+      <button class="lockbtn" id="lock-btn2" type="button">🔒 Lock Wallet</button>
     </div>
   </section>
 
   <p class="error" id="error" role="alert"></p>
 </main>
+<nav class="bottomnav hidden" id="bottom-nav">
+  <button data-page="wallet" class="on" type="button"><span class="ic">▣</span>Wallet</button>
+  <button data-page="activity" type="button"><span class="ic">∿</span>Activity</button>
+  <button data-page="browser" type="button"><span class="ic">◎</span>Browser</button>
+  <button data-page="settings" type="button"><span class="ic">⚙</span>Settings</button>
+</nav>
+<script src="chains.js"></script>
+<script src="tokens.js"></script>
+<script src="qrcode.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>
