@@ -1,0 +1,15 @@
+Venomeum Wallet is a free, open-source, testnet-first multichain wallet built for airdrop and testnet work.
+
+Airdrop · Testnet · Zero cost · Free only. DYOR, don't trust — verify.
+
+• 639+ chains with Testnet | Mainnet switch (default Testnet, real-value confirmation)
+• In-app dApp browser: max 8 tabs, Chrome-style omnibox, per-site connection status, favorites, history
+• EIP-1193 / EIP-6963 injected provider with approval sheets, transaction simulation and blind-sign warnings
+• Fingerprint / PIN / password unlock and transaction confirmation
+• Derived accounts: index 0–9999, BIP44/Ledger/Solana/Bitcoin paths, testnet + mainnet addresses (BTC tb1/bc1, TON, Zcash)
+• .vmh soul-bound names, faucets and airdrop tracking shortcuts, on-chain activity, pull-to-refresh, background sync
+• Monochrome halftone theme and line-icon UI, calm wallet home, Discover dApps
+
+Your keys stay on your device. No account, no ads, no analytics trackers. Network calls go to public chain RPCs/explorers and sites you open in the in-app browser. Never enter your recovery phrase on any website. Testnet tokens have no real value.
+
+Credits: Main builder muse.ai · UI/UX improvement suggestions gemini.google.com · Auditor / security hardening claude.ai · zync · NFSW GhostBird. This app was built with AI assistance, disclosed honestly; source is public under Apache-2.0.
