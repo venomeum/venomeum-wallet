@@ -35,3 +35,13 @@ Roadmap: Sui/Aptos/Cosmos/Substrate modules, AWK protocol modules
 AWK React Native core.
 
 License: Apache-2.0 (see LICENSE, NOTICE).
+
+
+## v0.4.3
+
+Security fixes: scam gate, FLAG_SECURE, CSP, PIN KDF, F5.
+
+APK: `venomeum-wallet-v0.4.3.apk`
+SHA256: `4912dbc5ac929f084a6f39aa5d9a80454a058cbfeded3696bd630cc43718df5f`
+
+Credits: muse.ai — main; gemini — UI/UX; claude.ai — auditor / security hardening; zync (claude.ai) — hardening; zync NFSW GhostBird
