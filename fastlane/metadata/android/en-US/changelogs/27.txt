@@ -1,0 +1,1 @@
+v0.4.5: About Security hardening row stacked (no vertical wrap). Wallets sheet two-level: clean switcher (W-badge, .vmh/accounts metadata, Active pill, gear) -> per-wallet profile (rename, .vmh, derived accounts, paths, keystore backup behind auth, guarded remove). All hardening kept.

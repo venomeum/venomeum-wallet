@@ -1,0 +1,1 @@
+v0.4.4: screenshots allowed again on normal screens; FLAG_SECURE now only on seed/backup and PIN/password screens. All v0.4.3 hardening kept.

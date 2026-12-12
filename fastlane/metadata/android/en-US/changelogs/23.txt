@@ -1,0 +1,1 @@
+v0.4.1: Receive address selector decluttered — all 10 networks visible, short labels, chain badges, Mainnet tags, sticky address + Copy footer with Copied feedback.

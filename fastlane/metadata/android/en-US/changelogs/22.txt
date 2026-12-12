@@ -1,0 +1,1 @@
+v0.4.0: faucet hub cooldowns/reminders, airdrop tracker + read-only eligibility, stronger tx risk, .vmh contacts, portfolio chart, backup health, dApp safety score, default device notification sound.

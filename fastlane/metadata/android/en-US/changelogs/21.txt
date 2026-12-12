@@ -1,0 +1,1 @@
+Free AI Agent (on-device assistant + optional BYOK free API key, unsigned intents only), local notifications for wallet updates, activity and faucet reminders with Venomeum ringtone sound option. No server, no push service.

@@ -1,0 +1,1 @@
+v0.4.6: Monochrome halftone theme (additive only, nothing removed). Theme tokens: near-black background, charcoal surfaces, white ink, muted gray, monospace addresses. Halftone motif only on header, lock/About strips, empty states and active-wallet watermark — never behind balances, addresses, sign sheets or browser. All v0.4.5 features and hardening kept.

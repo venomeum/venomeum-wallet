@@ -1,0 +1,1 @@
+v0.4.2: Custom dark Switch to Mainnet modal (no native file:// confirm), Account details derived addresses as collapsible clean rows with copy each, derivation paths under Advanced.

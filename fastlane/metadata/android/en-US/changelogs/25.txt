@@ -1,0 +1,1 @@
+v0.4.3 security hardening: onboarding scam-gate fix, FLAG_SECURE (no screenshots/recording), CSP connect-src https only, new PINs 8-12 digits, KDF iteration clamp, dApp committed-origin approvals.
