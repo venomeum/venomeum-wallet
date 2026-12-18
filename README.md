@@ -137,6 +137,7 @@ License: Apache-2.0 (see LICENSE, NOTICE).
 
 - Main builder: [muse.ai](https://muse.ai)
 - UI/UX improvement suggestions: [gemini.google.com](https://gemini.google.com)
+- UI/UX improvement suggestions: [grok.com](https://grok.com)
 - Auditor / security hardening: [claude.ai](https://claude.ai)
 - Hardening: zync · NFSW GhostBird 🦞
 
@@ -220,3 +221,36 @@ License: Apache-2.0 (see LICENSE, NOTICE).
   locally + copy/export, no seed/keys in logs. Android reality:
   auto-claim runs on app open / panel open / foreground timer while
   open — no background guarantee when the app is closed.
+
+## Grok UX pack (v0.5.2, Android)
+
+- **Home hierarchy**: $VMH balance visual anchor, quick-action dock
+  Send / Receive / DRIP / AI, "Due faucets: X · DRIP ready" smart
+  card deep-linking the Faucet hub, active-wallet indicator +
+  backup-health dot. Halftone never behind numbers/addresses/risk/
+  approvals.
+- **Slide-to-confirm** (85% threshold, spring-back, progress fill,
+  button fallback always) on approval sheets, Mainnet switch and
+  wallet-removal danger zone. Approval details stay visible above
+  the slider.
+- **Gestures**: swipe-to-reveal Copy on address/faucet rows (visible
+  copy remains), long-press copy, pull-to-refresh with visible
+  Refresh fallbacks, bottom-sheet drag handles. No horizontal main
+  navigation; Android edge-back respected.
+- **Semantic haptics** (copy/selection/success/claim/unlock/
+  threshold/high-risk/error) via `performHapticFeedback`, in-app
+  toggle default on, debounced, respects system settings, no new
+  permission.
+- **Notification channels + custom tones**: Activity / Faucet
+  reminders / Wallet updates channels, master + per-category
+  toggles, per-channel sound (Device default / Silent / built-in
+  Drip blip, Chime, Victory nod with preview) and vibration
+  (Light / Standard / Attention / Off). Channel versioning makes
+  changed choices actually apply despite Android channel
+  immutability. Deep links to Faucets/Activity/update check,
+  truncated addresses only, foreground toast instead of heads-up,
+  DND/silent always win, local only.
+- **Accessibility**: 48dp targets, reduced-motion, muted contrast
+  ≥4.5:1, balance skeleton + honest Unavailable/last-success.
+- Credits: muse.ai main builder, gemini.google.com + grok.com
+  UI/UX, claude.ai auditor.
