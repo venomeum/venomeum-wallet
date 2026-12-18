@@ -1,0 +1,1 @@
+v0.5.3 hotfix: fixes blank Home in v0.5.2 (header card only). UX helpers now bind early with fallback, enhancement init is isolated, and a boot watchdog guarantees a view shows. No keys/signing changes.
