@@ -222,6 +222,16 @@ License: Apache-2.0 (see LICENSE, NOTICE).
   auto-claim runs on app open / panel open / foreground timer while
   open — no background guarantee when the app is closed.
 
+## Hotfix (v0.5.3, Android)
+
+- **Blank-Home fix**: v0.5.2 could show only the header card with the
+  rest pitch black. Root cause: the top-level faucet render reached
+  the UX helpers before their `const` declaration executed (TDZ
+  error), killing the inline script before boot. v0.5.3 binds UX
+  helpers early with a fallback stub, isolates every enhancement
+  init (`safeInit`, dev-console log only), and adds a boot watchdog
+  so a view always shows. No keys/signing logic changed.
+
 ## Grok UX pack (v0.5.2, Android)
 
 - **Home hierarchy**: $VMH balance visual anchor, quick-action dock
