@@ -27,18 +27,16 @@ rm -f "$ASSETS_STAGE/drive-backup.js"
   -I "$ANDROID_JAR" \
   --manifest app/src/main/AndroidManifest.xml \
   -A "$ASSETS_STAGE" \
-  --version-code 37 --version-name 0.5.5 \
+  --version-code 38 --version-name 0.5.6 \
   --min-sdk-version 26 --target-sdk-version 34 \
   "$OUT/res-compiled/res.zip"
 # 3. Compile Java
-# v0.5.4: vendored androidx.webkit WebViewAssetLoader subset
-# (exact pin 1.12.1, Apache-2.0, see vendor/androidx-webkit-1.12.1/)
-WEBKIT_JAR="$MOBILE/vendor/androidx-webkit-1.12.1/webkit-assetloader-1.12.1.jar"
-javac -encoding UTF-8 -source 17 -target 17 -cp "$ANDROID_JAR:$WEBKIT_JAR" -d "$OUT/classes" \
+# v0.5.6: no vendored jar (subset was missing classes, launch crash)
+javac -encoding UTF-8 -source 17 -target 17 -cp "$ANDROID_JAR" -d "$OUT/classes" \
   app/src/main/java/io/venomeum/wallet/MainActivity.java
 # 4. Dex
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$OUT/dex" \
-  $(find "$OUT/classes" -name '*.class') "$WEBKIT_JAR"
+  $(find "$OUT/classes" -name '*.class')
 # 5. Add classes.dex to APK
 cd "$OUT/dex" && zip -q "$OUT/unsigned.apk" classes.dex && cd "$MOBILE"
 # 6. Align
@@ -61,9 +59,9 @@ PW=$(cat "$KS_DIR/keystore-password.txt")
 mkdir -p ~/workspace/your_files
 "$BT/apksigner" sign --ks "$KS_DIR/release.keystore" --ks-key-alias venomeum \
   --ks-pass "pass:$PW" --key-pass "pass:$PW" \
-  --out ~/workspace/your_files/venomeum-wallet-v0.5.5.apk "$OUT/aligned.apk"
+  --out ~/workspace/your_files/venomeum-wallet-v0.5.6.apk "$OUT/aligned.apk"
 # 9. Verify
-"$BT/apksigner" verify --verbose --print-certs ~/workspace/your_files/venomeum-wallet-v0.5.5.apk
-"$BT/aapt2" dump badging ~/workspace/your_files/venomeum-wallet-v0.5.5.apk | awk 'NR<=5'
-ls -lh ~/workspace/your_files/venomeum-wallet-v0.5.5.apk
-sha256sum ~/workspace/your_files/venomeum-wallet-v0.5.5.apk
+"$BT/apksigner" verify --verbose --print-certs ~/workspace/your_files/venomeum-wallet-v0.5.6.apk
+"$BT/aapt2" dump badging ~/workspace/your_files/venomeum-wallet-v0.5.6.apk | awk 'NR<=5'
+ls -lh ~/workspace/your_files/venomeum-wallet-v0.5.6.apk
+sha256sum ~/workspace/your_files/venomeum-wallet-v0.5.6.apk
