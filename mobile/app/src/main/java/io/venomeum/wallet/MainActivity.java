@@ -39,6 +39,8 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+
+import androidx.webkit.WebViewAssetLoader;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -55,7 +57,11 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.util.ArrayList;
@@ -73,7 +79,10 @@ import javax.crypto.spec.GCMParameterSpec;
  * browser tabs (one WebView each, own history), and wraps the (already
  * password-encrypted) vault blob with an Android Keystore key before it
  * touches app-private storage:
- *  - wallet WebView: file:///android_asset/index.html (all wallet logic)
+ *  - wallet WebView: https://appassets.androidplatform.net/assets/
+ *    index.html via WebViewAssetLoader (v0.5.4; file/content access
+ *    OFF — the old file:// origin is only read once by the hidden
+ *    localStorage migration view on first v0.5.4 launch)
  *  - dapp tabs: https pages with assets/provider.js injected
  *    (window.ethereum EIP-1193 + EIP-6963). Dapp requests cross the
  *    per-tab VenomeumDapp bridge to native, which forwards them to the
@@ -104,6 +113,18 @@ public class MainActivity extends Activity {
     private static final String KEY_ALIAS = "venomeum_vault_wrap";
     private static final String VAULT_FILE = "vault.bin";
     private static final String BIO_PREFIX = "venomeum_bio_";
+    // v0.5.4: wallet UI origin (WebViewAssetLoader). Settings/contacts/
+    // permissions/claim-log lived in localStorage under the old file://
+    // origin; the encrypted vault itself is native (vault.bin) and is
+    // NOT origin-bound, so no seed re-import is ever needed.
+    static final String WALLET_URL =
+            "https://appassets.androidplatform.net/assets/index.html";
+    private static final String KEY_ORIGIN_MIGRATED = "origin_migrated_v054";
+    private WebViewAssetLoader assetLoader;
+    private WebView migrationView;
+    private boolean migrationDumped = false;
+    private String pendingRestoreJson = null;
+    private boolean restoreApplied = false;
 
     private WebView webView;                 // wallet UI
     private LinearLayout browserLayout;      // omnibox + dapp container
@@ -237,10 +258,21 @@ public class MainActivity extends Activity {
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
-        s.setAllowFileAccess(true);
+        // v0.5.4 file-access patch: wallet assets load over the
+        // WebViewAssetLoader https origin; file and content access are
+        // explicitly OFF (incl. the deprecated file-URL escapes).
+        // Cross-origin https APIs that send no CORS headers (e.g. the
+        // Zcash faucet) go through the wallet-only native httpRequest
+        // bridge fallback instead of universal file access.
+        s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        // RPC calls go to https endpoints from a file:// page.
-        s.setAllowUniversalAccessFromFileURLs(true);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        assetLoader = new WebViewAssetLoader.Builder()
+                .setDomain("appassets.androidplatform.net")
+                .addPathHandler("/assets/",
+                        new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
         // v0.3.1 steady UI: wallet page is locked to device width —
         // no wide viewport, no pinch/double-tap zoom, no sideways scroll.
         s.setUseWideViewPort(false);
@@ -253,9 +285,21 @@ public class MainActivity extends Activity {
         webView.setOverScrollMode(WebView.OVER_SCROLL_IF_CONTENT_SCROLLS);
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public WebResourceResponse shouldInterceptRequest(
+                    WebView view, WebResourceRequest request) {
+                // Serve wallet assets from the APK under the
+                // appassets origin; everything else goes to network.
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                applyPendingRestore(view, url);
+            }
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl() == null ? "" : request.getUrl().toString();
-                if (url.startsWith("file://") || url.startsWith("about:")) return false;
+                if (url.startsWith("https://appassets.androidplatform.net/")
+                        || url.startsWith("about:")) return false;
                 if (url.startsWith("https://") || url.startsWith("http://")) {
                     // Explorer / external links open in a NEW browser tab
                     // (max 8); the wallet UI itself never navigates away.
@@ -272,7 +316,8 @@ public class MainActivity extends Activity {
             public void onPermissionRequest(PermissionRequest request) {
                 // Camera for QR scan: wallet page only, video capture only.
                 String origin = String.valueOf(request.getOrigin());
-                boolean walletPage = origin.startsWith("file://");
+                boolean walletPage = origin.startsWith(
+                        "https://appassets.androidplatform.net");
                 if (walletPage && checkSelfPermission(Manifest.permission.CAMERA)
                         == PackageManager.PERMISSION_GRANTED) {
                     String[] wanted = request.getResources();
@@ -438,7 +483,131 @@ public class MainActivity extends Activity {
 
         restoreTabs();
         refreshTabBar();
-        webView.loadUrl("file:///android_asset/index.html");
+        loadWalletWithMigration();
+    }
+
+
+    // ---- v0.5.4 origin migration (file:// -> appassets https) ----
+    // The encrypted vault is native (vault.bin, Keystore-wrapped) and
+    // unaffected. Only localStorage (settings, contacts, permissions,
+    // faucet/airdrop state) is origin-bound. On first v0.5.4 launch a
+    // hidden, bridge-less WebView loads the exact old URL once, dumps
+    // localStorage in memory (never logged, never written to native
+    // storage; vw_vault excluded — native vault is authoritative),
+    // and the wallet page restores missing keys under the new origin
+    // then reloads once so boot reads them. Old-origin data is left
+    // untouched as fallback; the done-flag is set only after the
+    // restore count verifies, so any failure retries next launch.
+    private void loadWalletWithMigration() {
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        if (prefs.getBoolean(KEY_ORIGIN_MIGRATED, false)) {
+            webView.loadUrl(WALLET_URL);
+            return;
+        }
+        migrationView = new WebView(this);
+        WebSettings ms = migrationView.getSettings();
+        ms.setJavaScriptEnabled(true);
+        ms.setDomStorageEnabled(true);
+        // File access ON only inside this throwaway hidden view so it
+        // can read the old origin; it has NO JavascriptInterface
+        // bridge, blocks all navigation away, and is destroyed after
+        // the dump. Wallet + dapp WebViews keep file access OFF.
+        ms.setAllowFileAccess(true);
+        ms.setAllowContentAccess(false);
+        ms.setAllowFileAccessFromFileURLs(false);
+        ms.setAllowUniversalAccessFromFileURLs(false);
+        migrationView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                    WebView view, WebResourceRequest request) {
+                return true; // migration view never navigates
+            }
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                dumpOldLocalStorage(view);
+            }
+        });
+        // Fallback: never strand the user on a black screen. If the
+        // dump has not completed in 8s, load the wallet anyway and
+        // retry migration next launch (flag stays unset).
+        syncHandler.postDelayed(() -> {
+            if (!migrationDumped) {
+                destroyMigrationView();
+                if (webView.getUrl() == null) webView.loadUrl(WALLET_URL);
+            }
+        }, 8000);
+        migrationView.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void destroyMigrationView() {
+        if (migrationView != null) {
+            try { migrationView.stopLoading(); migrationView.destroy(); }
+            catch (Exception ignored) {}
+            migrationView = null;
+        }
+    }
+
+    private void dumpOldLocalStorage(WebView view) {
+        if (migrationDumped) return;
+        String js = "(function(){try{var d={},n=0,h=5381;"
+            + "for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);"
+            + "if(!k||k==='vw_vault')continue;var v=localStorage.getItem(k);"
+            + "if(v===null)continue;d[k]=v;n++;"
+            + "var t=k+'='+v;for(var j=0;j<t.length;j++)"
+            + "h=((h<<5)+h+t.charCodeAt(j))|0;}"
+            + "return JSON.stringify({count:n,hash:h,data:d});"
+            + "}catch(e){return '';}})()";
+        view.evaluateJavascript(js, value -> {
+            if (migrationDumped) return;
+            migrationDumped = true;
+            destroyMigrationView();
+            try {
+                // evaluateJavascript returns a JSON-encoded string.
+                String json = new org.json.JSONTokener(value)
+                        .nextValue().toString();
+                JSONObject dump = new JSONObject(json);
+                if (dump.optInt("count", -1) >= 0
+                        && dump.optJSONObject("data") != null) {
+                    pendingRestoreJson = json;
+                }
+            } catch (Exception ignored) {
+                pendingRestoreJson = null; // retry next launch
+            }
+            webView.loadUrl(WALLET_URL);
+        });
+    }
+
+    private void applyPendingRestore(WebView view, String url) {
+        if (pendingRestoreJson == null || restoreApplied) return;
+        if (url == null || !url.startsWith(
+                "https://appassets.androidplatform.net/")) return;
+        restoreApplied = true;
+        String js = "(function(){try{var dump="
+            + pendingRestoreJson + ";var restored=0,skipped=0;"
+            + "for(var k in dump.data){"
+            + "if(localStorage.getItem(k)===null){"
+            + "localStorage.setItem(k,dump.data[k]);restored++;}"
+            + "else skipped++;}"
+            + "return restored+':'+skipped+':'+dump.count;"
+            + "}catch(e){return 'err';}})()";
+        pendingRestoreJson = null;
+        view.evaluateJavascript(js, value -> {
+            try {
+                String result = new org.json.JSONTokener(value)
+                        .nextValue().toString();
+                String[] parts = result.split(":");
+                int restored = Integer.parseInt(parts[0]);
+                int skipped = Integer.parseInt(parts[1]);
+                int count = Integer.parseInt(parts[2]);
+                if (restored + skipped == count) {
+                    getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                            .putBoolean(KEY_ORIGIN_MIGRATED, true).apply();
+                    if (restored > 0) webView.reload();
+                }
+                // Mismatch: flag stays unset, retry next launch;
+                // merge-only restore never overwrites newer data.
+            } catch (Exception ignored) {}
+        });
     }
 
     private int dp(int v) {
@@ -2189,6 +2358,78 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean deleteVault() {
             return new File(getFilesDir(), VAULT_FILE).delete();
+        }
+
+
+        /** v0.5.4 CORS fallback for the wallet page only (this bridge
+         *  is never added to dapp tabs): https APIs without CORS
+         *  headers (e.g. Zcash faucet claim) that the old file://
+         *  universal-access origin could reach. Async; result returns
+         *  via window.__vwHttpDone(id,status,body). Headers/body are
+         *  never logged. Private/loopback hosts are refused. */
+        @JavascriptInterface
+        public void httpRequest(String id, String url, String method,
+                                String headersJson, String body) {
+            new Thread(() -> {
+                int status = 0;
+                String result = "";
+                try {
+                    URL u = new URL(url);
+                    String host = u.getHost() == null ? ""
+                            : u.getHost().toLowerCase();
+                    if (!"https".equals(u.getProtocol())
+                            || host.isEmpty() || host.equals("localhost")
+                            || host.startsWith("127.") || host.startsWith("10.")
+                            || host.startsWith("192.168.")
+                            || host.matches("172\\.(1[6-9]|2[0-9]|3[01])\\..*")) {
+                        throw new IllegalArgumentException("blocked url");
+                    }
+                    HttpURLConnection c =
+                            (HttpURLConnection) u.openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(30000);
+                    c.setRequestMethod(
+                            method == null || method.isEmpty() ? "GET" : method);
+                    if (headersJson != null && !headersJson.isEmpty()) {
+                        JSONObject h = new JSONObject(headersJson);
+                        java.util.Iterator<String> keys = h.keys();
+                        while (keys.hasNext()) {
+                            String k = keys.next();
+                            c.setRequestProperty(k, h.optString(k));
+                        }
+                    }
+                    if (body != null && !body.isEmpty()) {
+                        c.setDoOutput(true);
+                        try (java.io.OutputStream out = c.getOutputStream()) {
+                            out.write(body.getBytes(StandardCharsets.UTF_8));
+                        }
+                    }
+                    status = c.getResponseCode();
+                    InputStream in = status >= 400
+                            ? c.getErrorStream() : c.getInputStream();
+                    if (in != null) {
+                        ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                        byte[] chunk = new byte[8192];
+                        int n;
+                        while ((n = in.read(chunk)) >= 0) {
+                            buf.write(chunk, 0, n);
+                            if (buf.size() > 2 * 1024 * 1024) break;
+                        }
+                        result = buf.toString("UTF-8");
+                    }
+                } catch (Exception e) {
+                    status = 0;
+                    result = String.valueOf(e.getMessage());
+                }
+                final int st = status;
+                final String res = result;
+                runOnUiThread(() -> {
+                    if (webView != null) webView.evaluateJavascript(
+                            "window.__vwHttpDone && window.__vwHttpDone("
+                            + JSONObject.quote(id == null ? "" : id) + ","
+                            + st + "," + JSONObject.quote(res) + ")", null);
+                });
+            }).start();
         }
 
         /** Open a dapp URL in the active tab (new tab if none). */
