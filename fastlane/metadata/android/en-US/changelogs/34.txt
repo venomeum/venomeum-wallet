@@ -1,0 +1,1 @@
+v0.5.2: Grok UX pack — Home balance anchor + Send/Receive/DRIP/AI dock + Due faucets card, slide-to-confirm approvals/Mainnet/removal (button fallback), swipe/pull gestures, semantic haptics, notification channels with custom Drip/Chime/Victory tones + per-channel vibration. Credits grok.com UI/UX.
