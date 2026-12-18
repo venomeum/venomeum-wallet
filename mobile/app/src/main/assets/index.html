@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Venomeum Wallet v0.5.2: Grok UX pack (Home hierarchy + quick dock, slide-to-confirm, swipe/pull gestures, semantic haptics, notification channels + custom tones) + v0.5.1: Faucet Auto-Claim Center (DRIP button, no paste fields, never auto-sign, captcha manual) + v0.4.9: Shutter seal (experimental) + Zcash transparent + Flop connect fix; v0.4.8 Substrate ecosystem (sr25519/SS58, Flop/Westend/Paseo/Polkadot/Kusama + parachains, injectedWeb3 signRaw) + v0.4.7 full-screen halftone lock screen (user motif, uncropped) + v0.4.6 monochrome theme/selective motif elsewhere; never behind balances, addresses, signing or browser viewport. All features/security kept. Credits: muse.ai main builder, gemini.google.com UI/UX, grok.com UI/UX, claude.ai auditor, zync NFSW GhostBird. Official signed build. -->
+<!-- Venomeum Wallet v0.5.3: hotfix blank-Home TDZ (UX bound early + boot watchdog + safeInit isolation) + v0.5.2 Grok UX pack (Home hierarchy + quick dock, slide-to-confirm, swipe/pull gestures, semantic haptics, notification channels + custom tones) + v0.5.1: Faucet Auto-Claim Center (DRIP button, no paste fields, never auto-sign, captcha manual) + v0.4.9: Shutter seal (experimental) + Zcash transparent + Flop connect fix; v0.4.8 Substrate ecosystem (sr25519/SS58, Flop/Westend/Paseo/Polkadot/Kusama + parachains, injectedWeb3 signRaw) + v0.4.7 full-screen halftone lock screen (user motif, uncropped) + v0.4.6 monochrome theme/selective motif elsewhere; never behind balances, addresses, signing or browser viewport. All features/security kept. Credits: muse.ai main builder, gemini.google.com UI/UX, grok.com UI/UX, claude.ai auditor, zync NFSW GhostBird. Official signed build. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file: 'unsafe-inline'; style-src file: 'unsafe-inline'; img-src file: data: blob: https:; font-src file: data:; media-src blob: mediastream: data:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -434,7 +434,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5Z"/></symbol><symbol id="i-receive" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11Z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3.5 7.5h17V11h-17Z"/><path d="M12 7.5V21"/><path d="M12 7.5C8.5 7.5 7.8 3.8 10 3.2c1.9-.5 2 4.3 2 4.3Zm0 0c3.5 0 4.2-3.7 2-4.3-1.9-.5-2 4.3-2 4.3Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.8v2"/></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6.8 5.6A8.5 8.5 0 0 1 20 12v3"/><path d="M4.6 10.5A7.5 7.5 0 0 1 17 6.6"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0v4.2"/><path d="M12 12v5.5"/><path d="M5.2 15.5V18"/><path d="M8.6 16.8v2.4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.4 6.4 0 0 1 12.4 0"/><path d="M15.8 5.4a3.5 3.5 0 0 1 0 6.2"/><path d="M17.6 14.2a6.4 6.4 0 0 1 3.6 5.8"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17.5 7H20"/><circle cx="15" cy="7" r="2.3"/><path d="M4 12h3"/><path d="M11.5 12H20"/><circle cx="9" cy="12" r="2.3"/><path d="M4 17h11"/><path d="M19.5 17H20"/><circle cx="17" cy="17" r="2.3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.3 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1l1.5-1.5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="m8.3 7 7.2-.7M7.2 8.4l3.3 7.2M16.8 9.3l-3.4 6.3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8V12c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V5.8Z"/><path d="m9 11.8 2.2 2.2L15.5 9.7"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 16a8.5 8.5 0 1 1 15 0"/><path d="m12 15.5 4.2-5"/><path d="M4 20h16"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3 3 3-3 5 5"/></symbol><symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.4 2.6 2.6 5-5.4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5 12.7 8.3 17.5 10l-4.8 1.7L11 16.5 9.3 11.7 4.5 10l4.8-1.7Z"/><path d="M18.5 15.5v4M16.5 17.5h4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L8 19Z"/><path d="m14.5 6.5 3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.5 2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5V8h-4.5"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21.5 20h-19Z"/><path d="M12 10v4.4"/><path d="M12 17.2h.01"/></symbol><symbol id="i-pluscircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h3.6l2 2.2h9.4A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><path d="M16.8 15h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h17"/><path d="M7 20v-6M12 20V5M17 20v-9"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6.5 4 13L16 12h5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.8"/></symbol><symbol id="i-arrowdown" viewBox="0 0 24 24"><path d="M12 4v14"/><path d="m6.5 13 5.5 5.5L17.5 13"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 20.5h15"/></symbol></defs></svg>
 <div id="fullHeader">
 <img class="logo" src="halftone.jpg" alt="Venomeum">
-<h1>VENOMEUM <span class="sub" style="font-size:13px;font-weight:600">$VMH · Wallet v0.5.2</span></h1>
+<h1>VENOMEUM <span class="sub" style="font-size:13px;font-weight:600">$VMH · Wallet v0.5.3</span></h1>
 <div class="sub" style="font-size:12.5px">Airdrop · Testnet · Zero cost · Free only. DYOR, don't trust — verify.</div>
 </div>
 <div id="compactBar" class="topbar hidden">
@@ -486,7 +486,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 </section>
 
 <section id="unlockView" class="hidden" aria-label="Wallet locked">
-<div class="lockTop"><span class="lockBrand">VENOMEUM</span><span class="lockPill">$VMH · Wallet v0.5.2</span></div>
+<div class="lockTop"><span class="lockBrand">VENOMEUM</span><span class="lockPill">$VMH · Wallet v0.5.3</span></div>
 <div class="lockState"><svg class="vicon" aria-hidden="true"><use href="#i-lock"/></svg>LOCKED</div>
 <img class="lockMotif" src="halftone-motif.jpg" alt="Venomeum halftone snake victory hand">
 <div class="lockCaption">VENOMEUM</div>
@@ -882,7 +882,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div id="aboutView" class="subview hidden">
 <button class="backlink settingsBack">‹ Settings</button>
 <div class="card"><h2>About</h2>
-<div class="setrow"><span>Version</span><span class="muted">v0.5.2 · io.venomeum.wallet</span></div>
+<div class="setrow"><span>Version</span><span class="muted">v0.5.3 · io.venomeum.wallet</span></div>
 <div class="setrow"><span>GitHub</span><a href="https://github.com/venomeum/venomeum-wallet">github.com/venomeum/venomeum-wallet</a></div>
 <div class="setrow"><span>Website</span><a href="https://venomeum.github.io/">venomeum.github.io</a></div>
 <div class="setrow"><span>Main builder</span><a href="https://muse.ai">muse.ai</a></div>
@@ -1284,6 +1284,29 @@ let unlocked=null, lastActive=Date.now(), lockTimer=null, vmhNameCurrent='';
 let currentView='importView',currentPage='wallet',addingWallet=false,browserReturnPage='browser';
 const pageStack=[];
 const $=id=>document.getElementById(id);
+// v0.5.3 hotfix: bind UX helpers EARLY. v0.5.2 declared
+// `const UX` in the Grok UX section near the end, but the
+// top-level renderFaucets() call reaches renderDueFaucets()->UX
+// thousands of lines earlier: TDZ ReferenceError killed the whole
+// inline script before boot show(), leaving only the header card.
+// Fallback stub: if ux.js ever fails to load, core Home still
+// renders (gestures/haptics degrade, wallet never blanks).
+const UX=window.VenomeumUx||{
+ hapticFor:()=>null,hapticAllowed:()=>false,
+ slideState:p=>({progress:p,complete:p>=0.85,label:'Slide to confirm'}),
+ slideProgress:(dx,w,h)=>Math.max(0,Math.min(1,dx/Math.max(1,w-h))),
+ slideRelease:p=>p>=0.85?{action:'complete',progress:1}:{action:'spring-back',progress:0},
+ clamp01:v=>Math.max(0,Math.min(1,Number(v)||0)),
+ swipeOffset:dx=>Math.max(-128,Math.min(0,Number(dx)||0)),
+ swipeRelease:dx=>(Number(dx)||0)<=-56?{open:true,offset:-128}:{open:false,offset:0},
+ dueFaucetsCount:plan=>(plan&&!plan.refused&&Array.isArray(plan.steps))?plan.steps.length:0,
+ dueFaucetsLabel:(count,mode)=>mode!=='testnet'?'Faucets are testnet-only'
+  :!count?'No faucets due — all on cooldown':'Due faucets: '+count+' · DRIP ready'};
+let lastHapticAt=0,toastTimer=null;
+// UX/enhancement init must never blank Home: isolate each feature,
+// log to dev console only, keep core wallet rendering.
+function safeInit(label,fn){try{fn();}catch(e){
+ try{console.error('[venomeum] init skipped:',label,e&&e.message);}catch(_){}}}
 const icon=n=>'<svg class="vicon" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function msg(t,cls){$('msg').innerHTML=t?'<div class="card msgcard '+(cls||'')+'">'+esc(t)+'</div>':'';}
@@ -1299,6 +1322,14 @@ function show(id){
  $('compactBar').classList.toggle('hidden',!home);
  if(id==='unlockView'){pwExpanded=false;renderUnlockMethods();}
 }
+// v0.5.3 boot watchdog: normal boot shows a view at script end;
+// if anything above/below throws first, still show unlock/import
+// rather than a blank header-only screen.
+setTimeout(()=>{try{
+ const anyVisible=['importView','unlockView','homeView']
+  .some(v=>{const el=$(v);return el&&!el.classList.contains('hidden');});
+ if(!anyVisible)show(hasAnyVault()?'unlockView':'importView');
+}catch(e){try{show('importView');}catch(_){}}},80);
 function native(){return window.VenomeumNative||null;}
 // v0.4.5 scoped FLAG_SECURE: screenshots blocked ONLY on sensitive
 // screens — seed/backup (create/import/backup panels, backup sheet,
@@ -2955,7 +2986,7 @@ async function handleDappRequest(origin,method,params){
  params=params||[];
  if(method==='eth_chainId')return '0x'+activeChainId.toString(16);
  if(method==='net_version')return String(activeChainId);
- if(method==='web3_clientVersion')return 'VenomeumWallet/0.5.2';
+ if(method==='web3_clientVersion')return 'VenomeumWallet/0.5.3';
  if(method==='eth_accounts'){
   const p=dappPermissions()[origin];
   return unlocked&&p?p.accounts:[];
@@ -3055,7 +3086,7 @@ async function handleDappRequest(origin,method,params){
   return {id:++substrateSignSeq,signature};
  }
  if(method==='substrate_signPayload'){
-  throw dappErr(4200,'Substrate extrinsic (transaction) signing is not supported in Venomeum Wallet v0.5.2 yet — message signing (signRaw) works');
+  throw dappErr(4200,'Substrate extrinsic (transaction) signing is not supported in Venomeum Wallet v0.5.3 yet — message signing (signRaw) works');
  }
  if(method==='solana_connect'){
   await requireApproval({title:'Connect Solana account',origin,blind:false,
@@ -4203,7 +4234,7 @@ $('eligCheck').onclick=()=>{
  $('eligOut').textContent='Verdict: '+r.verdict+' ('+r.passed+'/'+r.total+')\n'+
   r.checks.map(c=>(c.ok?'✓ ':'✕ ')+c.label).join('\n')+
   (r.flags.length?'\n'+r.flags.join('\n'):'')+'\n'+r.note;};
-renderFaucets();renderAirdrops();
+safeInit('faucets',renderFaucets);safeInit('airdrops',renderAirdrops);
 $('homeFaucets').onclick=()=>{
  $('airdropPanel').classList.add('hidden');
  $('faucetPanel').classList.toggle('hidden');renderFaucets();
@@ -4670,10 +4701,8 @@ renderDerived();
 // semantic haptics, due-faucets smart card. UI/UX input grok.com +
 // gemini.google.com. No keys/signing changes; every gesture has a
 // visible-button twin; Android edge-back untouched.
-const UX=window.VenomeumUx;
 function hapticsOn(){return localStorage.getItem('vw_haptics')!=='off';}
-let lastHapticAt=0;
-function haptic(event){
+function haptic(event){try{
  const spec=UX.hapticFor(event);if(!spec)return;
  const now=Date.now();
  if(!UX.hapticAllowed(hapticsOn(),lastHapticAt,now))return;
@@ -4681,14 +4710,13 @@ function haptic(event){
  const n=native();
  if(n&&n.haptic)n.haptic(spec.constant);
  else if(navigator.vibrate)navigator.vibrate(event==='error'||event==='highRisk'?[0,60,40,60]:25);
-}
-let toastTimer=null;
-function toast(text){
+}catch(e){}}
+function toast(text){try{
  const el=$('toast');if(!el)return;
  el.textContent=text;el.classList.add('show');
  clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
-}
+}catch(e){}}
 function resetSlide(id,label){
  const track=$(id);if(!track)return;
  const handle=track.querySelector('.slidehandle'),fill=track.querySelector('.slidefill'),
@@ -4737,13 +4765,13 @@ function wireSlide(id,label,onComplete){
   if(e.key==='ArrowLeft'){progress=UX.clamp01(progress-0.2);render();}
  });
 }
-wireSlide('apSlide','Slide to approve',()=>settleApproval(true));
-wireSlide('mainnetSlide','Slide to switch to Mainnet',()=>{haptic('highRisk');settleMainnet(true);});
-wireSlide('profRemoveSlide','Slide to arm removal',()=>{
+safeInit('slide-approve',()=>wireSlide('apSlide','Slide to approve',()=>settleApproval(true)));
+safeInit('slide-mainnet',()=>wireSlide('mainnetSlide','Slide to switch to Mainnet',()=>{haptic('highRisk');settleMainnet(true);}));
+safeInit('slide-remove',()=>wireSlide('profRemoveSlide','Slide to arm removal',()=>{
  $('profRemoveBtn').disabled=false;
  const bio=$('profRemoveBioBtn');if(bio)bio.disabled=false;
  toast('Removal armed — type wallet name + password to finish');
-});
+}));
 function wireSwipeRows(scope){
  if(!scope)return;
  scope.querySelectorAll('[data-swipe-row]').forEach(row=>{
@@ -4772,12 +4800,12 @@ function wireSwipeRows(scope){
   row.addEventListener('touchcancel',end,{passive:true});
  });
 }
-function renderDueFaucets(){
+function renderDueFaucets(){try{
  const el=$('dueFaucetsTitle');if(!el)return;
  let count=0;
  try{count=UX.dueFaucetsCount(FC.queuePlan(faucetState(),Date.now(),mode));}catch(e){}
  el.textContent=UX.dueFaucetsLabel(count,mode);
-}
+}catch(e){try{console.error('[venomeum] due faucets',e&&e.message);}catch(_){}}}
 $('dueFaucetsCard').onclick=()=>{
  haptic('selection');
  $('airdropPanel').classList.add('hidden');
@@ -4787,15 +4815,15 @@ $('dueFaucetsCard').onclick=()=>{
 $('homeAi').onclick=()=>{haptic('selection');openAi();};
 document.querySelectorAll('#bottomNav button').forEach(b=>
  b.addEventListener('click',()=>haptic('selection')));
-renderDueFaucets();
-try{renderBackupHealth();}catch(e){}
+safeInit('due-faucets',renderDueFaucets);
+safeInit('backup-health',renderBackupHealth);
 
 // ---------- v0.3.9 local notifications (no server / no push) ----------
 // Wallet updates: public GitHub Releases check, once/day, notify once
 // per newer version. Activity: background-sync snapshot diff (above).
 // Faucets: local daily reminder. All toggle-gated in Settings →
 // General; Android permission requested only from the Settings button.
-const VW_VERSION='0.5.2';
+const VW_VERSION='0.5.3';
 function notifyOn(kind){
  if(localStorage.getItem('vw_notify_master')==='off')return false;
  return localStorage.getItem('vw_notify_'+kind)!=='off';
@@ -5100,12 +5128,12 @@ $('aiByokAskBtn').onclick=async()=>{
 };
 
 
-renderWalletLabel();
-
-renderActivity();
-renderConnectedSites();
-renderTabs();
-pushBrowserStatus();
-renderAutolockNote();
-show(hasAnyVault()?'unlockView':'importView');
+safeInit('wallet-label',renderWalletLabel);
+safeInit('activity',renderActivity);
+safeInit('connected-sites',renderConnectedSites);
+safeInit('tabs',renderTabs);
+safeInit('browser-status',pushBrowserStatus);
+safeInit('autolock-note',renderAutolockNote);
+try{show(hasAnyVault()?'unlockView':'importView');}
+catch(e){try{show('importView');}catch(_){}}
 </script></body></html>
