@@ -118,6 +118,11 @@ public class MainActivity extends Activity {
     private volatile java.util.Set<String> statusConnectedOrigins =
             new java.util.HashSet<>();
     private FrameLayout dappContainer;
+    // v0.5.1 DRIP Queue bar (native, visible over dapp tab)
+    private LinearLayout dripQueueBar;
+    private TextView dripQueueLabel;
+    private volatile String faucetAutofillAddress = "";
+    private volatile String faucetAutofillHost = "";
     private String providerJs = "";
     private boolean dappVisible = false;
     // v0.4.4 scoped FLAG_SECURE: only sensitive wallet screens
@@ -357,6 +362,40 @@ public class MainActivity extends Activity {
 
         browserLayout.addView(omni, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        // v0.5.1 DRIP Queue bar: step label + Next/Skip/Stop. The user
+        // does every captcha/human check himself in the page; this bar
+        // only advances the queue. Never solves captcha, never signs.
+        dripQueueBar = new LinearLayout(this);
+        dripQueueBar.setOrientation(LinearLayout.HORIZONTAL);
+        dripQueueBar.setGravity(Gravity.CENTER_VERTICAL);
+        dripQueueBar.setBackgroundColor(Color.rgb(10, 10, 10));
+        dripQueueBar.setPadding(dp(8), dp(6), dp(4), dp(6));
+        dripQueueLabel = new TextView(this);
+        dripQueueLabel.setTextColor(Color.WHITE);
+        dripQueueLabel.setTextSize(13);
+        dripQueueBar.addView(dripQueueLabel, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        String[][] qbtns = {{"Done \u2713 Next \u2192", "next"},
+                {"Skip", "skip"}, {"Stop", "stop"}};
+        for (String[] qb : qbtns) {
+            Button b = new Button(this);
+            b.setText(qb[0]); b.setAllCaps(false); b.setTextSize(13);
+            b.setTextColor(Color.WHITE);
+            b.setBackground(roundedBg(Color.rgb(38, 38, 38), 18, 0, 0));
+            b.setPadding(dp(10), dp(6), dp(10), dp(6));
+            final String action = qb[1];
+            b.setOnClickListener(v -> notifyWallet(
+                    "window.__vwDripQueueAction && window.__vwDripQueueAction("
+                    + JSONObject.quote(action) + ")"));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMargins(dp(4), 0, 0, 0);
+            dripQueueBar.addView(b, lp);
+        }
+        dripQueueBar.setVisibility(View.GONE);
+        browserLayout.addView(dripQueueBar, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         dappContainer = new FrameLayout(this);
         browserLayout.addView(dappContainer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -416,6 +455,42 @@ public class MainActivity extends Activity {
     private void injectProvider(WebView view) {
         if (providerJs.isEmpty()) return;
         view.evaluateJavascript(providerJs, null);
+    }
+
+    /** v0.5.1 faucet address autofill: public receive address only,
+     *  host-pinned, fills address input + input/change events.
+     *  Never clicks, submits, solves captcha, or signs. */
+    private void injectFaucetAutofill(WebView view, String url) {
+        String addr = faucetAutofillAddress, host = faucetAutofillHost;
+        if (addr == null || addr.isEmpty() || host == null || host.isEmpty()) return;
+        try {
+            String pageHost = Uri.parse(url == null ? "" : url).getHost();
+            if (!host.equals(pageHost)) return;
+        } catch (Exception e) { return; }
+        String js = "(function(){try{var addr=" + JSONObject.quote(addr) + ";"
+            + "var els=[].slice.call(document.querySelectorAll('input'));"
+            + "var cand=els.filter(function(el){var t=(el.type||'text').toLowerCase();"
+            + "if(['text','search','url',''].indexOf(t)<0)return false;"
+            + "var hint=((el.placeholder||'')+' '+(el.name||'')+' '+(el.id||'')+' '+"
+            + "(el.getAttribute('aria-label')||'')).toLowerCase();"
+            + "return /address|wallet|recipient|account/.test(hint);});"
+            + "var el=cand[0]||els.filter(function(e){return (e.type||'text')==='text'&&!e.value;})[0];"
+            + "if(!el)return false;el.focus();"
+            + "var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value');"
+            + "if(setter&&setter.set)setter.set.call(el,addr);else el.value=addr;"
+            + "el.dispatchEvent(new Event('input',{bubbles:true}));"
+            + "el.dispatchEvent(new Event('change',{bubbles:true}));return true;"
+            + "}catch(e){return false;}})();";
+        view.evaluateJavascript(js, null);
+        // SPA faucets render the form late: retry twice, same host pin.
+        view.postDelayed(() -> injectFaucetAutofillOnce(view, url, js), 1500);
+        view.postDelayed(() -> injectFaucetAutofillOnce(view, url, js), 3500);
+    }
+    private void injectFaucetAutofillOnce(WebView view, String url, String js) {
+        try {
+            String pageHost = Uri.parse(url == null ? "" : url).getHost();
+            if (faucetAutofillHost.equals(pageHost)) view.evaluateJavascript(js, null);
+        } catch (Exception ignored) { }
     }
 
     // ---------- tabs ----------
@@ -1424,6 +1499,7 @@ public class MainActivity extends Activity {
                     t.committedUrl = url;
                     if (v.getTitle() != null) t.title = v.getTitle();
                     injectProvider(v);
+                    injectFaucetAutofill(v, url);
                 }
                 refreshTabBar();
                 persistTabs();
@@ -2069,6 +2145,23 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void closeDapp() {
             showDapp(false);
+        }
+
+        /** v0.5.1 DRIP Queue bar show/hide + step label. */
+        @JavascriptInterface
+        public void setDripQueue(boolean active, String label) {
+            runOnUiThread(() -> {
+                if (dripQueueBar == null) return;
+                dripQueueLabel.setText(label == null ? "" : label);
+                dripQueueBar.setVisibility(active ? View.VISIBLE : View.GONE);
+            });
+        }
+
+        /** v0.5.1: pin public address autofill to one faucet host. */
+        @JavascriptInterface
+        public void setFaucetAutofill(String address, String host) {
+            faucetAutofillAddress = address == null ? "" : address;
+            faucetAutofillHost = host == null ? "" : host;
         }
 
         /** Return to the active tab (no reload; loads if restored lazily). */
