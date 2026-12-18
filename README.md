@@ -185,3 +185,26 @@ License: Apache-2.0 (see LICENSE, NOTICE).
   Substrate methods, so the connect/sign approval sheet never came
   forward and faucet.flop.network could not authorize. Fixed, plus
   earlier provider injection and accounts fallback.
+
+## Faucet Auto-Claim Center (v0.5.0, Android)
+
+- **DRIP button, no paste fields**: wallet fills its own testnet
+  addresses (shown read-only, truncated + copy). One tap claims every
+  due **auto** faucet in sequence with inline progress/result.
+- **Truly auto (verified live 2026-12-18)**: Zcash testnet TAZ only —
+  POST https://faucet.testnet.valargroup.dev/api/claim, 0.125 TAZ/day,
+  paste-address API, no captcha, no signature. Status polled to
+  sent/queued; 429/503 honored with retry_after backoff, no hammering.
+- **Approval queue**: Flop Testnet — you sign every claim in the
+  browser + approval sheet. **Never auto-signed.**
+- **Manual cards** (captcha / proof-of-work / human check, never
+  bypassed): Arc/Circle (2h cooldown), LitVM, DogeOS, Robinhood,
+  Sei Giga (Turnstile), SUI testnet/devnet (Argon2d PoW), NEAR,
+  Solana devnet (RPC airdrop closed), Paseo, Westend, Sepolia pk910.
+  Each card: amount, cooldown, last claim, next-eligible countdown,
+  status, one-tap open.
+- **Safety**: testnet only (DRIP refuses in Mainnet mode), auto-on-open
+  toggle default **off** with first-enable confirm, claim log stored
+  locally + copy/export, no seed/keys in logs. Android reality:
+  auto-claim runs on app open / panel open / foreground timer while
+  open — no background guarantee when the app is closed.
