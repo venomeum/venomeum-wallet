@@ -40,7 +40,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import androidx.webkit.WebViewAssetLoader;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -80,7 +79,7 @@ import javax.crypto.spec.GCMParameterSpec;
  * password-encrypted) vault blob with an Android Keystore key before it
  * touches app-private storage:
  *  - wallet WebView: https://appassets.androidplatform.net/assets/
- *    index.html via WebViewAssetLoader (v0.5.4; file/content access
+ *    index.html via in-app asset server (v0.5.6; file/content access
  *    OFF — the old file:// origin is only read once by the hidden
  *    localStorage migration view on first v0.5.4 launch)
  *  - dapp tabs: https pages with assets/provider.js injected
@@ -120,7 +119,6 @@ public class MainActivity extends Activity {
     static final String WALLET_URL =
             "https://appassets.androidplatform.net/assets/index.html";
     private static final String KEY_ORIGIN_MIGRATED = "origin_migrated_v054";
-    private WebViewAssetLoader assetLoader;
     private WebView migrationView;
     private boolean migrationDumped = false;
     private String pendingRestoreJson = null;
@@ -268,11 +266,6 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setAllowFileAccessFromFileURLs(false);
         s.setAllowUniversalAccessFromFileURLs(false);
-        assetLoader = new WebViewAssetLoader.Builder()
-                .setDomain("appassets.androidplatform.net")
-                .addPathHandler("/assets/",
-                        new WebViewAssetLoader.AssetsPathHandler(this))
-                .build();
         // v0.3.1 steady UI: wallet page is locked to device width —
         // no wide viewport, no pinch/double-tap zoom, no sideways scroll.
         s.setUseWideViewPort(false);
@@ -289,7 +282,7 @@ public class MainActivity extends Activity {
                     WebView view, WebResourceRequest request) {
                 // Serve wallet assets from the APK under the
                 // appassets origin; everything else goes to network.
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+                return serveWalletAsset(request.getUrl());
             }
             @Override
             public void onPageFinished(WebView view, String url) {
@@ -498,6 +491,51 @@ public class MainActivity extends Activity {
     // then reloads once so boot reads them. Old-origin data is left
     // untouched as fallback; the done-flag is set only after the
     // restore count verifies, so any failure retries next launch.
+
+    // v0.5.6 crash fix: v0.5.4/v0.5.5 vendored a WebViewAssetLoader
+    // subset jar missing androidx.core.util.Pair,
+    // androidx.webkit.internal.MimeUtil and ApiHelperForN, so
+    // onCreate died with NoClassDefFoundError on launch. Serve the
+    // same appassets origin ourselves (origin unchanged, so
+    // localStorage/vault/migration state carry over untouched).
+    private WebResourceResponse serveWalletAsset(Uri uri) {
+        if (uri == null || !"https".equals(uri.getScheme())
+                || !"appassets.androidplatform.net".equals(uri.getHost())) {
+            return null;
+        }
+        String path = uri.getPath();
+        if (path == null || !path.startsWith("/assets/")) return null;
+        String name = path.substring("/assets/".length());
+        // Flat asset names only: no traversal, no subdirectories.
+        if (name.isEmpty() || name.contains("/") || name.contains("\\")
+                || name.contains("..")) {
+            return new WebResourceResponse("text/plain", "utf-8", 404,
+                    "Not Found", null,
+                    new java.io.ByteArrayInputStream(new byte[0]));
+        }
+        String mime = "application/octet-stream";
+        if (name.endsWith(".html")) mime = "text/html";
+        else if (name.endsWith(".js")) mime = "text/javascript";
+        else if (name.endsWith(".css")) mime = "text/css";
+        else if (name.endsWith(".json")) mime = "application/json";
+        else if (name.endsWith(".jpg") || name.endsWith(".jpeg")) mime = "image/jpeg";
+        else if (name.endsWith(".png")) mime = "image/png";
+        else if (name.endsWith(".svg")) mime = "image/svg+xml";
+        else if (name.endsWith(".woff2")) mime = "font/woff2";
+        try {
+            InputStream in = getAssets().open(name);
+            java.util.Map<String, String> headers =
+                    new java.util.HashMap<>();
+            headers.put("Cache-Control", "no-store");
+            return new WebResourceResponse(mime, "utf-8", 200, "OK",
+                    headers, in);
+        } catch (Exception e) {
+            return new WebResourceResponse("text/plain", "utf-8", 404,
+                    "Not Found", null,
+                    new java.io.ByteArrayInputStream(new byte[0]));
+        }
+    }
+
     private void loadWalletWithMigration() {
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         if (prefs.getBoolean(KEY_ORIGIN_MIGRATED, false)) {
