@@ -164,3 +164,24 @@ License: Apache-2.0 (see LICENSE, NOTICE).
   **not** in v0.4.8 — `signPayload` rejects with a clear error. Address,
   balance and message signing only. Privy/Reown still not integrated;
   Drive backup prep still gated off.
+
+## Shutter seal + Zcash + Flop connect fix (v0.4.9, Android)
+
+- **Shutter seal (Experimental, unaudited upstream)**: seal a short note
+  until a reveal time via @anywalletkit/shutter 0.1.0 (Apache-2.0,
+  exact-pinned, beta). Chiado testnet default (free, no gas — identity
+  registered through the Shutter API); Gnosis mainnet only in Mainnet
+  REAL VALUE mode, API rate limits apply. Anyone holding the sealed
+  blob can open it after reveal. Seed/key-shaped input is refused.
+  Encrypted-mempool sending is **not** included (Gnosis mempool
+  decommissioned). No privacy/earnings guarantee.
+- **Zcash**: transparent address from the wallet seed at
+  m/44'/133'/0'/0/index — testnet tm… / mainnet t1… per mode, copy +
+  explorer + balance view (public explorer API, "Unavailable" on
+  rate-limit). Address/balance view only: no shielded, no Bonsai PQ
+  signing, no send yet. NU8 mainnet live 2026-12-17 block 3,685,000.
+  Faucet hub: Zcash testnet faucet (0.125 TAZ/day).
+- **Flop connect fix**: v0.4.8 native approval routing missed the
+  Substrate methods, so the connect/sign approval sheet never came
+  forward and faucet.flop.network could not authorize. Fixed, plus
+  earlier provider injection and accounts fallback.
