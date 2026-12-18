@@ -25,6 +25,9 @@ import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.media.MediaPlayer;
+import android.media.RingtoneManager;
 import android.view.WindowManager;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -194,9 +197,33 @@ public class MainActivity extends Activity {
         }
     };
 
+    private String pendingDeepLink = null;
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String target = intent == null ? null
+                : intent.getStringExtra("vw_deep_link");
+        if (target != null) deliverDeepLink(target);
+    }
+
+    private void deliverDeepLink(String target) {
+        if (!"faucets".equals(target) && !"activity".equals(target)
+                && !"releases".equals(target)) return;
+        pendingDeepLink = target;
+        // Wallet page may still be loading/locked; JS no-ops when
+        // locked and the extra is re-delivered on foreground.
+        notifyWallet("window.__vwDeepLink && window.__vwDeepLink("
+                + JSONObject.quote(target) + ")");
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (getIntent() != null) {
+            pendingDeepLink = getIntent().getStringExtra("vw_deep_link");
+        }
         // v0.4.4: FLAG_SECURE scoped to sensitive screens only
         // (seed/backup reveal, PIN/password entry) via the
         // VenomeumNative.setSecureScreen bridge toggle; normal
@@ -1986,31 +2013,94 @@ public class MainActivity extends Activity {
         return checkSelfPermission("android.permission.POST_NOTIFICATIONS")
                 == PackageManager.PERMISSION_GRANTED;
     }
-    private boolean postLocalNotification(int id, String title, String body, String sound) {
+    /* v0.5.2 Grok UX pack: per-category channels (Activity /
+     * Faucet reminders / Wallet updates) with custom built-in
+     * tones (drip/chime/victory, res/raw, <1s) + vibration choices.
+     * Android channel sound/vibration are immutable once created,
+     * so the channel id carries sound+vibration (channel
+     * versioning): a changed choice creates a fresh channel that
+     * actually applies, stale venomeum_<cat>_* channels are
+     * deleted. DND / device silent always win — never forced.
+     * No VIBRATE permission added: pattern is set on the channel
+     * and the system decides; in-app haptics use
+     * performHapticFeedback (no permission, respects settings). */
+    private String toneRawName(String sound) {
+        if ("drip".equals(sound)) return "venomeum_drip";
+        if ("chime".equals(sound)) return "venomeum_chime";
+        if ("victory".equals(sound)) return "venomeum_victory";
+        return null;
+    }
+    private long[] vibrationPattern(String vibration) {
+        if ("light".equals(vibration)) return new long[]{0, 80};
+        if ("standard".equals(vibration)) return new long[]{0, 150};
+        if ("attention".equals(vibration)) return new long[]{0, 100, 80, 100};
+        return null; // off
+    }
+    private boolean postLocalNotification(int id, String title, String body,
+                                          String category, String sound,
+                                          String vibration) {
         if (!notificationsGranted()) return false;
         try {
             NotificationManager nm =
                     (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return false;
-            // v0.4.0: default device notification sound (ringtone
-            // removed). Channel sound is immutable, so Silent gets
-            // its own channel; everything else uses the device default.
-            String channelId = NOTIFY_CHANNEL;
-            if ("silent".equals(sound)) channelId = NOTIFY_CHANNEL + "_silent";
+            String cat = "faucet".equals(category) || "updates".equals(category)
+                    ? category : "activity";
+            String snd = toneRawName(sound) != null || "silent".equals(sound)
+                    ? sound : "default";
+            String vib = vibrationPattern(vibration) != null
+                    || "off".equals(vibration) ? vibration : "standard";
+            String channelId = "venomeum_" + cat + "_" + snd + "_" + vib;
+            String channelName = "faucet".equals(cat) ? "Faucet reminders"
+                    : "updates".equals(cat) ? "Wallet updates" : "Activity alerts";
+            String deepLink = "faucet".equals(cat) ? "faucets"
+                    : "updates".equals(cat) ? "releases" : "activity";
             if (Build.VERSION.SDK_INT >= 26) {
+                int importance = "activity".equals(cat)
+                        ? NotificationManager.IMPORTANCE_HIGH
+                        : "faucet".equals(cat)
+                        ? NotificationManager.IMPORTANCE_DEFAULT
+                        : NotificationManager.IMPORTANCE_LOW;
                 NotificationChannel ch = new NotificationChannel(
-                        channelId, "Venomeum Wallet",
-                        "silent".equals(sound)
-                                ? NotificationManager.IMPORTANCE_LOW
-                                : NotificationManager.IMPORTANCE_DEFAULT);
-                ch.setDescription("Wallet updates, activity alerts and faucet reminders (local only)");
-                if ("silent".equals(sound)) {
+                        channelId, channelName, importance);
+                ch.setDescription(channelName + " (local only, no push service)");
+                AudioAttributes attrs = new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build();
+                String raw = toneRawName(snd);
+                if ("silent".equals(snd)) {
                     ch.setSound(null, null);
+                } else if (raw != null) {
+                    int resId = getResources().getIdentifier(
+                            raw, "raw", getPackageName());
+                    if (resId != 0) {
+                        ch.setSound(Uri.parse("android.resource://"
+                                + getPackageName() + "/" + resId), attrs);
+                    }
+                } else {
+                    ch.setSound(RingtoneManager.getDefaultUri(
+                            RingtoneManager.TYPE_NOTIFICATION), attrs);
                 }
+                long[] pattern = vibrationPattern(vib);
+                ch.enableVibration(pattern != null);
+                if (pattern != null) ch.setVibrationPattern(pattern);
+                ch.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
                 nm.createNotificationChannel(ch);
+                // Channel versioning cleanup: drop stale versions of
+                // this category so Settings stays clean.
+                for (NotificationChannel old : nm.getNotificationChannels()) {
+                    String oid = old.getId();
+                    if (oid.startsWith("venomeum_" + cat + "_")
+                            && !oid.equals(channelId)) {
+                        nm.deleteNotificationChannel(oid);
+                    }
+                }
             }
             Intent open = new Intent(this, MainActivity.class);
-            open.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            open.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            open.putExtra("vw_deep_link", deepLink);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT
                     | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
             PendingIntent pi = PendingIntent.getActivity(this, id, open, flags);
@@ -2023,12 +2113,18 @@ public class MainActivity extends Activity {
                     .setStyle(new Notification.BigTextStyle()
                             .bigText(body == null ? "" : body))
                     .setContentIntent(pi)
-                    .setAutoCancel(true);
+                    .setAutoCancel(true)
+                    .setVisibility(Notification.VISIBILITY_PRIVATE);
             nm.notify(id, b.build());
             return true;
         } catch (Exception e) {
             return false;
         }
+    }
+    private boolean postLocalNotification(int id, String title, String body,
+                                          String sound) {
+        return postLocalNotification(id, title, body, "activity", sound,
+                "standard");
     }
 
     public class Bridge {
@@ -2388,9 +2484,91 @@ public class MainActivity extends Activity {
             String t = title == null ? "" : title.trim();
             String b = body == null ? "" : body.trim();
             if (t.isEmpty() || t.length() > 80 || b.length() > 240) return false;
-            String snd = "venomeum".equals(sound) || "silent".equals(sound)
+            String snd = toneRawName(sound) != null || "silent".equals(sound)
                     ? sound : "default";
             return postLocalNotification(id, t, b, snd);
+        }
+
+        /** v0.5.2: per-category channel notification. */
+        @JavascriptInterface
+        public boolean notifyChannel(int id, String title, String body,
+                                     String category, String sound,
+                                     String vibration) {
+            String t = title == null ? "" : title.trim();
+            String b = body == null ? "" : body.trim();
+            if (t.isEmpty() || t.length() > 80 || b.length() > 240) return false;
+            return postLocalNotification(id, t, b, category, sound, vibration);
+        }
+
+        /** v0.5.2: preview a built-in custom tone (short, low volume). */
+        @JavascriptInterface
+        public boolean previewTone(String sound) {
+            try {
+                Uri uri;
+                String raw = toneRawName(sound);
+                if (raw != null) {
+                    int resId = getResources().getIdentifier(
+                            raw, "raw", getPackageName());
+                    if (resId == 0) return false;
+                    uri = Uri.parse("android.resource://" + getPackageName()
+                            + "/" + resId);
+                } else if ("default".equals(sound)) {
+                    uri = RingtoneManager.getDefaultUri(
+                            RingtoneManager.TYPE_NOTIFICATION);
+                    if (uri == null) return false;
+                } else {
+                    return false;
+                }
+                runOnUiThread(() -> {
+                    try {
+                        MediaPlayer mp = new MediaPlayer();
+                        mp.setAudioAttributes(new AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                                .setContentType(
+                                        AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build());
+                        mp.setDataSource(MainActivity.this, uri);
+                        mp.setVolume(0.6f, 0.6f);
+                        mp.setOnCompletionListener(MediaPlayer::release);
+                        mp.setOnErrorListener((p, what, extra) -> {
+                            p.release(); return true;
+                        });
+                        mp.prepare();
+                        mp.start();
+                    } catch (Exception ignored) { }
+                });
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** v0.5.2 semantic haptics: performHapticFeedback needs no
+         *  permission and respects system haptic settings. */
+        @JavascriptInterface
+        public void haptic(String constant) {
+            final int code;
+            if ("CONFIRM".equals(constant)) {
+                code = Build.VERSION.SDK_INT >= 30
+                        ? HapticFeedbackConstants.CONFIRM
+                        : HapticFeedbackConstants.CONTEXT_CLICK;
+            } else if ("REJECT".equals(constant)) {
+                code = Build.VERSION.SDK_INT >= 30
+                        ? HapticFeedbackConstants.REJECT
+                        : HapticFeedbackConstants.LONG_PRESS;
+            } else if ("LONG_PRESS".equals(constant)) {
+                code = HapticFeedbackConstants.LONG_PRESS;
+            } else if ("CLOCK_TICK".equals(constant)) {
+                code = HapticFeedbackConstants.CLOCK_TICK;
+            } else {
+                code = HapticFeedbackConstants.CONTEXT_CLICK;
+            }
+            runOnUiThread(() -> {
+                if (webView != null) {
+                    // No ignore-flags: system haptic setting wins.
+                    webView.performHapticFeedback(code);
+                }
+            });
         }
 
         /** Open URL in the system browser (blocked-site fallback). */
