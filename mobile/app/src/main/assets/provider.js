@@ -115,7 +115,7 @@
   // extension interface). enable() asks the wallet page for approval;
   // accounts/signing cross the same bridge — keys never enter this page.
   const substrate = {
-    version: '0.5.1',
+    version: '0.5.2',
     enable(origin) {
       return bridge('substrate_enable', [{ origin: origin || location.origin }])
         .then((res) => {
