@@ -98,6 +98,6 @@ ok(mobile.includes('MAX_BROWSER_TABS=8') && mobile.includes('id="tabList"') &&
    mobile.includes('__vwTabsChanged') && mobile.includes('__vwTabLimit') &&
    mobile.includes('dappRespondTab(req.tabId'),
    'wallet tab list UI + limit handling + per-tab respond');
-ok(mobile.includes('Wallet v0.4.9'), 'mobile version v0.4.9');
+ok(mobile.includes('Wallet v0.5.0'), 'mobile version v0.5.0');
 
 console.log('\nALL PASS (' + n + ' assertions)');
