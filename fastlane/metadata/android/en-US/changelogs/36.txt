@@ -1,0 +1,1 @@
+v0.5.4 security patch: wallet UI moves to WebViewAssetLoader https origin with file/content access OFF. Vault and settings migrate automatically, no seed re-import. DRIP and all features kept.
