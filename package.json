@@ -1,6 +1,6 @@
 {
   "name": "venomeum-wallet",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "private": true,
   "description": "Venomeum Wallet \u2014 clean-room shell + Any Wallet Kit core (Apache-2.0)",
   "license": "Apache-2.0",
