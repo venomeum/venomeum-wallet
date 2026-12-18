@@ -1,0 +1,1 @@
+v0.4.9: Shutter seal experimental (Chiado testnet seal/open note until reveal time), Zcash transparent tm/t1 address + balance view + faucet, Flop faucet connect fix (Substrate approval sheet now comes forward). No shielded Zcash, no encrypted-mempool send.
