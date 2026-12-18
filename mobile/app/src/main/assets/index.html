@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Venomeum Wallet v0.5.6: browser file-access patch (WebViewAssetLoader https origin, file/content access OFF, localStorage origin migration, native CORS fallback) + v0.5.3 hotfix blank-Home TDZ (UX bound early + boot watchdog + safeInit isolation) + v0.5.2 Grok UX pack (Home hierarchy + quick dock, slide-to-confirm, swipe/pull gestures, semantic haptics, notification channels + custom tones) + v0.5.1: Faucet Auto-Claim Center (DRIP button, no paste fields, never auto-sign, captcha manual) + v0.4.9: Shutter seal (experimental) + Zcash transparent + Flop connect fix; v0.4.8 Substrate ecosystem (sr25519/SS58, Flop/Westend/Paseo/Polkadot/Kusama + parachains, injectedWeb3 signRaw) + v0.4.7 full-screen halftone lock screen (user motif, uncropped) + v0.4.6 monochrome theme/selective motif elsewhere; never behind balances, addresses, signing or browser viewport. All features/security kept. Credits: muse.ai main builder, gemini.google.com UI/UX, grok.com UI/UX, claude.ai auditor, zync NFSW GhostBird. Official signed build. -->
+<!-- Venomeum Wallet v0.5.7: browser file-access patch (WebViewAssetLoader https origin, file/content access OFF, localStorage origin migration, native CORS fallback) + v0.5.3 hotfix blank-Home TDZ (UX bound early + boot watchdog + safeInit isolation) + v0.5.2 Grok UX pack (Home hierarchy + quick dock, slide-to-confirm, swipe/pull gestures, semantic haptics, notification channels + custom tones) + v0.5.1: Faucet Auto-Claim Center (DRIP button, no paste fields, never auto-sign, captcha manual) + v0.4.9: Shutter seal (experimental) + Zcash transparent + Flop connect fix; v0.4.8 Substrate ecosystem (sr25519/SS58, Flop/Westend/Paseo/Polkadot/Kusama + parachains, injectedWeb3 signRaw) + v0.4.7 full-screen halftone lock screen (user motif, uncropped) + v0.4.6 monochrome theme/selective motif elsewhere; never behind balances, addresses, signing or browser viewport. All features/security kept. Credits: muse.ai main builder, gemini.google.com UI/UX, grok.com UI/UX, claude.ai auditor, zync NFSW GhostBird. Official signed build. -->
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file: 'unsafe-inline'; style-src file: 'unsafe-inline'; img-src file: data: blob: https:; font-src file: data:; media-src blob: mediastream: data:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src blob: mediastream: data:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Venomeum Wallet</title>
 <style>
@@ -434,7 +434,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5Z"/></symbol><symbol id="i-receive" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11Z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3.5 7.5h17V11h-17Z"/><path d="M12 7.5V21"/><path d="M12 7.5C8.5 7.5 7.8 3.8 10 3.2c1.9-.5 2 4.3 2 4.3Zm0 0c3.5 0 4.2-3.7 2-4.3-1.9-.5-2 4.3-2 4.3Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.8v2"/></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6.8 5.6A8.5 8.5 0 0 1 20 12v3"/><path d="M4.6 10.5A7.5 7.5 0 0 1 17 6.6"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0v4.2"/><path d="M12 12v5.5"/><path d="M5.2 15.5V18"/><path d="M8.6 16.8v2.4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.4 6.4 0 0 1 12.4 0"/><path d="M15.8 5.4a3.5 3.5 0 0 1 0 6.2"/><path d="M17.6 14.2a6.4 6.4 0 0 1 3.6 5.8"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17.5 7H20"/><circle cx="15" cy="7" r="2.3"/><path d="M4 12h3"/><path d="M11.5 12H20"/><circle cx="9" cy="12" r="2.3"/><path d="M4 17h11"/><path d="M19.5 17H20"/><circle cx="17" cy="17" r="2.3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.3 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1l1.5-1.5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="m8.3 7 7.2-.7M7.2 8.4l3.3 7.2M16.8 9.3l-3.4 6.3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8V12c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V5.8Z"/><path d="m9 11.8 2.2 2.2L15.5 9.7"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 16a8.5 8.5 0 1 1 15 0"/><path d="m12 15.5 4.2-5"/><path d="M4 20h16"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3 3 3-3 5 5"/></symbol><symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.4 2.6 2.6 5-5.4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5 12.7 8.3 17.5 10l-4.8 1.7L11 16.5 9.3 11.7 4.5 10l4.8-1.7Z"/><path d="M18.5 15.5v4M16.5 17.5h4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L8 19Z"/><path d="m14.5 6.5 3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.5 2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5V8h-4.5"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21.5 20h-19Z"/><path d="M12 10v4.4"/><path d="M12 17.2h.01"/></symbol><symbol id="i-pluscircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h3.6l2 2.2h9.4A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><path d="M16.8 15h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h17"/><path d="M7 20v-6M12 20V5M17 20v-9"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6.5 4 13L16 12h5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.8"/></symbol><symbol id="i-arrowdown" viewBox="0 0 24 24"><path d="M12 4v14"/><path d="m6.5 13 5.5 5.5L17.5 13"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 20.5h15"/></symbol></defs></svg>
 <div id="fullHeader">
 <img class="logo" src="halftone.jpg" alt="Venomeum">
-<h1>VENOMEUM <span class="sub" style="font-size:13px;font-weight:600">$VMH · Wallet v0.5.6</span></h1>
+<h1>VENOMEUM <span class="sub" style="font-size:13px;font-weight:600">$VMH · Wallet v0.5.7</span></h1>
 <div class="sub" style="font-size:12.5px">Airdrop · Testnet · Zero cost · Free only. DYOR, don't trust — verify.</div>
 </div>
 <div id="compactBar" class="topbar hidden">
@@ -486,7 +486,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 </section>
 
 <section id="unlockView" class="hidden" aria-label="Wallet locked">
-<div class="lockTop"><span class="lockBrand">VENOMEUM</span><span class="lockPill">$VMH · Wallet v0.5.6</span></div>
+<div class="lockTop"><span class="lockBrand">VENOMEUM</span><span class="lockPill">$VMH · Wallet v0.5.7</span></div>
 <div class="lockState"><svg class="vicon" aria-hidden="true"><use href="#i-lock"/></svg>LOCKED</div>
 <img class="lockMotif" src="halftone-motif.jpg" alt="Venomeum halftone snake victory hand">
 <div class="lockCaption">VENOMEUM</div>
@@ -882,7 +882,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div id="aboutView" class="subview hidden">
 <button class="backlink settingsBack">‹ Settings</button>
 <div class="card"><h2>About</h2>
-<div class="setrow"><span>Version</span><span class="muted">v0.5.6 · io.venomeum.wallet</span></div>
+<div class="setrow"><span>Version</span><span class="muted">v0.5.7 · io.venomeum.wallet</span></div>
 <div class="setrow"><span>GitHub</span><a href="https://github.com/venomeum/venomeum-wallet">github.com/venomeum/venomeum-wallet</a></div>
 <div class="setrow"><span>Website</span><a href="https://venomeum.github.io/">venomeum.github.io</a></div>
 <div class="setrow"><span>Main builder</span><a href="https://muse.ai">muse.ai</a></div>
@@ -1253,10 +1253,10 @@ const C = window.VenomeumCrypto;
 const REGISTRY={};
 for(const [id,name,symbol,testnet,rpcs,explorer] of (window.VenomeumChains||[])){
  if(id==null)continue;
- REGISTRY[id]={id,name,symbol:symbol||'ETH',testnet:!!testnet,rpc:rpcs[0]||null,rpcs,explorer:explorer||'',custom:false};
+ REGISTRY[id]={id,name,symbol:symbol||'ETH',testnet:!!testnet,rpc:(rpcs&&rpcs[0])||null,rpcs,explorer:explorer||'',custom:false};
 }
-let customChains={}; try{customChains=JSON.parse(localStorage.getItem('vw_custom_chains')||'{}');}catch(e){}
-let customTokens={}; try{customTokens=JSON.parse(localStorage.getItem('vw_custom_tokens')||'{}');}catch(e){}
+let customChains={}; try{customChains=JSON.parse(localStorage.getItem('vw_custom_chains')||'{}')||{};if(typeof customChains!=='object'||Array.isArray(customChains))customChains={};}catch(e){customChains={};}
+let customTokens={}; try{customTokens=JSON.parse(localStorage.getItem('vw_custom_tokens')||'{}')||{};if(typeof customTokens!=='object'||Array.isArray(customTokens))customTokens={};}catch(e){customTokens={};}
 let CHAINS={...REGISTRY,...customChains};
 let mode=localStorage.getItem('vw_mode')==='mainnet'?'mainnet':'testnet';
 let activeChainId=Number(localStorage.getItem('vw_chain'))||5042002;
@@ -1340,6 +1340,16 @@ const icon=n=>'<svg class="vicon" aria-hidden="true"><use href="#i-'+n+'"/></svg
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function msg(t,cls){$('msg').innerHTML=t?'<div class="card msgcard '+(cls||'')+'">'+esc(t)+'</div>':'';}
 function short(a){return a?a.slice(0,6)+'…'+a.slice(-4):'—';}
+// v0.5.7: never show a raw JS error alone. Friendly note + detail;
+// screenshots stay allowed except seed/PIN screens (FLAG_SECURE).
+let __vwErrShown=false;
+function friendlyError(detail){if(__vwErrShown)return;__vwErrShown=true;
+ try{msg('Something glitched — your wallet and funds are safe. '
+  +'Screenshots are allowed here unless a seed or PIN is showing. '
+  +'Detail: '+String(detail||'unknown').slice(0,140),'err');}catch(e){}}
+window.addEventListener('error',e=>{friendlyError(e&&e.message);});
+window.addEventListener('unhandledrejection',e=>{
+ friendlyError(e&&e.reason&&(e.reason.message||e.reason));});
 function show(id){
  currentView=id;
  ['importView','unlockView','homeView'].forEach(v=>$(v).classList.toggle('hidden',v!==id));
@@ -1350,6 +1360,7 @@ function show(id){
  document.body.classList.toggle('lock-mode',id==='unlockView');
  $('compactBar').classList.toggle('hidden',!home);
  if(id==='unlockView'){pwExpanded=false;renderUnlockMethods();}
+ try{queueSecureScreen();}catch(e){}
 }
 // v0.5.3 boot watchdog: normal boot shows a view at script end;
 // if anything above/below throws first, still show unlock/import
@@ -1367,7 +1378,7 @@ function native(){return window.VenomeumNative||null;}
 // screens allow screenshots for bug reports.
 let secureScreenState=null,secureScreenQueued=false;
 function isShownEl(el){return !!el&&!el.closest('.hidden')&&el.getClientRects().length>0;}
-function updateSecureScreen(){
+function updateSecureScreen(){try{
  const sensitive=isShownEl($('unlockView'))||isShownEl($('importPanel'))
   ||isShownEl($('createPanel'))||isShownEl($('backupPanel'))
   ||isShownEl($('backupSheet'))
@@ -1376,7 +1387,7 @@ function updateSecureScreen(){
  if(sensitive===secureScreenState)return;
  secureScreenState=sensitive;
  const n=native(); if(n&&n.setSecureScreen)n.setSecureScreen(sensitive);
-}
+}catch(e){}}
 function queueSecureScreen(){
  if(secureScreenQueued)return; secureScreenQueued=true;
  requestAnimationFrame(()=>{secureScreenQueued=false;updateSecureScreen();});
@@ -1384,6 +1395,7 @@ function queueSecureScreen(){
 new MutationObserver(queueSecureScreen).observe(document.body,
  {subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
 document.addEventListener('focusin',queueSecureScreen);
+updateSecureScreen();
 function loadVaultRaw(){const n=native(); if(n&&n.loadVault)return n.loadVault()||''; return localStorage.getItem('vw_vault')||'';}
 function saveVaultRaw(s){const n=native(); if(n&&n.saveVault)return n.saveVault(s); localStorage.setItem('vw_vault',s); return true;}
 // Multi-wallet store v2: {v:2,wallets:[{id,name,vault}],activeId} inside the
@@ -1460,7 +1472,7 @@ function saveWalletAuth(auth){
 }
 function biometricStatus(){
  const n=native();
- if(n&&n.biometricStatus){try{return JSON.parse(n.biometricStatus());}catch(e){}}
+ if(n&&n.biometricStatus){try{const b=JSON.parse(n.biometricStatus());if(b&&typeof b==='object')return b;}catch(e){}}
  return {available:false,code:-1,reason:'Fingerprint bridge unavailable (browser preview)'};
 }
 let bioSeq=0; const bioPending={};
@@ -1493,6 +1505,7 @@ function clampKdfIter(it){
  return n;
 }
 async function verifyPassword(entry,password){
+ if(!C||!C.pbkdf2Sha256)throw new Error('Crypto module failed to load — reinstall the latest Venomeum Wallet; your vault is safe on this device');
  const v=entry.vault;
  const key=await C.pbkdf2Sha256(password,C.hexToBytes(v.salt),clampKdfIter(v.iter),32);
  try{return await C.aesGcmDecrypt(key,C.hexToBytes(v.iv),C.hexToBytes(v.ct));}
@@ -1547,7 +1560,7 @@ function renderUnlockMethods(){
  if(!bioBtn)return;
  const showBio=!!(auth.bio&&status.available);
  bioBtn.classList.toggle('hidden',!showBio);
- pinPanel.classList.toggle('hidden',!auth.pin);
+ if(pinPanel)pinPanel.classList.toggle('hidden',!auth.pin);
  const wait=pinLockedMs(auth);
  $('pinLockNote').textContent=wait>0
   ?'PIN locked for '+Math.ceil(wait/1000)+'s — password still works.':'';
@@ -3015,7 +3028,7 @@ async function handleDappRequest(origin,method,params){
  params=params||[];
  if(method==='eth_chainId')return '0x'+activeChainId.toString(16);
  if(method==='net_version')return String(activeChainId);
- if(method==='web3_clientVersion')return 'VenomeumWallet/0.5.6';
+ if(method==='web3_clientVersion')return 'VenomeumWallet/0.5.7';
  if(method==='eth_accounts'){
   const p=dappPermissions()[origin];
   return unlocked&&p?p.accounts:[];
@@ -3115,7 +3128,7 @@ async function handleDappRequest(origin,method,params){
   return {id:++substrateSignSeq,signature};
  }
  if(method==='substrate_signPayload'){
-  throw dappErr(4200,'Substrate extrinsic (transaction) signing is not supported in Venomeum Wallet v0.5.6 yet — message signing (signRaw) works');
+  throw dappErr(4200,'Substrate extrinsic (transaction) signing is not supported in Venomeum Wallet v0.5.7 yet — message signing (signRaw) works');
  }
  if(method==='solana_connect'){
   await requireApproval({title:'Connect Solana account',origin,blind:false,
@@ -3401,15 +3414,15 @@ $('dappBlockedExternal').onclick=()=>{
 };
 
 // ---------- favorites / history / browser settings ----------
-function lsJson(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d));}catch(e){return d;}}
+function lsJson(k,d){try{const v=JSON.parse(localStorage.getItem(k)||JSON.stringify(d));return v==null?d:v;}catch(e){return d;}}
 function favorites(){
  const n=native();
- if(n&&n.getFavorites){try{return JSON.parse(n.getFavorites()||'[]');}catch(e){}}
+ if(n&&n.getFavorites){try{const f=JSON.parse(n.getFavorites()||'[]');return Array.isArray(f)?f:[];}catch(e){}}
  return lsJson('vw_favorites',[]);
 }
 function historyItems(){
  const n=native();
- if(n&&n.getHistory){try{return JSON.parse(n.getHistory()||'[]');}catch(e){}}
+ if(n&&n.getHistory){try{const h=JSON.parse(n.getHistory()||'[]');return Array.isArray(h)?h:[];}catch(e){}}
  return lsJson('vw_history',[]);
 }
 function renderFavorites(){
@@ -3997,7 +4010,11 @@ const FAUCETS=[
 ];
 function faucetOpens(){return lsJson('vw_faucet_opens',{});}
 // ---------- v0.5.0 Faucet Auto-Claim Center ----------
-const FC=window.VenomeumFaucets;
+const FC=window.VenomeumFaucets||new Proxy({CATALOG:[],
+ normalizeState:s=>s||{},queuePlan:()=>({refused:true,steps:[]}),
+ queueSummary:()=>'Faucets unavailable',dueAuto:()=>[],
+ fmtCountdown:()=>'',shortAddr:a=>a||''},
+ {get:(t,k)=>k in t?t[k]:()=>null});
 let dripRunning=false;
 function faucetState(){return FC.normalizeState(lsJson('vw_faucet_center',null));}
 function saveFaucetState(st){localStorage.setItem('vw_faucet_center',JSON.stringify(st));}
@@ -4314,7 +4331,7 @@ function renderPortfolio(){
   :'<p class="muted small">$VMH history builds after a few refreshes.</p>';
 }
 $('portfolioRefresh').onclick=()=>syncWallet('manual');
-function contacts(){return lsJson('vw_contacts',[]);}
+function contacts(){const c=lsJson('vw_contacts',[]);return Array.isArray(c)?c:[];}
 function renderContacts(){
  $('profileLine').textContent=vmhNameCurrent?
   'Your profile: '+vmhNameCurrent+' · '+(unlocked?short(unlocked.evmAddress):'')
@@ -4852,7 +4869,7 @@ safeInit('backup-health',renderBackupHealth);
 // per newer version. Activity: background-sync snapshot diff (above).
 // Faucets: local daily reminder. All toggle-gated in Settings →
 // General; Android permission requested only from the Settings button.
-const VW_VERSION='0.5.6';
+const VW_VERSION='0.5.7';
 function notifyOn(kind){
  if(localStorage.getItem('vw_notify_master')==='off')return false;
  return localStorage.getItem('vw_notify_'+kind)!=='off';
