@@ -43,6 +43,6 @@ ok(html.includes('maybeAutoDriveBackup'),'auto hook');
 ok(html.includes("localStorage.setItem('vw_drive_client_id'"),'BYOK client id saved');
 ok(!html.includes('drive_client_secret')&&!html.includes('CLIENT_SECRET'),'no secret in APK');
 // v0.4.7 theme release: drive prep still gated off
-ok(html.includes("const VW_VERSION='0.4.9'")&&html.includes('const DRIVE_BACKUP_ENABLED=false'),'v0.4.7, drive gated');
+ok(html.includes("const VW_VERSION='0.5.0'")&&html.includes('const DRIVE_BACKUP_ENABLED=false'),'v0.4.7, drive gated');
 console.log(`drive-backup: ${n-fail}/${n} passed`);
 process.exit(fail?1:0);
