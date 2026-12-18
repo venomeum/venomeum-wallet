@@ -186,7 +186,19 @@ License: Apache-2.0 (see LICENSE, NOTICE).
   forward and faucet.flop.network could not authorize. Fixed, plus
   earlier provider injection and accounts fallback.
 
-## Faucet Auto-Claim Center (v0.5.0, Android)
+## Faucet Auto-Claim Center + DRIP Queue (v0.5.1, Android)
+
+- **💧 DRIP ALL queue**: one button walks every due faucet in one
+  flow — auto faucets claim silently first, then each approval/manual
+  faucet opens in a browser tab pre-filled with your own address
+  (address-field autofill, host-pinned; no catalog faucet verifiably
+  supports address URL params, checked live 2026-12-18). You tap only
+  what the site itself asks: its own captcha/human check, claim
+  button, or sign approval (Flop). No artificial verification steps,
+  captcha never solved/bypassed, never auto-signed. Native queue bar
+  shows step x/y with Done ✓ Next / Skip / Stop; end summary counts
+  claimed / done-in-queue / skipped / failed. Not-due faucets are
+  excluded with countdowns. Testnet only.
 
 - **DRIP button, no paste fields**: wallet fills its own testnet
   addresses (shown read-only, truncated + copy). One tap claims every
