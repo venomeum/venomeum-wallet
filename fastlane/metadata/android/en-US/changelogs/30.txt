@@ -1,0 +1,1 @@
+v0.4.8: Substrate ecosystem support — sr25519/SS58 account, Flop Testnet, Westend, Paseo, Polkadot, Kusama, Astar, Acala, Bifrost, Hydration balances, Polkadot.js-style dapp connect + message signing approval, Flop/Paseo/Westend faucets in hub. Extrinsic signing not yet included.
