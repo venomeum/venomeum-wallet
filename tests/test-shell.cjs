@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const ext = path.join(__dirname, '..', 'extension');
 let n = 0; const ok = (c, m) => { assert(c, m); console.log('ok', ++n, '-', m); };
 const man = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.json'), 'utf8'));
-ok(man.manifest_version === 3 && man.version === '0.5.2', 'MV3 v0.5.2');
+ok(man.manifest_version === 3 && man.version === '0.5.3', 'MV3 v0.5.3');
 ok(JSON.stringify(man.permissions.sort()) === '["alarms","storage"]', 'permissions storage+alarms only');
 ok(man.host_permissions.every(h => h.startsWith('https://') && !h.includes('*://')), 'enumerated https host_permissions');
 ok(JSON.stringify(man.optional_host_permissions) === '["https://*/*"]', 'optional https host permission for registry RPCs');
