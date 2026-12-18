@@ -58,3 +58,9 @@ Shutter API bases (chiado staging + gnosis); no telemetry.
 @anywalletkit/shutter@0.1.0  sha512-fU5t3+B0zKWMgl5+K+n7OsdNBapN1kV3Tn0GlVe004hW+b1mok71ZmJ9zL4VFY7tILCez3xZ+l1VuHDtYzpP9A==
 @noble/curves@2.5.0 (MIT, transitive)  sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==
 @noble/hashes@2.5.0 (MIT, transitive; also Zcash hash160)  sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==
+
+WebViewAssetLoader (v0.5.4, mobile): androidx.webkit:webkit 1.12.1
+(Apache-2.0, https://developer.android.com/jetpack/androidx/releases/webkit),
+exact-pinned. Only the WebViewAssetLoader classes are vendored
+(mobile/vendor/androidx-webkit-1.12.1/, LICENSE.txt included).
+AAR sha256 18a0a51ad129e0c8563f031d46c8a7e61169f56ae84e562a0d75686941262111
