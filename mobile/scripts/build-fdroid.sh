@@ -21,14 +21,12 @@ cp app/src/main/assets/* "$ASSETS_STAGE/"; rm -f "$ASSETS_STAGE/drive-backup.js"
   --manifest app/src/main/AndroidManifest.xml -A "$ASSETS_STAGE" \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
   --min-sdk-version 26 --target-sdk-version 34 "$OUT/res-compiled/res.zip"
-# 3. Compile Java (vendored androidx.webkit WebViewAssetLoader subset,
-#    exact pin 1.12.1, Apache-2.0, see vendor/androidx-webkit-1.12.1/)
-WEBKIT_JAR="$MOBILE/vendor/androidx-webkit-1.12.1/webkit-assetloader-1.12.1.jar"
-javac -encoding UTF-8 -source 17 -target 17 -cp "$ANDROID_JAR:$WEBKIT_JAR" \
+# 3. Compile Java (no vendored jar; v0.5.6 crash fix)
+javac -encoding UTF-8 -source 17 -target 17 -cp "$ANDROID_JAR" \
   -d "$OUT/classes" app/src/main/java/io/venomeum/wallet/MainActivity.java
 # 4. Dex
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$OUT/dex" \
-  $(find "$OUT/classes" -name '*.class') "$WEBKIT_JAR"
+  $(find "$OUT/classes" -name '*.class')
 # 5. Add classes.dex + align (unsigned; F-Droid signs)
 cd "$OUT/dex" && zip -q "$OUT/unsigned.apk" classes.dex && cd "$MOBILE"
 "$BT/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
