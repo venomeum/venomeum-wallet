@@ -1,0 +1,1 @@
+v0.5.0: Faucet Auto-Claim Center — big DRIP button, no paste fields, wallet fills own testnet addresses. Auto: Zcash TAZ. Flop approval-only (never auto-sign). Arc/LitVM/DogeOS/Robinhood/Sei/SUI/NEAR + more manual captcha cards with countdowns + claim log. Testnet only.
