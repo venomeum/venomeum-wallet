@@ -1,4 +1,4 @@
-/* Venomeum Wallet v0.5.0 — Faucet Auto-Claim Center logic (pure,
+/* Venomeum Wallet v0.5.1 — Faucet Auto-Claim Center + DRIP Queue logic (pure,
  * testable). DRIP claims only paste-address/no-sign/no-captcha API
  * faucets, testnet only, respecting official rate limits + backoff.
  * Signature faucets (Flop) are approval-queue only — NEVER auto-sign.
@@ -189,6 +189,74 @@
     return st;
   }
 
+
+  /* v0.5.1 DRIP Queue. Prefill research 2026-12-18: no faucet in
+   * the catalog verifiably supports address URL params (Circle, Sei,
+   * Robinhood, DogeOS, LitVM, NEAR, Paseo/Westend, SUI, Solana pages
+   * checked live) — manual steps use JS address-field autofill only.
+   * Flop prefills via wallet connect; Zcash via API. Autofill never
+   * clicks, submits, solves captcha, or signs. */
+  function prefillMethod(entry) {
+    if (!entry) return 'none';
+    if (entry.kind === 'auto') return 'api';
+    if (entry.kind === 'approval') return 'connect';
+    return entry.addressKind === 'none' ? 'none' : 'autofill';
+  }
+  function isDueAny(entry, state, now, mode) {
+    return !!(entry && mode === 'testnet' && now >= nextEligibleAt(entry, state));
+  }
+  /* Queue order: auto (silent) first, then approval, then manual,
+   * catalog order inside each kind. Not-due excluded + listed. */
+  function queuePlan(state, now, mode) {
+    if (mode !== 'testnet') return { steps: [], excluded: CATALOG.slice(), refused: 'mainnet' };
+    var order = { auto: 0, approval: 1, manual: 2 };
+    var due = [], excluded = [];
+    CATALOG.forEach(function (e) {
+      (isDueAny(e, state, now, mode) ? due : excluded).push(e);
+    });
+    due.sort(function (a, b) {
+      return order[a.kind] - order[b.kind] ||
+        CATALOG.indexOf(a) - CATALOG.indexOf(b);
+    });
+    return { steps: due, excluded: excluded, refused: null };
+  }
+  function queueSummary(results) {
+    var c = { claimed: 0, queued: 0, skipped: 0, failed: 0, total: 0 };
+    (results || []).forEach(function (r) {
+      c.total++;
+      if (r.status === 'claimed') c.claimed++;
+      else if (r.status === 'queued' || r.status === 'manual-opened') c.queued++;
+      else if (r.status === 'skipped') c.skipped++;
+      else c.failed++;
+    });
+    return c;
+  }
+  /* Address-field autofill script (public receive address only).
+   * Fills the first plausible address input, fires input/change so
+   * frameworks notice, and stops. No click, no submit, no captcha. */
+  function buildAutofillScript(address) {
+    var addr = JSON.stringify(String(address || ''));
+    return '(function(){try{var addr=' + addr + ';if(!addr)return false;' +
+      'var els=[].slice.call(document.querySelectorAll("input"));' +
+      'var cand=els.filter(function(el){var t=(el.type||"text").toLowerCase();' +
+      'if(["text","search","url",""].indexOf(t)<0)return false;' +
+      'var hint=((el.placeholder||"")+" "+(el.name||"")+" "+(el.id||"")+" "+' +
+      '(el.getAttribute("aria-label")||"")).toLowerCase();' +
+      'return /address|wallet|recipient|account/.test(hint);});' +
+      'var el=cand[0]||els.filter(function(e){return (e.type||"text")==="text"&&!e.value;})[0];' +
+      'if(!el)return false;el.focus();' +
+      'var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value");' +
+      'if(setter&&setter.set)setter.set.call(el,addr);else el.value=addr;' +
+      'el.dispatchEvent(new Event("input",{bubbles:true}));' +
+      'el.dispatchEvent(new Event("change",{bubbles:true}));return true;' +
+      '}catch(e){return false;}})();';
+  }
+  function prefillUrl(entry, address) {
+    /* No verified URL-param prefill exists; URL stays clean, address
+     * never rides in a URL (logs/history). Autofill does the work. */
+    return entry ? entry.url : '';
+  }
+
   var api = { CATALOG: CATALOG, byId: byId, defaultState: defaultState,
     normalizeState: normalizeState, canAuto: canAuto,
     nextEligibleAt: nextEligibleAt, isDue: isDue, dueAuto: dueAuto,
@@ -196,7 +264,9 @@
     fmtCountdown: fmtCountdown, shortAddr: shortAddr,
     logEntry: logEntry, pushLog: pushLog, exportLog: exportLog,
     recordClaim: recordClaim, recordRateLimited: recordRateLimited,
-    recordManualOpen: recordManualOpen };
+    recordManualOpen: recordManualOpen, prefillMethod: prefillMethod,
+    isDueAny: isDueAny, queuePlan: queuePlan, queueSummary: queueSummary,
+    buildAutofillScript: buildAutofillScript, prefillUrl: prefillUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.VenomeumFaucets = api;
 })(typeof self !== 'undefined' ? self : globalThis);
