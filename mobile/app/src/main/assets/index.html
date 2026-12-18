@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Venomeum Wallet v0.5.1: Faucet Auto-Claim Center (DRIP button, no paste fields, never auto-sign, captcha manual) + v0.4.9: Shutter seal (experimental) + Zcash transparent + Flop connect fix; v0.4.8 Substrate ecosystem (sr25519/SS58, Flop/Westend/Paseo/Polkadot/Kusama + parachains, injectedWeb3 signRaw) + v0.4.7 full-screen halftone lock screen (user motif, uncropped) + v0.4.6 monochrome theme/selective motif elsewhere; never behind balances, addresses, signing or browser viewport. All features/security kept. Credits: muse.ai main, gemini.google.com UI/UX, claude.ai auditor, zync NFSW GhostBird. Official signed build. -->
+<!-- Venomeum Wallet v0.5.2: Grok UX pack (Home hierarchy + quick dock, slide-to-confirm, swipe/pull gestures, semantic haptics, notification channels + custom tones) + v0.5.1: Faucet Auto-Claim Center (DRIP button, no paste fields, never auto-sign, captcha manual) + v0.4.9: Shutter seal (experimental) + Zcash transparent + Flop connect fix; v0.4.8 Substrate ecosystem (sr25519/SS58, Flop/Westend/Paseo/Polkadot/Kusama + parachains, injectedWeb3 signRaw) + v0.4.7 full-screen halftone lock screen (user motif, uncropped) + v0.4.6 monochrome theme/selective motif elsewhere; never behind balances, addresses, signing or browser viewport. All features/security kept. Credits: muse.ai main builder, gemini.google.com UI/UX, grok.com UI/UX, claude.ai auditor, zync NFSW GhostBird. Official signed build. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file: 'unsafe-inline'; style-src file: 'unsafe-inline'; img-src file: data: blob: https:; font-src file: data:; media-src blob: mediastream: data:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -393,12 +393,48 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 .lockTagline{text-align:center;color:#8E8E8E;font-family:var(--vw-mono);font-size:11.5px;margin:17px 0 0;line-height:1.65}
 @media (max-height:720px){.lockMotif{width:min(94%,44dvh)}.lockCaption{margin-bottom:13px}.lockCard{padding:20px 19px 18px}.lockTagline{margin-top:15px}#bioUnlockBtn{min-height:57px;margin-top:13px}}
 @media (max-width:370px){.lockBrand{font-size:23px}.lockPill{font-size:11.5px;padding:6px 10px}.lockTop{gap:8px}.lockTagline{font-size:10.5px}.lockCard{padding:22px 17px 19px}}
+
+/* v0.5.2 Grok UX pack: hierarchy, dock, slide-to-confirm, swipe
+   reveal, sheet handles, toast. Mono identity kept; halftone never
+   behind numbers/addresses/risk/approvals; 48dp targets. */
+.profile .bigbal{font-size:clamp(34px,11vw,48px);margin-top:22px;line-height:1.08}
+.profile .usd{margin:4px 0 10px}
+.quickdock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.quickdock .action{min-height:64px}
+.smartcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--vw-surface2);border:1px solid var(--vw-border-soft);color:var(--vw-ink);border-radius:16px;padding:14px 16px;margin-top:14px;min-height:56px;font-size:15px;font-weight:700}
+.smartcard .sub2{display:block;color:var(--vw-muted);font-size:13px;font-weight:500;margin-top:2px}
+.smartcard .chev{margin-left:auto}
+.activewallet{display:inline-flex;align-items:center;gap:6px}
+.activewallet .dot{width:8px;height:8px;border-radius:50%;background:#3ddc74;flex:none}
+.backupdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffcc00;margin-left:6px;vertical-align:1px}
+.backupdot.ok{background:#3ddc74}
+.slidetrack{position:relative;height:60px;border-radius:999px;background:var(--vw-surface2);border:1px solid var(--vw-border);margin-top:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.slidefill{position:absolute;inset:0;width:0;background:rgba(255,255,255,.14)}
+.slidelabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--vw-muted);font-weight:700;font-size:15px;pointer-events:none;padding:0 64px;text-align:center}
+.slidehandle{position:absolute;top:4px;left:4px;width:52px;height:52px;border-radius:50%;background:var(--vw-ink-max);color:#000;border:0;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.slidetrack.done .slidelabel{color:var(--vw-ink-max)}
+.slidefallback{margin-top:8px}
+.swipewrap{position:relative;overflow:hidden}
+.swipeactions{position:absolute;top:0;right:0;bottom:0;display:flex;align-items:stretch}
+.swipeactions button{width:64px;border:0;background:#262628;color:var(--vw-ink);font-size:12px;font-weight:700;min-height:48px}
+.swipeactions button+button{border-left:1px solid var(--vw-border-soft)}
+.swipefront{position:relative;background:var(--vw-surface);transition:transform .18s}
+.sheetcard{position:relative}
+.sheethandle{display:block;width:48px;height:5px;border-radius:999px;background:rgba(255,255,255,.28);margin:0 auto 14px;padding:0;border:0;min-height:24px;background-clip:content-box}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#1d1d1d;border:1px solid var(--vw-border);color:var(--vw-ink);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:min(92vw,520px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.skel{border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));min-height:18px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){.swipefront,#toast{transition:none}.skel{background:rgba(255,255,255,.08)}}
+.copybtn{min-width:48px;min-height:48px}
+.iconbtn{width:48px;height:48px}
+.bottomnav button{min-height:52px}
+.setrow select{min-height:48px}
 </style></head><body>
 <!-- v0.3.9 own monochrome line icons: 1.75px stroke, round caps, #A1A1AA/#E4E4E7. No icon-pack paths copied. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5Z"/></symbol><symbol id="i-receive" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11Z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3.5 7.5h17V11h-17Z"/><path d="M12 7.5V21"/><path d="M12 7.5C8.5 7.5 7.8 3.8 10 3.2c1.9-.5 2 4.3 2 4.3Zm0 0c3.5 0 4.2-3.7 2-4.3-1.9-.5-2 4.3-2 4.3Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.8v2"/></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6.8 5.6A8.5 8.5 0 0 1 20 12v3"/><path d="M4.6 10.5A7.5 7.5 0 0 1 17 6.6"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0v4.2"/><path d="M12 12v5.5"/><path d="M5.2 15.5V18"/><path d="M8.6 16.8v2.4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.4 6.4 0 0 1 12.4 0"/><path d="M15.8 5.4a3.5 3.5 0 0 1 0 6.2"/><path d="M17.6 14.2a6.4 6.4 0 0 1 3.6 5.8"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17.5 7H20"/><circle cx="15" cy="7" r="2.3"/><path d="M4 12h3"/><path d="M11.5 12H20"/><circle cx="9" cy="12" r="2.3"/><path d="M4 17h11"/><path d="M19.5 17H20"/><circle cx="17" cy="17" r="2.3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.3 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1l1.5-1.5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="m8.3 7 7.2-.7M7.2 8.4l3.3 7.2M16.8 9.3l-3.4 6.3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8V12c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V5.8Z"/><path d="m9 11.8 2.2 2.2L15.5 9.7"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 16a8.5 8.5 0 1 1 15 0"/><path d="m12 15.5 4.2-5"/><path d="M4 20h16"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3 3 3-3 5 5"/></symbol><symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.4 2.6 2.6 5-5.4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5 12.7 8.3 17.5 10l-4.8 1.7L11 16.5 9.3 11.7 4.5 10l4.8-1.7Z"/><path d="M18.5 15.5v4M16.5 17.5h4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L8 19Z"/><path d="m14.5 6.5 3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.5 2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5V8h-4.5"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21.5 20h-19Z"/><path d="M12 10v4.4"/><path d="M12 17.2h.01"/></symbol><symbol id="i-pluscircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h3.6l2 2.2h9.4A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><path d="M16.8 15h.01"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h17"/><path d="M7 20v-6M12 20V5M17 20v-9"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6.5 4 13L16 12h5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.8"/></symbol><symbol id="i-arrowdown" viewBox="0 0 24 24"><path d="M12 4v14"/><path d="m6.5 13 5.5 5.5L17.5 13"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 20.5h15"/></symbol></defs></svg>
 <div id="fullHeader">
 <img class="logo" src="halftone.jpg" alt="Venomeum">
-<h1>VENOMEUM <span class="sub" style="font-size:13px;font-weight:600">$VMH · Wallet v0.5.1</span></h1>
+<h1>VENOMEUM <span class="sub" style="font-size:13px;font-weight:600">$VMH · Wallet v0.5.2</span></h1>
 <div class="sub" style="font-size:12.5px">Airdrop · Testnet · Zero cost · Free only. DYOR, don't trust — verify.</div>
 </div>
 <div id="compactBar" class="topbar hidden">
@@ -410,6 +446,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 </div>
 <div id="pullIndicator" aria-hidden="true"><svg class="vicon sm" aria-hidden="true"><use href="#i-arrowdown"/></svg> Pull to refresh</div>
 <div id="msg"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <section id="importView" class="card hidden">
 <h2 id="onboardTitle">Welcome to Venomeum</h2>
@@ -449,7 +486,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 </section>
 
 <section id="unlockView" class="hidden" aria-label="Wallet locked">
-<div class="lockTop"><span class="lockBrand">VENOMEUM</span><span class="lockPill">$VMH · Wallet v0.5.1</span></div>
+<div class="lockTop"><span class="lockBrand">VENOMEUM</span><span class="lockPill">$VMH · Wallet v0.5.2</span></div>
 <div class="lockState"><svg class="vicon" aria-hidden="true"><use href="#i-lock"/></svg>LOCKED</div>
 <img class="lockMotif" src="halftone-motif.jpg" alt="Venomeum halftone snake victory hand">
 <div class="lockCaption">VENOMEUM</div>
@@ -483,7 +520,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div class="card profile">
 <div class="prow"><div class="avatar"><svg class="vicon" aria-hidden="true"><use href="#i-user"/></svg></div>
 <div style="flex:1"><div class="pname" id="vmhName">(no name)</div><div class="phandle" id="vmhHandle">No .vmh name yet</div>
-<div class="phandle"><span id="walletNameLabel">Wallet 1</span> · <span id="accountLabel">Account 0</span></div></div>
+<div class="phandle"><span class="activewallet"><span class="dot" aria-hidden="true"></span><span id="walletNameLabel">Wallet 1</span></span> · <span id="accountLabel">Account 0</span><span id="backupDot" class="backupdot hidden" title="Backup health"></span></div></div>
 <button class="btn ghost" id="walletSwitcherBtn" style="width:auto;padding:9px 14px;margin:0">Wallets <svg class="vicon sm" aria-hidden="true"><use href="#i-chevd"/></svg></button></div>
 <button id="vmhRegisterToggle" class="btn ghost">Register free .vmh name</button>
 <div id="vmhRegisterPanel" class="hidden">
@@ -497,12 +534,13 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div class="usd">$0.00 · $VMH (Arc Testnet)</div>
 <div class="addrline"><span class="lab">EVM:</span><span id="evmShort">—</span><button class="copybtn" id="copyEvm" aria-label="Copy EVM address"><svg class="vicon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
 
-<div class="actions">
+<div class="quickdock" role="navigation" aria-label="Quick actions">
 <button class="action" id="actSend"><svg class="vicon" aria-hidden="true"><use href="#i-send"/></svg>Send</button>
 <button class="action" id="actReceive"><svg class="vicon" aria-hidden="true"><use href="#i-receive"/></svg>Receive</button>
-<button class="action" id="homeFaucets"><svg class="vicon" aria-hidden="true"><use href="#i-droplet"/></svg>Faucets</button>
-<button class="action" id="homeAirdrops"><svg class="vicon" aria-hidden="true"><use href="#i-gift"/></svg>Airdrops</button>
+<button class="action" id="homeFaucets"><svg class="vicon" aria-hidden="true"><use href="#i-droplet"/></svg>DRIP</button>
+<button class="action" id="homeAi"><svg class="vicon" aria-hidden="true"><use href="#i-sparkles"/></svg>AI</button>
 </div>
+<button class="smartcard" id="dueFaucetsCard"><svg class="vicon" aria-hidden="true"><use href="#i-droplet"/></svg><span><span id="dueFaucetsTitle">Due faucets: —</span><span class="sub2">Faucet hub · DRIP queue · testnet only</span></span><span class="chev">›</span></button>
 <div id="faucetPanel" class="hidden">
 <h2>Faucet Auto-Claim Center</h2>
 <p class="muted small">No paste fields — wallet fills its own testnet addresses. DRIP ALL queues every due faucet in one flow: auto faucets claim silently, then each approval/manual faucet opens pre-filled with your address — you tap only what the site itself asks (its own captcha/human check, claim button, or sign approval; no artificial verification steps), then Done ✓ Next. Skip/Stop anytime. Signature faucets need your approval every time — never auto-signed. Captcha / proof-of-work faucets are manual cards below — never bypassed. Testnet only: DRIP ALL refuses in Mainnet mode. Not-due faucets stay out of the queue with countdowns below. Auto-claim runs when you open the app / this panel and on a foreground timer while open — no background guarantee when the app is closed.</p>
@@ -594,6 +632,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div class="card"><div class="cardhead"><h2>Recent activity</h2>
 <button class="viewall" id="actActivity">View all ›</button></div>
 <div id="recentActivityList"><p class="empty-motif">No activity yet.</p></div></div>
+<button class="linkrow" id="homeAirdrops"><span><svg class="vicon" aria-hidden="true"><use href="#i-gift"/></svg>Airdrops<div class="navsub">Tracker · eligibility checklist · read-only</div></span><span class="chev">›</span></button>
 <button class="linkrow" id="aiAgentBtn"><span><svg class="vicon" aria-hidden="true"><use href="#i-sparkles"/></svg>AI Agent<div class="navsub">Free on-device assistant · optional BYOK · never signs</div></span><span class="chev">›</span></button>
 <button class="linkrow" id="contactsBtn"><span><svg class="vicon" aria-hidden="true"><use href="#i-users"/></svg>.vmh profile &amp; contacts<div class="navsub">Send to names you trust</div></span><span class="chev">›</span></button>
 <button class="linkrow" id="backupHealthBtn"><span><svg class="vicon" aria-hidden="true"><use href="#i-shield"/></svg>Backup health check<div class="navsub" id="backupHealthSub">Phrase, lock and confirm settings</div></span><span class="chev">›</span></button>
@@ -757,16 +796,23 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <p class="infotext hidden" id="bgSyncInfo">Checks public balances every 15 min. Public addresses only, never keys. Wallet still locks on background.</p>
 <div class="setrow"><span>Notifications <button class="infobtn" data-info="notifyInfo" aria-label="About notifications"><svg class="vicon" aria-hidden="true"><use href="#i-info"/></svg></button></span><span class="muted" id="notifyPermState">Local only</span></div>
 <p class="infotext hidden" id="notifyInfo">Local notifications only — no server, no push service. Update check reads public GitHub Releases; activity alerts use the public explorers in background sync; faucet reminders are a local daily timer.</p>
-<div class="setrow"><span>Wallet updates</span>
-<select id="notifyUpdatesSel" style="width:auto;padding:8px"><option value="on" selected>On</option><option value="off">Off</option></select></div>
+<div class="setrow"><span>All notifications</span>
+<select id="notifyMasterSel" style="width:auto;padding:8px"><option value="on" selected>On</option><option value="off">Off</option></select></div>
 <div class="setrow"><span>Activity alerts</span>
 <select id="notifyActivitySel" style="width:auto;padding:8px"><option value="on" selected>On</option><option value="off">Off</option></select></div>
+<div class="setrow"><span class="muted small">Activity alerts sound</span><span><select id="notifySound-activity" style="width:auto;padding:8px"><option value="default">Device default</option><option value="silent">Silent</option><option value="drip">Drip blip (custom)</option><option value="chime">Chime (custom)</option><option value="victory">Victory nod (custom)</option></select> <button class="btn ghost nowrap" data-tone-preview="activity" style="width:auto;margin:0;padding:8px 12px">▶ Preview</button></span></div>
+<div class="setrow"><span class="muted small">Activity alerts vibration</span><select id="notifyVib-activity" style="width:auto;padding:8px"><option value="off">Vibration off</option><option value="light">Light</option><option value="standard">Standard</option><option value="attention">Attention</option></select></div>
 <div class="setrow"><span>Faucet reminders</span>
-<select id="notifyFaucetSel" style="width:auto;padding:8px"><option value="on" selected>On (daily)</option><option value="off">Off</option></select></div>
-<div class="setrow"><span>Notification sound</span>
-<select id="notifySoundSel" style="width:auto;padding:8px">
-<option value="default">Default (device settings)</option>
-<option value="silent">Silent</option></select></div>
+<select id="notifyFaucetSel" style="width:auto;padding:8px"><option value="on" selected>On</option><option value="off">Off</option></select></div>
+<div class="setrow"><span class="muted small">Faucet reminders sound</span><span><select id="notifySound-faucet" style="width:auto;padding:8px"><option value="default">Device default</option><option value="silent">Silent</option><option value="drip">Drip blip (custom)</option><option value="chime">Chime (custom)</option><option value="victory">Victory nod (custom)</option></select> <button class="btn ghost nowrap" data-tone-preview="faucet" style="width:auto;margin:0;padding:8px 12px">▶ Preview</button></span></div>
+<div class="setrow"><span class="muted small">Faucet reminders vibration</span><select id="notifyVib-faucet" style="width:auto;padding:8px"><option value="off">Vibration off</option><option value="light">Light</option><option value="standard">Standard</option><option value="attention">Attention</option></select></div>
+<div class="setrow"><span>Wallet updates</span>
+<select id="notifyUpdatesSel" style="width:auto;padding:8px"><option value="on" selected>On</option><option value="off">Off</option></select></div>
+<div class="setrow"><span class="muted small">Wallet updates sound</span><span><select id="notifySound-updates" style="width:auto;padding:8px"><option value="default">Device default</option><option value="silent">Silent</option><option value="drip">Drip blip (custom)</option><option value="chime">Chime (custom)</option><option value="victory">Victory nod (custom)</option></select> <button class="btn ghost nowrap" data-tone-preview="updates" style="width:auto;margin:0;padding:8px 12px">▶ Preview</button></span></div>
+<div class="setrow"><span class="muted small">Wallet updates vibration</span><select id="notifyVib-updates" style="width:auto;padding:8px"><option value="off">Vibration off</option><option value="light">Light</option><option value="standard">Standard</option><option value="attention">Attention</option></select></div>
+<p class="infotext">Custom tones are short built-in sounds (drip / chime / victory). Android locks a notification channel's sound once created, so Venomeum creates a fresh channel version when you change a choice — your pick actually applies. Do Not Disturb and device silent always win; nothing is forced.</p>
+<div class="setrow"><span>Haptic feedback</span>
+<select id="hapticsSel" style="width:auto;padding:8px"><option value="on" selected>On</option><option value="off">Off</option></select></div>
 <button id="notifyPermBtn" class="btn ghost">Allow notifications</button>
 <button id="notifyCheckBtn" class="btn ghost">Check for wallet update now</button>
 <div class="muted small" id="notifyStatus"></div>
@@ -836,11 +882,11 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div id="aboutView" class="subview hidden">
 <button class="backlink settingsBack">‹ Settings</button>
 <div class="card"><h2>About</h2>
-<div class="setrow"><span>Version</span><span class="muted">v0.5.1 · io.venomeum.wallet</span></div>
+<div class="setrow"><span>Version</span><span class="muted">v0.5.2 · io.venomeum.wallet</span></div>
 <div class="setrow"><span>GitHub</span><a href="https://github.com/venomeum/venomeum-wallet">github.com/venomeum/venomeum-wallet</a></div>
 <div class="setrow"><span>Website</span><a href="https://venomeum.github.io/">venomeum.github.io</a></div>
 <div class="setrow"><span>Main builder</span><a href="https://muse.ai">muse.ai</a></div>
-<div class="setrow"><span>UI/UX suggestions</span><a href="https://gemini.google.com">gemini.google.com</a></div>
+<div class="setrow"><span>UI/UX suggestions</span><span><a href="https://gemini.google.com">gemini.google.com</a> · <a href="https://grok.com">grok.com</a></span></div>
 <div class="setrow stack"><span>Security hardening</span><span class="muted">claude.ai auditor · zync NFSW GhostBird 🦞</span><span class="muted small">Scoped FLAG_SECURE · CSP · r3 asset fixes</span></div>
 <div class="setrow"><span>Security specs <button class="infobtn" data-info="specInfo" aria-label="Security specs"><svg class="vicon" aria-hidden="true"><use href="#i-info"/></svg></button></span><span class="muted">On-device keys</span></div>
 <p class="infotext hidden" id="specInfo">PBKDF2 600k + AES-256-GCM + Android Keystore. Keys stay on this device, encrypted. No seed export. Password fallback always works; confirm runs after simulation / blind-sign warnings — never bypasses them.</p>
@@ -913,8 +959,9 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div id="mainnetModal" class="sheet modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="mainnetModalTitle">
 <div class="modalcard"><h2 id="mainnetModalTitle">Switch to Mainnet?</h2>
 <p class="muted" style="margin:0">Transactions on Mainnet spend <b>real funds</b>. Same address — testnet balances do not carry over.</p>
+<div class="slidetrack" id="mainnetSlide" role="slider" aria-label="Slide to switch to Mainnet" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="slidefill"></div><div class="slidelabel">Slide to switch to Mainnet</div><button class="slidehandle" aria-hidden="true" tabindex="-1">›</button></div>
 <div class="btnrow"><button id="mainnetCancel" class="btn ghost">Cancel</button>
-<button id="mainnetConfirm" class="btn amber"><svg class="vicon" aria-hidden="true"><use href="#i-alert"/></svg> Switch to Mainnet</button></div>
+<button id="mainnetConfirm" class="btn amber slidefallback"><svg class="vicon" aria-hidden="true"><use href="#i-alert"/></svg> Switch to Mainnet</button></div>
 </div></div>
 <div id="networksSheet" class="sheet hidden" role="dialog" aria-modal="true">
 <div class="sheetcard"><h2 style="margin:0"><svg class="vicon" aria-hidden="true"><use href="#i-network"/></svg>Networks</h2>
@@ -1070,7 +1117,8 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div id="profRemovePanel" class="hidden">
 <label>Type wallet name to confirm</label><input id="profRemoveName" autocapitalize="none" autocomplete="off">
 <label>Wallet password</label><input id="profRemovePw" type="password" autocomplete="current-password">
-<button class="btn danger" id="profRemoveBtn">Remove with password</button>
+<div class="slidetrack" id="profRemoveSlide" role="slider" aria-label="Slide to arm wallet removal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="slidefill"></div><div class="slidelabel">Slide to arm removal</div><button class="slidehandle" aria-hidden="true" tabindex="-1">›</button></div>
+<button class="btn danger" id="profRemoveBtn" disabled>Remove with password</button>
 <button class="btn ghost hidden" id="profRemoveBioBtn">Remove with fingerprint</button>
 </div></div>
 <div class="mono" id="profOut" style="margin-top:10px"></div>
@@ -1140,9 +1188,10 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <div id="apBlind" class="blindbanner hidden"><svg class="vicon" aria-hidden="true"><use href="#i-alert"/></svg>BLIND SIGN — this contract call could not be decoded. Only approve if you fully trust this site and understand what it does.</div>
 <div id="apLines"></div>
 <div id="apWarnings"></div>
+<div class="slidetrack" id="apSlide" role="slider" aria-label="Slide to approve" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="slidefill"></div><div class="slidelabel">Slide to approve</div><button class="slidehandle" aria-hidden="true" tabindex="-1">›</button></div>
 <div class="btnrow">
 <button id="apReject" class="btn danger">Reject</button>
-<button id="apApprove" class="btn">Approve</button>
+<button id="apApprove" class="btn slidefallback">Approve</button>
 </div>
 <p class="muted small center">Venomeum Wallet never shares your recovery phrase or keys with sites.</p>
 </div></div>
@@ -1167,6 +1216,7 @@ body.lock-mode #msg .msgcard{margin:0 0 12px;padding:11px 14px;text-align:center
 <script src="notifications.js"></script>
 <script src="upgrade.js"></script>
 <script src="faucet-center.js"></script>
+<script src="ux.js"></script>
 <!-- Drive backup prep kept in source, NOT bundled/enabled in v0.4.9 (OAuth origin blocker). -->
 <script>
 'use strict';
@@ -1630,12 +1680,14 @@ function confirmMainnet(){
  return new Promise(resolve=>{
   if(mainnetResolve){resolve(false);return;}
   mainnetResolve=resolve;
+  resetSlide('mainnetSlide','Slide to switch to Mainnet');
+  haptic('highRisk');
   $('mainnetModal').classList.remove('hidden');
   $('mainnetCancel').focus();
  });
 }
 $('mainnetCancel').onclick=()=>settleMainnet(false);
-$('mainnetConfirm').onclick=()=>settleMainnet(true);
+$('mainnetConfirm').onclick=()=>{haptic('highRisk');settleMainnet(true);};
 $('mainnetModal').addEventListener('click',e=>{
  if(e.target===$('mainnetModal'))settleMainnet(false);});
 document.addEventListener('keydown',e=>{
@@ -1865,8 +1917,8 @@ function collapse(headId,bodyId,chevId){
 collapse('sendHead','sendBody','sendChev');
 collapse('signHead','signBody','signChev');
 async function copyText(text,label){
- try{await navigator.clipboard.writeText(text);msg((label||'Copied')+': '+short(text),'ok');}
- catch(e){msg('Copy failed — long-press to copy manually.','err');}
+ try{await navigator.clipboard.writeText(text);haptic('copy');toast('✓ '+(label||'Copied'));msg((label||'Copied')+': '+short(text),'ok');}
+ catch(e){haptic('error');msg('Copy failed — long-press to copy manually.','err');}
 }
 $('copyEvm').onclick=()=>unlocked&&copyText(unlocked.evmAddress,'EVM address copied');
 $('copySol').onclick=()=>unlocked&&copyText(unlocked.solanaAddress,'Solana address copied');
@@ -1937,16 +1989,21 @@ function renderExtraAddresses(){
  if(title)title.textContent='Derived addresses ('+rows.length+')';
  el.innerHTML=rows.map((row)=>{const [k,l]=row;
   const a=row[2]||unlocked.addresses[k];
-  return '<div class="addrrow"><span class="alab">'+esc(l)+'</span>'+
+  return '<div class="swipewrap"><div class="swipeactions"><button data-copy-addr="'+esc(a)+'" data-copy-label="'+esc(l)+'">Copy</button></div>'+
+   '<div class="addrrow swipefront" data-swipe-row data-addr="'+esc(a)+'" data-label="'+esc(l)+'"><span class="alab">'+esc(l)+'</span>'+
    '<span class="aval" title="'+esc(a)+'">'+esc(short(a))+'</span>'+
    '<button class="copybtn" data-copy-addr="'+esc(a)+'" data-copy-label="'+esc(l)+'" aria-label="Copy '+esc(l)+' address">'+
-   '<svg class="vicon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>';
+   '<svg class="vicon" aria-hidden="true"><use href="#i-copy"/></svg></button></div></div>';
  }).join('');
  el.querySelectorAll('[data-copy-addr]').forEach(b=>b.onclick=()=>
   copyText(b.dataset.copyAddr,b.dataset.copyLabel+' address copied'));
+ wireSwipeRows(el);
 }
+let lastBalanceOkAt=0;
 async function refresh(){
  if(!unlocked)return;
+ const balBox=$('balances');
+ if(balBox&&!lastBalanceRows.length)balBox.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
  $('evmShort').textContent=short(unlocked.evmAddress);
  $('solShort').textContent=unlocked.solanaAddress.slice(0,10)+'…'+unlocked.solanaAddress.slice(-4);
  renderExtraAddresses();
@@ -1979,7 +2036,9 @@ async function refresh(){
   const data=sel+unlocked.evmAddress.slice(2).toLowerCase().padStart(64,'0');
   const r=await rpc(5042002,'eth_call',[{to:VMH_ARC,data},'latest']);
   $('vmhBal').textContent=fmt(r)+' VMH';
- }catch(e){$('vmhBal').textContent='— VMH';}
+  lastBalanceOkAt=Date.now();
+ }catch(e){$('vmhBal').textContent='— VMH';
+  setSyncStatus('Balance unavailable — '+(lastBalanceOkAt?'last success '+new Date(lastBalanceOkAt).toLocaleTimeString():'no successful fetch yet')+' · tap Refresh balances to retry');}
  try{
   const sel='0x'+C.bytesToHex(C.keccak256(C.utf8('primaryNameOf(address)'))).slice(0,8);
   const data=sel+unlocked.evmAddress.slice(2).toLowerCase().padStart(64,'0');
@@ -2071,7 +2130,7 @@ window.__vwBackgroundSync=async function(){
  try{
   const alert=window.VenomeumNotify.activityAlert(
    prevSnapshot&&prevSnapshot.latestTx,latestTx,target.evm);
-  if(alert&&notifyOn('activity'))notifyLocal(4102,alert.title,alert.body);
+  if(alert&&notifyOn('activity'))notifyLocal(4102,alert.title,alert.body,'activity');
  }catch(e){}
  checkFaucetReminder();
 };
@@ -2081,7 +2140,7 @@ window.__vwBackgroundSync=async function(){
  const ind=()=>$('pullIndicator');
  document.addEventListener('touchstart',e=>{
   if(!unlocked||currentView!=='homeView'||window.scrollY>0){startY=null;return;}
-  if(currentPage!=='wallet'&&currentPage!=='activity'){startY=null;return;}
+  if(currentPage!=='wallet'&&currentPage!=='activity'&&currentPage!=='market'){startY=null;return;}
   if(document.querySelector('.sheet:not(.hidden)')){startY=null;return;}
   const tag=(e.target&&e.target.tagName)||'';
   if(/INPUT|TEXTAREA|SELECT/.test(tag)){startY=null;return;}
@@ -2223,7 +2282,23 @@ $('customTokenAdd').onclick=async()=>{
 
 // ---------- onboarding: More options -> scam check -> create/import/backup ----------
 let pendingOnboard=null,scamCooldownTimer=null,generatedPhrase='';
-function openSheet(id){$(id).classList.remove('hidden');}
+function openSheet(id){$(id).classList.remove('hidden');ensureSheetHandle(id);}
+function ensureSheetHandle(id){
+ const card=$(id)&&$(id).querySelector('.sheetcard');if(!card||card.querySelector('.sheethandle'))return;
+ const h=document.createElement('button');h.className='sheethandle';
+ h.setAttribute('aria-label','Drag down or tap to close');
+ h.onclick=()=>{haptic('selection');if(id==='approvalSheet')settleApproval(false);else closeSheet(id);};
+ let y0=null;
+ h.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;},{passive:true});
+ h.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;
+  if(dy>0)card.style.transform='translateY('+Math.min(dy,180)+'px)';},{passive:true});
+ const end=e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
+  card.style.transform='';
+  if(dy>90){haptic('selection');if(id==='approvalSheet')settleApproval(false);else closeSheet(id);}};
+ h.addEventListener('touchend',end,{passive:true});
+ h.addEventListener('touchcancel',()=>{y0=null;card.style.transform='';},{passive:true});
+ card.insertBefore(h,card.firstChild);
+}
 function closeSheet(id){$(id).classList.add('hidden');}
 $('moreOptionsBtn').onclick=()=>openSheet('moreOptionsSheet');
 $('moreOptionsClose').onclick=()=>closeSheet('moreOptionsSheet');
@@ -2275,8 +2350,8 @@ async function finishOnboard(seed,label){
  unlocked=await derive(seed);
  if(prev&&prev.seed!==seed){prev.seed.fill(0);prev.evmPriv.fill(0);prev.solanaSeed.fill(0);}
  addingWallet=false;pageStack.length=0;
- touch();show('homeView');gotoPage('wallet',true);
- renderWalletLabel();renderDerived();
+ touch();show('homeView');gotoPage('wallet',true);haptic('unlock');
+ renderWalletLabel();renderDerived();renderDueFaucets();
  msg('');refresh();pushBrowserStatus();
 }
 async function onboardFromPhrase(phrase,pw,pw2){
@@ -2797,11 +2872,14 @@ function showApproval(info){
   $('apLines').innerHTML=(info.lines||[]).map(l=>
    '<div class="setrow"><span class="muted">'+esc(l.label)+'</span><span class="mono" style="text-align:right;max-width:62%">'+esc(l.value)+'</span></div>').join('');
   $('apWarnings').innerHTML=(info.warnings||[]).map(w=>'<div class="warn">'+icon('alert')+esc(w)+'</div>').join('');
+  resetSlide('apSlide','Slide to approve');
+  if(info.blind||(info.warnings||[]).length)haptic('highRisk');
   $('approvalSheet').classList.remove('hidden');
   touch();
  });
 }
 function settleApproval(ok){
+ haptic(ok?'success':'error');
  $('approvalSheet').classList.add('hidden');
  const r=approvalResolve; approvalResolve=null;
  if(r)r(ok);
@@ -2877,7 +2955,7 @@ async function handleDappRequest(origin,method,params){
  params=params||[];
  if(method==='eth_chainId')return '0x'+activeChainId.toString(16);
  if(method==='net_version')return String(activeChainId);
- if(method==='web3_clientVersion')return 'VenomeumWallet/0.5.1';
+ if(method==='web3_clientVersion')return 'VenomeumWallet/0.5.2';
  if(method==='eth_accounts'){
   const p=dappPermissions()[origin];
   return unlocked&&p?p.accounts:[];
@@ -2977,7 +3055,7 @@ async function handleDappRequest(origin,method,params){
   return {id:++substrateSignSeq,signature};
  }
  if(method==='substrate_signPayload'){
-  throw dappErr(4200,'Substrate extrinsic (transaction) signing is not supported in Venomeum Wallet v0.5.1 yet — message signing (signRaw) works');
+  throw dappErr(4200,'Substrate extrinsic (transaction) signing is not supported in Venomeum Wallet v0.5.2 yet — message signing (signRaw) works');
  }
  if(method==='solana_connect'){
   await requireApproval({title:'Connect Solana account',origin,blind:false,
@@ -3882,12 +3960,13 @@ function faucetCard(f,st,now){
  if(f.kind==='auto')btn='<button class="btn ghost nowrap" data-drip-one="'+f.id+'" '+(wait>0||mode!=='testnet'?'disabled':'')+'>Claim now</button>';
  else if(f.kind==='approval')btn='<button class="btn ghost nowrap" data-faucet-open="'+f.id+'">Open + approve</button>';
  else btn='<button class="btn ghost nowrap" data-faucet-open="'+f.id+'">Open faucet</button>';
- return '<div class="setrow"><span><b>'+esc(f.name)+'</b> <span class="muted small">'+kindTag+'</span>'+
+ return '<div class="swipewrap">'+(addr?'<div class="swipeactions"><button data-faucet-copy="'+esc(addr)+'">Copy</button></div>':'')+
+  '<div class="setrow swipefront" data-swipe-row><span><b>'+esc(f.name)+'</b> <span class="muted small">'+kindTag+'</span>'+
   '<div class="muted small">'+esc(f.network)+' · '+esc(f.amount)+' · cooldown '+Math.round(f.cooldownMs/3600000)+'h'+
   '<br>'+esc(f.note)+
   (addr?'<br>To: <span class="mono">'+esc(FC.shortAddr(addr))+'</span> <button class="copybtn" data-faucet-copy="'+esc(addr)+'" aria-label="Copy address">copy</button>':'')+
   '<br>Last: '+esc(last)+' · Next: '+(wait>0?esc(FC.fmtCountdown(wait)):'ready now')+(status?' · '+esc(status):'')+
-  '</div></span>'+btn+'</div>';
+  '</div></span>'+btn+'</div></div>';
 }
 function renderFaucets(){
  const st=faucetState(),now=Date.now();
@@ -3918,6 +3997,7 @@ function renderFaucets(){
   localStorage.setItem('vw_faucet_last_open',String(Date.now()));
   renderFaucets();openInNewTab(f.url);});
  document.querySelectorAll('[data-drip-one]').forEach(b=>b.onclick=()=>drip([FC.byId(b.dataset.dripOne)]));
+ wireSwipeRows($('faucetPanel'));renderDueFaucets();
 }
 async function claimAutoFaucet(f){
  // Only kind=auto entries reach here; canAuto re-checked per claim.
@@ -3964,8 +4044,8 @@ async function drip(list){
  const lines=[];
  for(const f of due){
   $('dripStatus').textContent='Claiming '+f.name+' → '+FC.shortAddr(faucetAddress(f.addressKind))+' …';
-  try{const r=await claimAutoFaucet(f);lines.push(f.name+': '+r.detail);}
-  catch(e){lines.push(f.name+': failed '+(e.message||e));}
+  try{const r=await claimAutoFaucet(f);lines.push(f.name+': '+r.detail);haptic(r.ok?'claim':'error');if(r.ok)toast('💧 '+f.name+' claimed');}
+  catch(e){lines.push(f.name+': failed '+(e.message||e));haptic('error');}
   renderFaucets();
  }
  dripRunning=false;
@@ -4213,6 +4293,9 @@ function renderBackupHealth(){
   h.checks.map(c=>(c.ok?'✓ ':'✕ ')+c.label).join('\n')+'\n'+h.note;
  const sub=$('backupHealthSub');
  if(sub)sub.textContent='Score '+h.score+'/100 · '+h.level;
+ const dot=$('backupDot');
+ if(dot){dot.classList.remove('hidden');dot.classList.toggle('ok',h.score>=80);
+  dot.title='Backup health '+h.score+'/100 ('+h.level+')';}
  return h;
 }
 $('backupHealthBtn').onclick=()=>{renderBackupHealth();openSheet('backupSheet');};
@@ -4581,14 +4664,156 @@ $('derivedLabelSave').onclick=()=>{
 };
 renderDerived();
 
+
+// ---------- v0.5.2 Grok UX pack ----------
+// Home hierarchy + quick dock, slide-to-confirm, swipe-to-reveal,
+// semantic haptics, due-faucets smart card. UI/UX input grok.com +
+// gemini.google.com. No keys/signing changes; every gesture has a
+// visible-button twin; Android edge-back untouched.
+const UX=window.VenomeumUx;
+function hapticsOn(){return localStorage.getItem('vw_haptics')!=='off';}
+let lastHapticAt=0;
+function haptic(event){
+ const spec=UX.hapticFor(event);if(!spec)return;
+ const now=Date.now();
+ if(!UX.hapticAllowed(hapticsOn(),lastHapticAt,now))return;
+ lastHapticAt=now;
+ const n=native();
+ if(n&&n.haptic)n.haptic(spec.constant);
+ else if(navigator.vibrate)navigator.vibrate(event==='error'||event==='highRisk'?[0,60,40,60]:25);
+}
+let toastTimer=null;
+function toast(text){
+ const el=$('toast');if(!el)return;
+ el.textContent=text;el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+function resetSlide(id,label){
+ const track=$(id);if(!track)return;
+ const handle=track.querySelector('.slidehandle'),fill=track.querySelector('.slidefill'),
+  lab=track.querySelector('.slidelabel');
+ track.classList.remove('done');track.setAttribute('aria-valuenow','0');
+ if(handle)handle.style.transform='translateX(0)';
+ if(fill)fill.style.width='0';
+ if(lab)lab.textContent=label;
+}
+function wireSlide(id,label,onComplete){
+ const track=$(id);if(!track||track.dataset.wired)return;track.dataset.wired='1';
+ const handle=track.querySelector('.slidehandle'),fill=track.querySelector('.slidefill'),
+  lab=track.querySelector('.slidelabel');
+ let startX=null,progress=0,thresholdHit=false;
+ const render=()=>{
+  const travel=Math.max(0,track.clientWidth-handle.clientWidth-8);
+  handle.style.transform='translateX('+(progress*travel)+'px)';
+  fill.style.width=(progress*100)+'%';
+  const st=UX.slideState(progress);
+  lab.textContent=progress===0?label:st.label;
+  track.setAttribute('aria-valuenow',String(Math.round(progress*100)));
+  if(st.complete&&!thresholdHit){thresholdHit=true;haptic('threshold');}
+  if(!st.complete)thresholdHit=false;
+ };
+ const down=x=>{startX=x;progress=0;thresholdHit=false;render();};
+ const move=x=>{if(startX==null)return;
+  progress=UX.slideProgress(x-startX,track.clientWidth-8,handle.clientWidth);render();};
+ const up=()=>{if(startX==null)return;startX=null;
+  const r=UX.slideRelease(progress);
+  if(r.action==='complete'){progress=1;render();track.classList.add('done');
+   lab.textContent='Confirmed ✓';haptic('success');onComplete();}
+  else{progress=0;render();}};
+ handle.addEventListener('touchstart',e=>down(e.touches[0].clientX),{passive:true});
+ track.addEventListener('touchmove',e=>move(e.touches[0].clientX),{passive:true});
+ track.addEventListener('touchend',up,{passive:true});
+ track.addEventListener('touchcancel',up,{passive:true});
+ handle.addEventListener('mousedown',e=>{down(e.clientX);
+  const mm=ev=>move(ev.clientX);
+  const mu=()=>{document.removeEventListener('mousemove',mm);
+   document.removeEventListener('mouseup',mu);up();};
+  document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});
+ track.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();progress=1;render();
+   track.classList.add('done');lab.textContent='Confirmed ✓';haptic('success');onComplete();}
+  if(e.key==='ArrowRight'){progress=UX.clamp01(progress+0.2);render();}
+  if(e.key==='ArrowLeft'){progress=UX.clamp01(progress-0.2);render();}
+ });
+}
+wireSlide('apSlide','Slide to approve',()=>settleApproval(true));
+wireSlide('mainnetSlide','Slide to switch to Mainnet',()=>{haptic('highRisk');settleMainnet(true);});
+wireSlide('profRemoveSlide','Slide to arm removal',()=>{
+ $('profRemoveBtn').disabled=false;
+ const bio=$('profRemoveBioBtn');if(bio)bio.disabled=false;
+ toast('Removal armed — type wallet name + password to finish');
+});
+function wireSwipeRows(scope){
+ if(!scope)return;
+ scope.querySelectorAll('[data-swipe-row]').forEach(row=>{
+  if(row.dataset.swipeWired)return;row.dataset.swipeWired='1';
+  let x0=null,y0=null,dx=0,longTimer=null;
+  row.addEventListener('touchstart',e=>{
+   x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;
+   if(row.dataset.addr){longTimer=setTimeout(()=>{
+    haptic('longPress');
+    copyText(row.dataset.addr,(row.dataset.label||'Address')+' address copied');
+   },650);}
+  },{passive:true});
+  row.addEventListener('touchmove',e=>{
+   if(x0==null)return;
+   dx=e.touches[0].clientX-x0;
+   const dy=e.touches[0].clientY-y0;
+   if(Math.abs(dx)>12)clearTimeout(longTimer);
+   if(Math.abs(dx)>Math.abs(dy))row.style.transform='translateX('+UX.swipeOffset(dx)+'px)';
+  },{passive:true});
+  const end=()=>{clearTimeout(longTimer);if(x0==null)return;x0=null;
+   const r=UX.swipeRelease(dx);
+   row.style.transform='translateX('+r.offset+'px)';
+   if(r.open)haptic('selection');
+   if(r.open)setTimeout(()=>{row.style.transform='translateX(0)';},2600);};
+  row.addEventListener('touchend',end,{passive:true});
+  row.addEventListener('touchcancel',end,{passive:true});
+ });
+}
+function renderDueFaucets(){
+ const el=$('dueFaucetsTitle');if(!el)return;
+ let count=0;
+ try{count=UX.dueFaucetsCount(FC.queuePlan(faucetState(),Date.now(),mode));}catch(e){}
+ el.textContent=UX.dueFaucetsLabel(count,mode);
+}
+$('dueFaucetsCard').onclick=()=>{
+ haptic('selection');
+ $('airdropPanel').classList.add('hidden');
+ $('faucetPanel').classList.remove('hidden');renderFaucets();maybeAutoDrip();
+ $('faucetPanel').scrollIntoView({behavior:'smooth'});
+};
+$('homeAi').onclick=()=>{haptic('selection');openAi();};
+document.querySelectorAll('#bottomNav button').forEach(b=>
+ b.addEventListener('click',()=>haptic('selection')));
+renderDueFaucets();
+try{renderBackupHealth();}catch(e){}
+
 // ---------- v0.3.9 local notifications (no server / no push) ----------
 // Wallet updates: public GitHub Releases check, once/day, notify once
 // per newer version. Activity: background-sync snapshot diff (above).
 // Faucets: local daily reminder. All toggle-gated in Settings →
 // General; Android permission requested only from the Settings button.
-const VW_VERSION='0.5.1';
+const VW_VERSION='0.5.2';
 function notifyOn(kind){
+ if(localStorage.getItem('vw_notify_master')==='off')return false;
  return localStorage.getItem('vw_notify_'+kind)!=='off';
+}
+function notifyCategory(kind){
+ return kind==='faucet'?'faucet':kind==='updates'?'updates':'activity';
+}
+function notifySoundFor(kind){
+ const cat=notifyCategory(kind);
+ const v=localStorage.getItem('vw_notify_sound_'+cat);
+ if(v)return window.VenomeumNotify.validSound(v);
+ return window.VenomeumNotify.CHANNELS[cat].defaultSound;
+}
+function notifyVibFor(kind){
+ const cat=notifyCategory(kind);
+ const v=localStorage.getItem('vw_notify_vib_'+cat);
+ if(v)return window.VenomeumNotify.validVibration(v);
+ return window.VenomeumNotify.CHANNELS[cat].defaultVibration;
 }
 function notifySound(){
  // v0.4.0: default device sound. Old 'venomeum' ringtone choice
@@ -4597,29 +4822,52 @@ function notifySound(){
  if(v==='venomeum')localStorage.setItem('vw_notify_sound','default');
  return v==='silent'?'silent':'default';
 }
-function notifyLocal(id,title,body){
+function notifyLocal(id,title,body,kind){
+ const cat=notifyCategory(kind||(id===4103?'faucet':id===4101?'updates':'activity'));
+ if(!notifyOn(cat))return false;
+ // Foreground: quiet in-app toast instead of system heads-up.
+ if(!document.hidden&&currentView==='homeView'){toast(title);return true;}
  const n=native();
- if(n&&n.notifyLocal)return n.notifyLocal(id,title,body,notifySound());
+ if(n&&n.notifyChannel)return n.notifyChannel(id,title,body,cat,notifySoundFor(cat),notifyVibFor(cat));
+ if(n&&n.notifyLocal)return n.notifyLocal(id,title,body,notifySoundFor(cat));
  return false;
 }
+window.__vwDeepLink=function(target){
+ if(!unlocked)return;
+ if(target==='faucets'){gotoPage('wallet',true);$('faucetPanel').classList.remove('hidden');renderFaucets();}
+ else if(target==='activity'){gotoPage('activity',true);}
+ else if(target==='releases'){gotoPage('settings',true);openSettingsView('generalView');checkWalletUpdate(true);}
+};
 function renderNotifySettings(){
+ const master=$('notifyMasterSel');
+ if(master){master.value=localStorage.getItem('vw_notify_master')==='off'?'off':'on';
+  master.onchange=()=>{localStorage.setItem('vw_notify_master',master.value);haptic('selection');
+   $('notifyStatus').textContent='All notifications '+(master.value==='on'?'on':'off')+' (local only, no push service).';};}
  const map=[['notifyUpdatesSel','updates'],['notifyActivitySel','activity'],
   ['notifyFaucetSel','faucet']];
  for(const [id,kind] of map){
   const sel=$(id); if(!sel)continue;
-  sel.value=notifyOn(kind)?'on':'off';
-  sel.onchange=()=>{localStorage.setItem('vw_notify_'+kind,sel.value);
+  sel.value=localStorage.getItem('vw_notify_'+kind)==='off'?'off':'on';
+  sel.onchange=()=>{localStorage.setItem('vw_notify_'+kind,sel.value);haptic('selection');
    $('notifyStatus').textContent='Notifications: updates '+(notifyOn('updates')?'on':'off')+
     ' · activity '+(notifyOn('activity')?'on':'off')+
     ' · faucets '+(notifyOn('faucet')?'on':'off')+' (local only, no push service).';};
+  const snd=$('notifySound-'+kind), vib=$('notifyVib-'+kind);
+  if(snd){snd.value=notifySoundFor(kind);
+   snd.onchange=()=>{localStorage.setItem('vw_notify_sound_'+kind,snd.value);haptic('selection');
+    $('notifyStatus').textContent=window.VenomeumNotify.CHANNELS[kind].name+' sound: '+
+     window.VenomeumNotify.TONES[snd.value].label+' (new channel version applies it).';};}
+  if(vib){vib.value=notifyVibFor(kind);
+   vib.onchange=()=>{localStorage.setItem('vw_notify_vib_'+kind,vib.value);haptic('selection');
+    $('notifyStatus').textContent=window.VenomeumNotify.CHANNELS[kind].name+' vibration: '+
+     window.VenomeumNotify.VIBRATIONS[vib.value].label+'.';};}
  }
- const soundSel=$('notifySoundSel');
- if(soundSel){soundSel.value=notifySound();
-  soundSel.onchange=()=>{localStorage.setItem('vw_notify_sound',soundSel.value);
-   $('notifyStatus').textContent='Notification sound: '+
-    (soundSel.value==='default'?'Default (device settings)':soundSel.value)+'.';
-   if(soundSel.value!=='silent')
-    notifyLocal(4100,'Venomeum Wallet','Notification sound preview — local only.');};}
+ document.querySelectorAll('[data-tone-preview]').forEach(b=>{
+  b.onclick=()=>{const cat=b.dataset.tonePreview;previewTone(notifySoundFor(cat));};});
+ const hap=$('hapticsSel');
+ if(hap){hap.value=hapticsOn()?'on':'off';
+  hap.onchange=()=>{localStorage.setItem('vw_haptics',hap.value);
+   $('notifyStatus').textContent='Haptic feedback '+hap.value+'.';if(hap.value==='on')haptic('confirm');};}
  const n=native();
  const perm=n&&n.notificationPermission?n.notificationPermission():'unavailable';
  const el=$('notifyPermState');
@@ -4628,6 +4876,12 @@ function renderNotifySettings(){
   :perm==='denied'?'Permission needed':'Local only';
  const btn=$('notifyPermBtn');
  if(btn)btn.classList.toggle('hidden',perm!=='denied');
+}
+function previewTone(sound){
+ const n=native();
+ if(sound==='silent'){toast('Silent — no sound');return;}
+ if(n&&n.previewTone&&n.previewTone(sound)){toast('▶ '+window.VenomeumNotify.TONES[sound].label);return;}
+ toast('Preview unavailable on this device');
 }
 $('notifyPermBtn').onclick=()=>{
  const n=native();
