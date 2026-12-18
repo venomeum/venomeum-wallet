@@ -2,14 +2,15 @@ Venomeum Wallet is a free, open-source, testnet-first multichain wallet built fo
 
 Airdrop · Testnet · Zero cost · Free only. DYOR, don't trust — verify.
 
-• 639+ chains with Testnet | Mainnet switch (default Testnet, real-value confirmation)
-• In-app dApp browser: max 8 tabs, Chrome-style omnibox, per-site connection status, favorites, history
-• EIP-1193 / EIP-6963 injected provider with approval sheets, transaction simulation and blind-sign warnings
-• Fingerprint / PIN / password unlock and transaction confirmation
-• Derived accounts: index 0–9999, BIP44/Ledger/Solana/Bitcoin paths, testnet + mainnet addresses (BTC tb1/bc1, TON, Zcash)
-• .vmh soul-bound names, faucets and airdrop tracking shortcuts, on-chain activity, pull-to-refresh, background sync
-• Monochrome halftone theme and line-icon UI, calm wallet home, Discover dApps
+• 648 EVM chains + 9 Substrate networks (Flop, Westend, Paseo, Polkadot, Kusama, Astar, Acala, Bifrost, Hydration) with Testnet | Mainnet switch (default Testnet, real-value confirmation)
+• Faucet DRIP Queue: one button walks every due testnet faucet, addresses auto-filled, captcha only where the site asks it, claims never auto-signed
+• In-app dApp browser: max 8 tabs, EIP-1193/EIP-6963 + injectedWeb3 provider, approval sheets, slide-to-confirm, transaction simulation, blind-sign and risk warnings
+• Fingerprint / PIN / password unlock, semantic haptics, notification channels with custom tones
+• Zcash transparent address view, Shutter seal (experimental, unaudited), .vmh names, airdrop tracker, portfolio, backup health, free AI agent (never signs)
+• Monochrome halftone theme, selective motif, line-icon UI
 
-Your keys stay on your device. No account, no ads, no analytics trackers. Network calls go to public chain RPCs/explorers and sites you open in the in-app browser. Never enter your recovery phrase on any website. Testnet tokens have no real value.
+Your keys stay on your device. No account, no ads, no analytics trackers. Network calls go to public chain RPCs/explorers, faucet sites, and sites you open in the in-app browser. Never enter your recovery phrase on any website. Testnet tokens have no real value. Substrate extrinsic signing and Zcash shielded sending are not included yet.
 
-Credits: Main builder muse.ai · UI/UX improvement suggestions gemini.google.com · Auditor / security hardening claude.ai · zync · NFSW GhostBird. This app was built with AI assistance, disclosed honestly; source is public under Apache-2.0.
+Note: the F-Droid build is signed by F-Droid, the GitHub release by the developer — Android cannot update one over the other; pick one source and stay with it.
+
+Credits: Main builder muse.ai · UI/UX gemini.google.com and grok.com · Auditor claude.ai · zync · NFSW GhostBird. This app was built with AI assistance, disclosed honestly; source is public under Apache-2.0.

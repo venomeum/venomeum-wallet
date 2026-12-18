@@ -1,0 +1,1 @@
+v0.5.5 F-Droid readiness: refreshed store metadata (648 EVM + 9 Substrate, full credits incl. grok.com) and added tested unsigned build-fdroid.sh for F-Droid buildserver. No wallet feature changes.

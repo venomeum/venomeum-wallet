@@ -27,7 +27,7 @@ rm -f "$ASSETS_STAGE/drive-backup.js"
   -I "$ANDROID_JAR" \
   --manifest app/src/main/AndroidManifest.xml \
   -A "$ASSETS_STAGE" \
-  --version-code 36 --version-name 0.5.4 \
+  --version-code 37 --version-name 0.5.5 \
   --min-sdk-version 26 --target-sdk-version 34 \
   "$OUT/res-compiled/res.zip"
 # 3. Compile Java
@@ -61,9 +61,9 @@ PW=$(cat "$KS_DIR/keystore-password.txt")
 mkdir -p ~/workspace/your_files
 "$BT/apksigner" sign --ks "$KS_DIR/release.keystore" --ks-key-alias venomeum \
   --ks-pass "pass:$PW" --key-pass "pass:$PW" \
-  --out ~/workspace/your_files/venomeum-wallet-v0.5.4.apk "$OUT/aligned.apk"
+  --out ~/workspace/your_files/venomeum-wallet-v0.5.5.apk "$OUT/aligned.apk"
 # 9. Verify
-"$BT/apksigner" verify --verbose --print-certs ~/workspace/your_files/venomeum-wallet-v0.5.4.apk
-"$BT/aapt2" dump badging ~/workspace/your_files/venomeum-wallet-v0.5.4.apk | awk 'NR<=5'
-ls -lh ~/workspace/your_files/venomeum-wallet-v0.5.4.apk
-sha256sum ~/workspace/your_files/venomeum-wallet-v0.5.4.apk
+"$BT/apksigner" verify --verbose --print-certs ~/workspace/your_files/venomeum-wallet-v0.5.5.apk
+"$BT/aapt2" dump badging ~/workspace/your_files/venomeum-wallet-v0.5.5.apk | awk 'NR<=5'
+ls -lh ~/workspace/your_files/venomeum-wallet-v0.5.5.apk
+sha256sum ~/workspace/your_files/venomeum-wallet-v0.5.5.apk
