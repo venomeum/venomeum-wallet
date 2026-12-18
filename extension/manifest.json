@@ -63,7 +63,7 @@
     "storage",
     "alarms"
   ],
-  "version": "0.4.9",
+  "version": "0.5.0",
   "optional_host_permissions": [
     "https://*/*"
   ]
