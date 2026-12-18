@@ -1,0 +1,1 @@
+v0.5.1: DRIP Queue — one 💧 DRIP ALL button walks every due faucet: auto claims silently, approval/manual faucets open pre-filled with your address, you tap only the site own captcha/claim/sign step, Done Next/Skip/Stop queue bar + summary. Testnet only, never auto-sign, captcha never bypassed.
