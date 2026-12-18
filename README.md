@@ -222,6 +222,21 @@ License: Apache-2.0 (see LICENSE, NOTICE).
   auto-claim runs on app open / panel open / foreground timer while
   open — no background guarantee when the app is closed.
 
+## Browser file-access patch (v0.5.4, Android)
+
+- Wallet UI loads via **WebViewAssetLoader** at
+  `https://appassets.androidplatform.net/assets/index.html`
+  (androidx.webkit 1.12.1 exact-pinned, Apache-2.0, vendored subset
+  in `mobile/vendor/androidx-webkit-1.12.1/`); **file and content
+  access explicitly OFF** on wallet and dapp WebViews.
+- Encrypted vault is native and unaffected (no seed re-import);
+  `localStorage` settings/contacts/permissions/faucet state migrate
+  once from the old `file://` origin (merge-only, count-verified,
+  old data kept as fallback).
+- https APIs without CORS headers (e.g. Zcash faucet) use a
+  wallet-page-only native http fallback bridge; dapp tabs never
+  see it.
+
 ## Hotfix (v0.5.3, Android)
 
 - **Blank-Home fix**: v0.5.2 could show only the header card with the
