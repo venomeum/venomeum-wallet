@@ -48,3 +48,13 @@ page for balance reads.
 @polkadot/util-crypto@14.0.3  sha512-V00BI6XnZLCkrAmV8uN0eSB6fy48CkxdDZT29cgSMSwHPtY6oKUNgd1ST07PGCL5x8XflwjoA7CTlhdbp1Y9gw==
 @polkadot/util@14.0.3  sha512-mg1NR7ixHlNiz2zbvdcdy1OXZmca2tVA4DpewGpY/qFkW/gq9HdDrHLu7g0k90QnunDcFW4emb7NB60sGJQ0bw==
 @polkadot/wasm-crypto@7.5.4 (transitive)  sha512-1seyClxa7Jd7kQjfnCzTTTfYhTa/KUTDUaD3DMHBk5Q4ZUN1D1unJgX+v1aUeXSPxmzocdZETPJJRZjhVOqg9g==
+
+Shutter seal (v0.4.9, mobile, experimental): @anywalletkit/shutter
+0.1.0 (Apache-2.0, https://github.com/ultratestbro/anywalletkit
+packages/shutter), exact-pinned, bundled with esbuild into mobile
+shutter-bundle.js (~114 KiB minified, license comments preserved).
+Unaudited upstream beta. Only network endpoints in the bundle are the
+Shutter API bases (chiado staging + gnosis); no telemetry.
+@anywalletkit/shutter@0.1.0  sha512-fU5t3+B0zKWMgl5+K+n7OsdNBapN1kV3Tn0GlVe004hW+b1mok71ZmJ9zL4VFY7tILCez3xZ+l1VuHDtYzpP9A==
+@noble/curves@2.5.0 (MIT, transitive)  sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==
+@noble/hashes@2.5.0 (MIT, transitive; also Zcash hash160)  sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==
