@@ -47,7 +47,10 @@
     "https://mainnet.base.org/*",
     "https://api.devnet.solana.com/*",
     "https://api.mainnet-beta.solana.com/*",
-    "https://explorer.testnet.arc.io/*"
+    "https://explorer.testnet.arc.io/*",
+    "https://rpc.testnet.liteforge.zeeve.net/*",
+    "https://explorer.testnet.liteforge.zeeve.net/*",
+    "https://explorer.testnet.chain.robinhood.com/*"
   ],
   "icons": {
     "128": "icons/icon128.png",
@@ -60,7 +63,7 @@
     "storage",
     "alarms"
   ],
-  "version": "0.2.3",
+  "version": "0.4.8",
   "optional_host_permissions": [
     "https://*/*"
   ]
