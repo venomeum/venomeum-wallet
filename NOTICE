@@ -21,3 +21,30 @@ Transitive dependencies (viem, @noble/*, @scure/*, @solana/kit, @ton/*)
 are included in extension/awk-bundle.js under their own licenses;
 license comments are preserved inline in the bundle.
 No Zync code is included (no license); generic wallet patterns only.
+
+Token metadata/icons: curated subsets of TrustWallet Assets tokenlists
+(https://github.com/trustwallet/assets), MIT License,
+Copyright (c) 2019-2023 Trust Wallet. Permission is hereby granted, free
+of charge, to deal in the Software without restriction, subject to
+including the copyright and permission notices. THE SOFTWARE IS PROVIDED
+"AS IS", WITHOUT WARRANTY OF ANY KIND. Token icons load from the
+TrustWallet CDN (assets-cdn.trustwallet.com) with local initials fallback;
+$VMH entry/icon is Venomeum's own.
+Chain registry names/explorers: user-supplied ChainScout export; public
+RPC endpoints from https://chainlist.org/rpcs.json.
+
+QR codes: qrcode-generator 1.4.4 by Kazuhiko Arase
+(https://github.com/kazuhikoarase/qrcode-generator), MIT License.
+Bundled as qrcode.js in extension + mobile assets for Receive QR.
+
+Substrate support (v0.4.8, mobile): @polkadot/util-crypto + @polkadot/util
+14.0.3 (Apache-2.0, https://github.com/polkadot-js/common), exact-pinned,
+bundled with esbuild into mobile substrate-bundle.js (~374 KiB minified,
+license comments preserved inline). Transitive @polkadot/wasm-crypto,
+@polkadot/networks etc. under their own Apache-2.0 licenses. The bundle
+contains network-registry URL strings as data; it makes no network calls
+and contains no telemetry. RPC endpoints are called only from the wallet
+page for balance reads.
+@polkadot/util-crypto@14.0.3  sha512-V00BI6XnZLCkrAmV8uN0eSB6fy48CkxdDZT29cgSMSwHPtY6oKUNgd1ST07PGCL5x8XflwjoA7CTlhdbp1Y9gw==
+@polkadot/util@14.0.3  sha512-mg1NR7ixHlNiz2zbvdcdy1OXZmca2tVA4DpewGpY/qFkW/gq9HdDrHLu7g0k90QnunDcFW4emb7NB60sGJQ0bw==
+@polkadot/wasm-crypto@7.5.4 (transitive)  sha512-1seyClxa7Jd7kQjfnCzTTTfYhTa/KUTDUaD3DMHBk5Q4ZUN1D1unJgX+v1aUeXSPxmzocdZETPJJRZjhVOqg9g==
